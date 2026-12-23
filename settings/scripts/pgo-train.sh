@@ -28,7 +28,7 @@ trap 'exit 1' HUP INT TERM
 export HOME="$scratch/home" XDG_RUNTIME_DIR="$scratch/runtime" XDG_CONFIG_HOME="$scratch/config"
 export XDG_DATA_HOME="$scratch/data" XDG_CACHE_HOME="$scratch/cache"
 export DBUS_SYSTEM_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS"
-export XDG_CURRENT_DESKTOP=pila XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=UFlinux XDG_SESSION_TYPE=wayland
 export GDK_BACKEND=wayland GSK_RENDERER=cairo GTK_A11Y=none
 mkdir -m 700 "$HOME" "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
 has_name() {
@@ -60,7 +60,12 @@ close_window() {
     while kill -0 "$app" 2>/dev/null; do
         attempts=$((attempts + 1))
         test "$attempts" -lt 30
-        wtype -M alt -k F4 -m alt
+        id=$(gdbus call --session --dest org.uflinux.Compositor1 --object-path /org/uflinux/Compositor1 \
+            --method org.uflinux.Compositor1.ListWindows | sed -n 's/.*uint64 \([0-9][0-9]*\),.*/\1/p')
+        if [ -n "$id" ]; then
+            gdbus call --session --dest org.uflinux.Compositor1 --object-path /org/uflinux/Compositor1 \
+                --method org.uflinux.Compositor1.WindowAction "$id" close
+        fi
         sleep 0.2
     done
     wait_app
@@ -68,8 +73,8 @@ close_window() {
 case "$name" in
     uflinux-settings|uflinux-desktop|uflinux-screencapture)
         # shellcheck disable=SC1091
-        . /usr/libexec/pila-headless.sh
-        pila_headless_start "" "$scratch/pila.log"
+        . /usr/libexec/uflinux-headless.sh
+        uflinux_headless_start "" "$scratch/uflinux-compositor.log"
         ;;
 esac
 case "$name" in
@@ -96,7 +101,6 @@ case "$name" in
         # Let the layer-shell picker map and take keyboard focus.
         sleep 2
         kill -0 "$app"
-        wtype -k Escape
         kill -TERM "$app"
         wait_app
         ;;

@@ -197,7 +197,7 @@ for mime, app_id in json.loads(sys.argv[1]).items():
         self.launchers.refresh(self.root, self.catalog)
         env = dict(os.environ, XDG_DATA_HOME=str(self.root / "user"), XDG_CONFIG_HOME=str(config),
                    XDG_DATA_DIRS=f"{self.overrides.parent}:{self.source.parent}",
-                   XDG_CURRENT_DESKTOP="pila", LC_ALL="C.UTF-8")
+                   XDG_CURRENT_DESKTOP="UFlinux", LC_ALL="C.UTF-8")
         probe = """
 import sys
 from gi.repository import Gio, GioUnix

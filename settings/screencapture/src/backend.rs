@@ -11,6 +11,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+use gstreamer::{self as gst, prelude::*};
 use gtk::glib;
 use settings_core::{AudioSource, CaptureQuality, ScreenCapture};
 
@@ -63,15 +64,14 @@ fn yes_no(flag: bool) -> &'static str {
     if flag { "yes" } else { "no" }
 }
 
-fn capture_flags(job: &Job, token: Option<&Path>) -> Vec<String> {
-    let token = token.and_then(Path::to_str);
+fn capture_flags(job: &Job) -> Vec<String> {
     let mut args = vec![
         "-w".into(),
         "portal".into(),
         "-portal-monitor".into(),
         "yes".into(),
         "-restore-portal-session".into(),
-        yes_no(token.is_some()).into(),
+        "no".into(),
         "-fallback-cpu-encoding".into(),
         "yes".into(),
         "-o".into(),
@@ -81,23 +81,7 @@ fn capture_flags(job: &Job, token: Option<&Path>) -> Vec<String> {
         "-v".into(),
         "no".into(),
     ];
-    if let Some(token) = token {
-        args.extend(["-portal-session-token-filepath".into(), token.into()]);
-    }
-    let region = match &job.target {
-        Target::Area(_, region) => Some(region.clone()),
-        // Match the portal's approved display to the cache entry before saving
-        // a grant. For screen recordings, the capture region is the whole display.
-        Target::Screen(_, output) if token.is_some() => Some(Region {
-            output: *output,
-            x: 0,
-            y: 0,
-            width: output.width(),
-            height: output.height(),
-        }),
-        _ => None,
-    };
-    if let Some(region) = region {
+    if let Target::Area(_, region) = &job.target {
         args.extend([
             "-portal-crop".into(),
             format!(
@@ -174,8 +158,8 @@ fn audio_flags(prefs: &ScreenCapture) -> Vec<String> {
 
 /// Flags for a video recording. `socket` enables the IPC control channel; when
 /// it is `None` the recorder can only be stopped with a signal.
-fn recording_args(job: &Job, socket: Option<&Path>, token: Option<&Path>) -> Vec<String> {
-    let mut argv = capture_flags(job, token);
+fn recording_args(job: &Job, socket: Option<&Path>) -> Vec<String> {
+    let mut argv = capture_flags(job);
     argv.extend(["-f".to_string(), job.prefs.fps.to_string()]);
     // Keep keyframes close together, including on drivers with buffered output.
     argv.extend(["-keyint".to_string(), "1".to_string()]);
@@ -203,6 +187,7 @@ pub fn backend_available() -> bool {
 /// recording.
 #[derive(Clone, Debug)]
 pub struct Recorder {
+    pipeline: Option<gst::Pipeline>,
     pid: u32,
     socket: Option<PathBuf>,
     path: PathBuf,
@@ -221,22 +206,92 @@ impl Recorder {
     pub fn start(
         job: &Job,
         socket: Option<&Path>,
+        node: u32,
         on_ready: impl FnOnce(bool) + Send + 'static,
         on_exit: impl FnOnce(RecorderExit) + Send + 'static,
     ) -> Result<Self, String> {
+        if crate::software::required() {
+            let pipe = crate::software::pipeline(job, node)?;
+            let bus = pipe.bus().ok_or("Missing video bus")?;
+            let context = glib::MainContext::default();
+            let worker = pipe.clone();
+            let stopping = Arc::new(AtomicBool::new(false));
+            let stop = stopping.clone();
+            pipe.set_state(gst::State::Playing)
+                .map_err(|e| e.to_string())?;
+            std::thread::spawn(move || {
+                let mut ready = Some(on_ready);
+                let mut deadline = std::time::Instant::now() + Duration::from_secs(8);
+                let mut finishing = false;
+                let error = loop {
+                    if !finishing && stop.load(Ordering::Acquire) {
+                        finishing = true;
+                        deadline = std::time::Instant::now() + STOP_TIMEOUT;
+                    }
+                    if (finishing || ready.is_some()) && std::time::Instant::now() > deadline {
+                        break Some("Video pipeline timed out".to_string());
+                    }
+                    let Some(msg) = bus.timed_pop(gst::ClockTime::from_mseconds(250)) else {
+                        continue;
+                    };
+                    match msg.view() {
+                        gst::MessageView::Error(_)
+                            if ready.is_none()
+                                && msg.src().is_some_and(|s| s.name() == "source") =>
+                        {
+                            if !stop.swap(true, Ordering::AcqRel) {
+                                let pipe = worker.clone();
+                                std::thread::spawn(move || crate::software::finalize(&pipe));
+                            }
+                        }
+                        gst::MessageView::Error(e) => break Some(e.error().to_string()),
+                        gst::MessageView::Eos(_) => {
+                            break ready.is_some().then(|| "No video received".to_string());
+                        }
+                        gst::MessageView::StateChanged(state)
+                            if state.current() == gst::State::Playing
+                                && msg
+                                    .src()
+                                    .is_some_and(|s| s == worker.upcast_ref::<gst::Object>()) =>
+                        {
+                            if let Some(f) = ready.take() {
+                                context.spawn(async move { f(true) });
+                            }
+                        }
+                        _ => {}
+                    }
+                };
+                let _ = worker.set_state(gst::State::Null);
+                context.spawn(async move {
+                    on_exit(RecorderExit {
+                        code: Some(i32::from(error.is_some())),
+                        detail: error,
+                        cancelled: false,
+                    })
+                });
+            });
+            return Ok(Self {
+                pipeline: Some(pipe),
+                pid: 0,
+                socket: None,
+                path: job.path.clone(),
+                stopping,
+                exited: Arc::new(AtomicBool::new(false)),
+            });
+        }
         let Some(program) = program() else {
             return Err(format!("{BACKEND} is not installed"));
         };
-        let connector = match &job.target {
-            Target::Screen(connector, _) | Target::Area(connector, _) => connector,
-            Target::Window(_) => {
-                return Err("Window recording is unavailable with this recorder".into());
-            }
-        };
-        let token = crate::output::recording_token(connector);
+        let runtime = std::env::var_os("PIPEWIRE_RUNTIME_DIR")
+            .or_else(|| std::env::var_os("XDG_RUNTIME_DIR"))
+            .ok_or("Missing PipeWire runtime directory")?;
+        let remote = std::env::var_os("PIPEWIRE_REMOTE").unwrap_or_else(|| "pipewire-0".into());
+        let pipe = UnixStream::connect(PathBuf::from(runtime).join(remote))
+            .map_err(|e| format!("Cannot connect to PipeWire: {e}"))?;
         let mut child = Command::new(program)
-            .args(recording_args(job, socket, token.as_deref()))
-            .stdin(Stdio::null())
+            .args(recording_args(job, socket))
+            .env("UFLINUX_PIPEWIRE_NODE", node.to_string())
+            .stdin(Stdio::from(std::os::fd::OwnedFd::from(pipe)))
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
             .spawn()
@@ -278,6 +333,7 @@ impl Recorder {
             });
         });
         Ok(Self {
+            pipeline: None,
             pid,
             socket: socket.map(Path::to_path_buf),
             path: job.path.clone(),
@@ -290,6 +346,12 @@ impl Recorder {
     /// worker thread; the exit callback is what reports the outcome.
     pub fn stop(&self) {
         if self.stopping.swap(true, Ordering::Relaxed) {
+            return;
+        }
+        if let Some(pipe) = self.pipeline.clone() {
+            std::thread::spawn(move || {
+                crate::software::finalize(&pipe);
+            });
             return;
         }
         let Some(socket) = self.socket.clone() else {
@@ -310,6 +372,16 @@ impl Recorder {
     /// Pauses or resumes the capture. Falls back to SIGUSR2, which the backend
     /// handles as a pause toggle, when there is no control socket.
     pub fn set_paused(&self, paused: bool) -> Result<(), String> {
+        if let Some(pipe) = &self.pipeline {
+            return pipe
+                .set_state(if paused {
+                    gst::State::Paused
+                } else {
+                    gst::State::Playing
+                })
+                .map(|_| ())
+                .map_err(|e| e.to_string());
+        }
         match &self.socket {
             Some(socket) => {
                 let data = if paused { "true" } else { "false" };
@@ -325,14 +397,6 @@ impl Recorder {
                 Ok(())
             }
         }
-    }
-
-    /// Asks the recorder to finish the file and forgets about it, so that this
-    /// process can exit while the recorder writes out the last frames. Used when
-    /// the session terminates us in the middle of a recording.
-    pub fn terminate(self) {
-        self.stopping.store(true, Ordering::Relaxed);
-        kill(self.pid, libc::SIGINT);
     }
 
     /// Reports the result after the backend has flushed and closed the file.
@@ -450,7 +514,7 @@ mod tests {
     }
 
     fn args(job: &Job, socket: Option<&Path>) -> Vec<String> {
-        recording_args(job, socket, None)
+        recording_args(job, socket)
     }
 
     #[test]
@@ -478,19 +542,15 @@ mod tests {
     }
 
     #[test]
-    fn remembered_screen_requests_approval_for_its_display() {
-        let job = job("mp4");
-        let token = Path::new("/tmp/approved-DP-1");
-        let argv = recording_args(&job, None, Some(token));
-        assert_eq!(flag(&argv, "-restore-portal-session"), Some("yes"));
-        assert_eq!(
-            flag(&argv, "-portal-session-token-filepath"),
-            token.to_str()
-        );
-        assert_eq!(
-            flag(&argv, "-portal-crop"),
-            Some("0,0,500,500,-500,100,500,500")
-        );
+    fn native_sources_do_not_request_persistent_portal_access() {
+        let mut job = job("mp4");
+        for target in [job.target.clone(), Target::Window("123".into())] {
+            job.target = target;
+            let argv = recording_args(&job, None);
+            assert_eq!(flag(&argv, "-restore-portal-session"), Some("no"));
+            assert!(flag(&argv, "-portal-session-token-filepath").is_none());
+            assert!(flag(&argv, "-portal-crop").is_none());
+        }
     }
 
     #[test]
@@ -602,6 +662,7 @@ mod tests {
         ));
         std::fs::write(&path, b"container header").unwrap();
         let recorder = Recorder {
+            pipeline: None,
             pid: 0,
             socket: None,
             path: path.clone(),

@@ -20,14 +20,13 @@ rv2_enable_powervr() {
 
 rv2_kiosk_graphics() {
     rv2_has_framebuffer || return 0
-    export WLR_DRM_DEVICES="${WLR_DRM_DEVICES:-$rv2_framebuffer}"
-    if [ -n "${WLR_RENDERER:-}${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ]; then
+    if [ -n "${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ]; then
         return 0
     fi
     if rv2_has_powervr; then
         rv2_enable_powervr
     else
-        export WLR_RENDERER=pixman
+        export LIBGL_ALWAYS_SOFTWARE=1
         export GSK_RENDERER="${GSK_RENDERER:-cairo}"
     fi
 }

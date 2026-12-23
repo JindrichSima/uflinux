@@ -492,15 +492,16 @@ impl Card {
             else {
                 return false;
             };
-            if live.focused != current.focused {
-                tile.set_focused(live.focused);
-            }
+            // The taskbar owns focus feedback. Keep only the fields used for
+            // capture and display up to date without copying the whole window.
             if live.title != current.title {
                 tile.set_title(group, live);
+                current.title.clone_from(&live.title);
             }
-            if *current != *live {
-                current.clone_from(live);
+            if live.identifier != current.identifier {
+                current.identifier.clone_from(&live.identifier);
             }
+            current.minimized = live.minimized;
         }
         true
     }
@@ -739,16 +740,7 @@ impl Tile {
             used: Cell::new(Instant::now()),
         };
         result.set_title(group, window);
-        result.set_focused(window.focused);
         result
-    }
-
-    fn set_focused(&self, focused: bool) {
-        if focused {
-            self.activate.add_css_class("focused");
-        } else {
-            self.activate.remove_css_class("focused");
-        }
     }
 
     fn set_title(&self, group: &Group, window: &Window) {

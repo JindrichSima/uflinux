@@ -14,11 +14,10 @@ def read(path):
 
 class KeybindTests(unittest.TestCase):
     def test_print_bindings(self):
-        import tomllib
-        bindings = tomllib.loads(read(UFLINUX / 'pila.toml'))['bindings']
-        self.assertEqual(bindings['Print'], 'spawn uflinux-screencapture')
-        for key in ('Shift+Print', 'Ctrl+Print'):
-            self.assertEqual(bindings[key], 'spawn uflinux-screencapture --record')
+        bindings = read(ROOT / 'aports/uflinux-compositor/uflinux.c')
+        self.assertIn('{"Print", "uflinux-screencapture"}', bindings)
+        for key in ('<Shift>Print', '<Control>Print'):
+            self.assertIn('{"' + key + '", "uflinux-screencapture --record"}', bindings)
 
 
 class PortalTests(unittest.TestCase):
@@ -26,17 +25,19 @@ class PortalTests(unittest.TestCase):
         self.apkbuild = read(UFLINUX / 'APKBUILD')
 
     def test_portal_routing(self):
-        self.assertIn('etc/xdg/xdg-desktop-portal/pila-portals.conf', self.apkbuild)
+        self.assertIn('etc/xdg/xdg-desktop-portal/uflinux-portals.conf', self.apkbuild)
         config = ConfigParser()
-        config.read_string(read(UFLINUX / 'pila-portals.conf'))
+        config.read_string(read(UFLINUX / 'uflinux-portals.conf'))
         self.assertEqual(config['preferred']['default'], 'uflinux')
-        for interface in ('ScreenCast', 'Screenshot', 'GlobalShortcuts'):
-            self.assertEqual(config['preferred']['org.freedesktop.impl.portal.' + interface], 'pila')
+        self.assertEqual(config['preferred']['org.freedesktop.impl.portal.ScreenCast'], 'gnome')
+        portal = read(ROOT / "settings/desktop/data/uflinux.portal")
+        for interface in ("Screenshot", "GlobalShortcuts"):
+            self.assertIn("org.freedesktop.impl.portal." + interface + ";", portal)
         self.assertNotIn('xdg-desktop-portal-wlr', self.apkbuild)
 
     def test_desktop_meta_pulls_in_the_capture_stack(self):
         desktop = self.apkbuild.split('desktop() {')[1]
-        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'pila>=0.15.0-r13'):
+        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'uflinux-compositor'):
             with self.subTest(package=package):
                 self.assertIn(package, desktop.split())
 

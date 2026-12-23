@@ -18,7 +18,9 @@ impl Osd {
             return;
         };
         let monitors = display.monitors();
-        if !gtk4_layer_shell::is_supported() || monitors.n_items() == 0 {
+        if (!gtk4_layer_shell::is_supported() && !uflinux_settings_daemon::compositor::active())
+            || monitors.n_items() == 0
+        {
             return;
         }
         let monitor = match &feedback {
@@ -134,17 +136,26 @@ impl Card {
             .default_width(248)
             .css_classes(["uflinux-osd-window"])
             .build();
-        window.init_layer_shell();
-        window.set_namespace(Some("uflinux-osd"));
-        // Pila chooses the output under the pointer for an unspecified output.
-        if let Some(monitor) = &monitor {
-            window.set_monitor(Some(monitor));
+        if gtk4_layer_shell::is_supported() {
+            window.init_layer_shell();
+            window.set_namespace(Some("uflinux-osd"));
+            // UFlinux chooses the output under the pointer for an unspecified output.
+            if let Some(monitor) = &monitor {
+                window.set_monitor(Some(monitor));
+            }
+            window.set_layer(Layer::Overlay);
+            window.set_anchor(Edge::Bottom, true);
+            window.set_margin(Edge::Bottom, crate::popup::PANEL_GAP);
+            window.set_exclusive_zone(0);
+            window.set_keyboard_mode(KeyboardMode::None);
         }
-        window.set_layer(Layer::Overlay);
-        window.set_anchor(Edge::Bottom, true);
-        window.set_margin(Edge::Bottom, 12);
-        window.set_exclusive_zone(0);
-        window.set_keyboard_mode(KeyboardMode::None);
+        if !gtk4_layer_shell::is_supported() && uflinux_settings_daemon::compositor::active() {
+            let connector = monitor
+                .as_ref()
+                .and_then(|m| m.connector())
+                .unwrap_or_default();
+            window.set_title(Some(&format!("uflinux:osd:{connector}")));
+        }
         window.set_focusable(false);
         window.connect_realize(|window| {
             if let Some(surface) = window.surface() {
@@ -271,7 +282,7 @@ fn volume_icon(percent: f64, muted: bool) -> &'static str {
 }
 
 #[gtk::test]
-#[ignore = "requires a private headless Pila session"]
+#[ignore = "requires a private headless UFlinux session"]
 fn brightness_osd_tracks_the_changed_output() {
     use std::{
         io::{BufRead, BufReader, Write},

@@ -1,4 +1,6 @@
 mod app;
+#[path = "../../shared/menu_icons.rs"]
+mod menu_icons;
 mod app_drag;
 mod auth;
 mod background;
@@ -9,10 +11,12 @@ mod desktop_grid;
 mod desktop_icons;
 mod desktop_menu;
 mod file_drag;
+mod graphics;
 mod idle;
 mod login_refresh;
 #[path = "../../start-menu/src/menu.rs"]
 mod menu;
+mod moonlight;
 mod notifications;
 mod osd;
 mod panel;
@@ -50,6 +54,13 @@ fn main() {
     let mut args = std::env::args();
     let command = args.next().unwrap_or_default();
     match args.next().as_deref() {
+        Some("--moonlight-display") => {
+            if let Err(error) = moonlight::run() {
+                eprintln!("Moonlight display failed {error}");
+                std::process::exit(1);
+            }
+            return;
+        }
         Some("--supervise") => std::process::exit(supervisor::run(None)),
         Some("--activate") => {
             let Some(name) = args.next() else {

@@ -176,9 +176,9 @@ fn navigation(ui: &Ui) {
     if w.mode == Mode::FirstBoot {
         return oobe::navigation(&state);
     }
-    let cage = state.live.is_some();
+    let kiosk = state.live.is_some();
     let connecting = state.connection_page.is_some();
-    if cage {
+    if kiosk {
         state
             .connect
             .set_tooltip_text(Some(&tr(install_msg("Connect to a network"))));
@@ -195,7 +195,7 @@ fn navigation(ui: &Ui) {
     session::power(&state);
     // Network is inserted before storage in the graphical live session only.
     let steps = w.steps().iter().flat_map(|&step| {
-        let network = step == 3 && cage && w.mode == Mode::Standard;
+        let network = step == 3 && kiosk && w.mode == Mode::Standard;
         network
             .then_some((step, true))
             .into_iter()
@@ -242,7 +242,7 @@ fn navigation(ui: &Ui) {
                 session::connect(&ui, ConnectionPage::BeforeStorage);
             } else if ui.borrow().wizard.step != i {
                 ui.borrow_mut().wizard.step = i;
-                if matches!(i, 5 | 6) || (i == 0 && !cage) {
+                if matches!(i, 5 | 6) || (i == 0 && !kiosk) {
                     software::probe(&ui);
                 }
                 render(&ui);
@@ -553,9 +553,9 @@ fn render(ui: &Ui) {
     app::set_language(language);
     let tr = |key: &str| translate(key, language);
     let setup = ui.borrow().wizard.mode == Mode::FirstBoot;
-    let cage = ui.borrow().live.is_some();
+    let kiosk = ui.borrow().live.is_some();
     let connecting = ui.borrow().connection_page.is_some();
-    if cage {
+    if kiosk {
         page.set_valign(if step == 0 && !connecting {
             gtk::Align::Center
         } else {
@@ -583,7 +583,7 @@ fn render(ui: &Ui) {
             STEPS[step]
         }));
         headline.add_css_class("title-1");
-        if cage && step == 0 {
+        if kiosk && step == 0 {
             headline.set_xalign(0.5);
             headline.set_margin_bottom(8);
         }
@@ -602,7 +602,7 @@ fn render(ui: &Ui) {
             if setup {
                 return;
             }
-            if cage {
+            if kiosk {
                 locale_choice(ui, &page, Kind::Keyboard, language);
             }
             let choices = gtk::FlowBox::builder()
@@ -655,7 +655,7 @@ fn render(ui: &Ui) {
                     };
                     if install {
                         ui.borrow_mut().wizard.choose_install(Mode::Standard);
-                        if cage {
+                        if kiosk {
                             refresh(&ui);
                         }
                         advance(&ui);
@@ -677,14 +677,14 @@ fn render(ui: &Ui) {
             oem.connect_activated(move |_| {
                 if let Some(ui) = weak.upgrade() {
                     ui.borrow_mut().wizard.choose_install(Mode::Oem);
-                    if cage {
+                    if kiosk {
                         refresh(&ui);
                     }
                     advance(&ui);
                 }
             });
             group(&page).add(&oem);
-            if !cage {
+            if !kiosk {
                 software::notice(ui, &page);
             }
         }
@@ -699,7 +699,7 @@ fn render(ui: &Ui) {
             locale_ui::preview(&page, p.formats(), &translate);
             if !setup {
                 locale_choice(ui, &page, Kind::Keyboard, language);
-                if cage {
+                if kiosk {
                     page.append(&locale_ui::keyboard_test_entry(&tr));
                 }
             }
@@ -973,8 +973,8 @@ fn build(
     live: Option<std::path::PathBuf>,
     keymap: keymap::Keymap,
 ) {
-    let cage = live.is_some();
-    let live_desktop = !cage && !first && std::path::Path::new("/run/uflinux-live").is_file();
+    let kiosk = live.is_some();
+    let live_desktop = !kiosk && !first && std::path::Path::new("/run/uflinux-live").is_file();
     let setup = oobe::Setup::default();
     let view = adw::ToolbarView::new();
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -1019,7 +1019,7 @@ fn build(
     );
     breakpoint.add_setter(&split, "collapsed", Some(&true.to_value()));
     breakpoint.add_setter(&split, "show-sidebar", Some(&false.to_value()));
-    if cage {
+    if kiosk {
         let panel = adw::BreakpointBin::builder()
             .width_request(320)
             .height_request(300)
@@ -1140,7 +1140,7 @@ fn build(
         pending_logs: Default::default(),
         zone_time: None,
     }));
-    if cage {
+    if kiosk {
         let link = Rc::downgrade(&ui);
         connect.connect_clicked(move |_| {
             if let Some(ui) = link.upgrade() {
@@ -1156,7 +1156,7 @@ fn build(
             }
         });
     }
-    if !cage && !first {
+    if !kiosk && !first {
         let link = Rc::downgrade(&ui);
         window.connect_is_active_notify(move |window| {
             if window.is_active()
@@ -1177,7 +1177,7 @@ fn build(
                     return;
                 }
                 let step = ui.borrow().wizard.step;
-                if cage && step == 3 && ui.borrow().wizard.mode == Mode::Standard {
+                if kiosk && step == 3 && ui.borrow().wizard.mode == Mode::Standard {
                     return session::connect(&ui, ConnectionPage::BeforeStorage);
                 }
                 if step > 0 && step < 7 {
@@ -1203,7 +1203,7 @@ fn build(
                             }
                         }
                     }
-                    if step == 6 || (step == 1 && !cage) {
+                    if step == 6 || (step == 1 && !kiosk) {
                         software::probe(&ui);
                     }
                     render(&ui);
@@ -1224,7 +1224,7 @@ fn build(
         move |win| {
             if let Some(ui) = link.upgrade() {
                 let state = ui.borrow();
-                if first || cage {
+                if first || kiosk {
                     return glib::Propagation::Stop;
                 }
                 if state.runs {
@@ -1441,7 +1441,7 @@ fn build(
                         match &result {
                             Err(e) => {
                                 state.error.set_text(&translate(e, language));
-                                if cage {
+                                if kiosk {
                                     let weak = Rc::downgrade(&ui);
                                     action(
                                         &state.page,
@@ -1471,7 +1471,7 @@ fn build(
                                 state.page.insert_child_after(&actions, Some(&state.bar));
                             }
                         }
-                        if cage || result.is_ok() {
+                        if kiosk || result.is_ok() {
                             let weak = Rc::downgrade(&ui);
                             action(
                                 &state.page,
@@ -1510,7 +1510,7 @@ fn build(
             }
             glib::ControlFlow::Continue
         });
-    } else if !cage {
+    } else if !kiosk {
         if std::path::Path::new("/run/uflinux-live").exists() {
             live::desktop_preferences(&mut ui.borrow_mut().wizard);
         }
@@ -1520,7 +1520,7 @@ fn build(
     }
     keymap::sync(&ui);
     window.present();
-    if !cage {
+    if !kiosk {
         std::thread::spawn(|| {
             zones::all();
             zones::land();
@@ -1535,8 +1535,8 @@ pub fn run(first: bool) -> glib::ExitCode {
     if first && (!pending() || std::env::args_os().len() != 1) {
         return glib::ExitCode::FAILURE;
     }
-    let cage = !first && std::env::args_os().skip(1).eq(["--live-session"]);
-    let live = if cage {
+    let kiosk = !first && std::env::args_os().skip(1).eq(["--live-session"]);
+    let live = if kiosk {
         let Some(dir) = std::env::var_os("UFLINUX_LIVE_SESSION") else {
             return glib::ExitCode::FAILURE;
         };
@@ -1547,7 +1547,7 @@ pub fn run(first: bool) -> glib::ExitCode {
     } else {
         None
     };
-    let keymap = RefCell::new(Some(keymap::Keymap::new(first || cage)));
+    let keymap = RefCell::new(Some(keymap::Keymap::new(first || kiosk)));
     let app = adw::Application::builder()
         .application_id(if first {
             "org.uflinux.Setup"
@@ -1599,7 +1599,7 @@ pub fn run(first: bool) -> glib::ExitCode {
     });
     if first {
         app.run_with_args(&["uflinux-oobe"])
-    } else if cage {
+    } else if kiosk {
         app.run_with_args(&["uflinux-installer"])
     } else {
         app.run()

@@ -9,7 +9,7 @@ import time
 
 import pyatspi
 from gi.repository import GLib
-from pila_control import _request, window as pila_window
+from compositor_control import _request, window as compositor_window
 
 SWITCH_ROLES = ('switch', 'toggle button', 'check box')
 CHECKED = (pyatspi.STATE_CHECKED, pyatspi.STATE_PRESSED)
@@ -113,7 +113,7 @@ def set_switch(name, field, enabled):
     # Under emulation a click can miss while GTK is still updating the page.
     # Only retry while both the daemon and the switch still have the old value.
     for attempt in range(3):
-        pila_window('focus', app_id='org.uflinux.Settings')
+        compositor_window('focus', app_id='org.uflinux.Settings')
         if not changed():
             switch = wait(control, f'Missing interactive switch: {name}')
             if active(switch) != enabled:
@@ -129,7 +129,7 @@ def set_switch(name, field, enabled):
 
 
 # The page is already showing, and the whole section is written back on each change.
-pila_window('maximize', app_id='org.uflinux.Settings')
+compositor_window('maximize', app_id='org.uflinux.Settings')
 time.sleep(.3)
 before = state()['screen_capture']
 # Rows are looked up by their visible label, whichever widget set drew them:
@@ -187,17 +187,19 @@ with tempfile.TemporaryDirectory() as testdir:
     tool = ['uflinux-screencapture', '--silent']
     try:
         write_capture(dict(before, target='window'))
-        for args in ([], ['--record']):
+        for args in ([], ['--record'], ['--record', '--target', 'window']):
             process = subprocess.Popen(tool + args, env=env)
             try:
                 # Only the first read of each process gets the cold-start budget;
                 # every control after it is in a window that is already drawn.
                 budget = STARTUP
+                wait(lambda: active(capture_control(process, 'Window')), 'Saved Window target was not selected', budget)
                 if not args:
-                    wait(lambda: active(capture_control(process, 'Window (screenshots only)')), 'Saved Window target was not selected', budget)
                     budget = 80
                     record = wait(lambda: capture_control(process, 'Record'), 'Missing Record toggle')
                     click(record)
+                wait(lambda: active(capture_control(process, 'Window')), 'Recording changed the target', budget)
+                click(wait(lambda: capture_control(process, 'Area'), 'Missing area button'))
                 wait(lambda: capture_control(process, 'Drag to select an area'), 'Missing area selection', budget)
                 start = wait(lambda: capture_control(process, 'Start Recording'), 'Missing recording action')
                 assert not start.getState().contains(pyatspi.STATE_SENSITIVE)
@@ -207,10 +209,6 @@ with tempfile.TemporaryDirectory() as testdir:
                 if process.poll() is None:
                     process.terminate()
                     process.wait(timeout=5)
-        # This command also starts a fresh process under qemu-user.
-        rejected = subprocess.run(tool + ['--record', '--target', 'window'], env=env,
-                                  capture_output=True, timeout=STARTUP)
-        assert rejected.returncode == 1 and b'Window recording is unavailable' in rejected.stderr
     finally:
         write_capture(before)
-print('Overlay, recording shortcut and unsupported explicit target passed')
+print('Overlay, recording shortcut and explicit Window recording target passed')

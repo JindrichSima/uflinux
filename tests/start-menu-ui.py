@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Real GTK/pila launcher interactions in the private desktop smoke session."""
+"""Real GTK/UFlinux launcher interactions in the private desktop smoke session."""
 import json
-from pila_control import output as hotplug_output, pointer_click, primary_size
+from compositor_control import mode, scale, screenshot, state as compositor_state, output as hotplug_output, pointer_click, primary_size
 import os
 from pathlib import Path
 import signal
@@ -82,9 +82,25 @@ def menu(): return find('Start menu', 'frame')
 def click(item):
     action = item.queryAction(); assert action.nActions, item.name
     assert action.doAction(0)
+def launcher_button(name):
+    frame = menu() or find('Search', 'frame')
+    if not frame: return None
+    return next((a for a in tree(frame) if name_of(a) == name and showing(a)
+                 and role_of(a) in ('button', 'push button', 'toggle button')
+                 and a.queryAction().nActions), None)
+
+def open_user_menu():
+    # GtkMenuButton exposes activation on its internal toggle button.
+    click(wait(lambda: launcher_button('User menu'), 'Profile button missing'))
+    wait(lambda: launcher_button('User Settings'), 'User Settings missing')
+    lock = wait(lambda: launcher_button('Lock'), 'Lock missing from profile')
+    if 'UFLINUX_RDS_MODE' in os.environ:
+        assert not lock.getState().contains(pyatspi.STATE_SENSITIVE)
+    return wait(lambda: launcher_button('Log out'), 'Log out missing from profile')
+
 def diagnostics(kind, error, traceback):
     try:
-        command('grim', str(results / 'start-menu-failure.png'))
+        screenshot(str(results / 'start-menu-failure.png'))
         (results / 'start-menu-tree.json').write_text(json.dumps([(name_of(a), role_of(a)) for a in tree()], ensure_ascii=False, indent=2))
     except Exception: pass
     # A missing menu is usually because the resident desktop is gone: a client
@@ -109,7 +125,7 @@ def diagnostics(kind, error, traceback):
 sys.excepthook = diagnostics
 def open_menu(search_enabled=True):
     assert not menu(), 'An earlier Start menu remained open'
-    command('uflinux-desktop', '--start-menu', '--output', 'HEADLESS-1')
+    command('uflinux-desktop', '--start-menu', '--output', 'Meta-0')
     wait(menu, 'Start menu did not appear')
     wait(lambda: not find('Loading applications…'), 'Application catalog did not load')
     if search_enabled:
@@ -117,7 +133,7 @@ def open_menu(search_enabled=True):
         assert field.queryText().getText(0, -1) == '', 'Search was retained after hiding'
     else:
         assert not find('Search applications and files'), 'Start search was on by default'
-        command('grim', str(results / 'start-menu-default.png'))
+        screenshot(str(results / 'start-menu-default.png'))
     assert not find('Back to favorites'), 'Application browser was retained after hiding'
 
 bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
@@ -145,15 +161,51 @@ def stop_search_provider():
     os.kill(owner, signal.SIGTERM)
     wait(lambda: not search_running(), 'Search provider did not stop when asked to')
 
-def set_start_search(enabled, taskbar_search=None):
+def set_start_search(enabled, taskbar_search=None, files=None):
     appearance = json.loads(subprocess.check_output(
         ['uflinux-settingsctl', 'status'], text=True, timeout=10))['appearance']
     appearance['desktop']['start_menu_search'] = enabled
     if taskbar_search is not None:
         appearance['desktop']['search'] = taskbar_search
+    if files is not None:
+        appearance['desktop']['files'] = files
     subprocess.run(['uflinux-settingsctl', 'request'], input=json.dumps({
         'action': 'set-appearance', 'appearance': appearance,
     }), text=True, check=True, timeout=15)
+
+def search_tab(name):
+    frame = find('Search', 'frame')
+    return frame and next((a for a in tree(frame) if role_of(a) == 'page tab'
+                           and name_of(a) == name and showing(a)), None)
+
+def check_popup_remap():
+    # A pointer over the popup causes a motion event when it disappears.
+    # Reopen while GTK is still reusing the hidden Wayland surface.
+    from compositor_control import _request
+    _, height = primary_size()
+    _request(dict(cmd='move', x=166, y=height - 120))
+    def activate(name):
+        args = [] if name == 'hide' else [GLib.Variant('s', 'Meta-0')]
+        bus.call_sync('org.uflinux.Desktop', '/org/uflinux/Desktop', 'org.gtk.Actions',
+                      'Activate', GLib.Variant('(sava{sv})', (name, args, {})),
+                      None, Gio.DBusCallFlags.NO_AUTO_START, 5000, None)
+
+    with Path(os.environ['UFLINUX_DESKTOP_LOG']).open('rb') as stream:
+        stream.seek(0, os.SEEK_END)
+        for action in ('start-menu', 'search'):
+            for _ in range(10):
+                activate(action)
+                end = time.monotonic() + 10
+                chunk = b''
+                while b'UFLINUX_START_PAINT_US=' not in chunk:
+                    chunk += stream.read()
+                    assert b'gdk_frame_timings_throttling_hint' not in chunk, chunk[-2000:]
+                    assert time.monotonic() < end, f'{action} did not repaint on remap'
+                    time.sleep(.002)
+                activate('hide')
+                time.sleep(.018)
+        assert b'gdk_frame_timings_throttling_hint' not in stream.read()
+    wait(lambda: not menu() and not find('Search', 'frame'), 'Launcher stayed open')
 
 def search_text():
     field = find('Search applications and files')
@@ -310,7 +362,7 @@ fixture('keyboard', '000 UFLinux Keyboard Launch')
 fixture('hidden', 'UFLinux Fixture Hidden', 'Hidden=true\n')
 fixture('nodisplay', 'UFLinux Fixture NoDisplay', 'NoDisplay=true\n')
 fixture('only', 'UFLinux Fixture GNOME', 'OnlyShowIn=GNOME;\n')
-fixture('not', 'UFLinux Fixture NotHere', 'NotShowIn=pila;\n')
+fixture('not', 'UFLinux Fixture NotHere', 'NotShowIn=UFlinux;\n')
 fixture('try', 'UFLinux Fixture MissingTryExec', 'TryExec=/uflinux-test-does-not-exist\n')
 broken = apps / 'org.uflinux.NonexistentFixture.desktop'
 broken.write_text('[Desktop Entry]\nType=Application\nName=UFLinux Fixture Broken\nDBusActivatable=true\n')
@@ -356,14 +408,14 @@ try:
     command('wtype', '-k', 'Escape')
     wait(lambda: not find('Search', 'frame'), 'Escape did not dismiss Search after the handoff')
 
-    for mode in (1, 2):
-        set_start_search(False, taskbar_search=mode)
+    for search_mode in (1, 2):
+        set_start_search(False, taskbar_search=search_mode)
         open_menu(search_enabled=False)
         command('wtype', '-k', 'Return')
         wait(lambda: find('Back to favorites'), 'All Applications did not open before typing')
         command('wtype', '-k', 'dead_acute', '-k', 'e')
         wait(lambda: find('Search', 'frame') and search_text() == 'é',
-             f'Typing a composed character did not open Search in taskbar mode {mode}')
+             f'Typing a composed character did not open Search in taskbar mode {search_mode}')
         command('wtype', '-k', 'Escape')
         wait(lambda: not find('Search', 'frame'), 'Escape did not close Search')
     set_start_search(False, taskbar_search=0)
@@ -371,16 +423,40 @@ try:
     search_button = wait(lambda: find('Search', 'button') or find('Search', 'push button'),
                          'Taskbar search button did not appear')
     click(search_button)
-    wait(lambda: find('Search', 'frame'), 'Taskbar search did not open')
+    search_frame = wait(lambda: find('Search', 'frame'), 'Taskbar search did not open')
     wait(search_running, 'Taskbar search did not start its provider on demand')
+    button_x, _, button_width, _ = surface_bounds(search_button)
+    if button_width == 240:
+        field = wait(lambda: find('Search applications and files'), 'Search field missing')
+        wait(lambda: surface_bounds(field) == (button_x, surface_bounds(search_frame)[3] - 35, 240, 30),
+             'The editable search field did not align with the taskbar pill')
+    tabs = [wait(lambda: search_tab(name), f'{name} search tab missing')
+            for name in ('All', 'Apps', 'Files')]
+    widths = [surface_bounds(tab)[2] for tab in tabs]
+    assert min(widths) > 0 and max(widths) - min(widths) <= 1, widths
+    click(tabs[2])
+    wait(lambda: find('Type to search files and folders'), 'Files did not open')
+    try:
+        set_start_search(False, files=False)
+        wait(lambda: not search_tab('Files') and find('Favorites'),
+             'Disabling file search did not return to All')
+    finally:
+        set_start_search(False, files=True)
+    wait(lambda: search_tab('Files'), 'Files tab did not return')
+    click(wait(lambda: search_tab('Apps'), 'Apps tab missing'))
+    wait(lambda: find('All Applications'), 'Apps did not open the catalog')
+    wait(lambda: sum(role_of(a) == 'list' and showing(a) for a in tree(search_frame)) == 1,
+         'Search should expose a single results list to screen readers')
     command('uflinux-desktop', '--hide')
     wait(lambda: not find('Search', 'frame'), 'Taskbar search did not close')
     command('wtype', '-M', 'logo', '-k', 's', '-m', 'logo')
     wait(lambda: find('Search', 'frame'), 'Super+S did not open dedicated search')
     wait(lambda: search_text() == '', 'Search kept the previous typed query')
+    wait(lambda: find('Favorites'), 'Search did not reset the active tab to All')
     command('uflinux-desktop', '--hide')
     wait(lambda: not find('Search', 'frame'), 'Dedicated search did not close')
 
+    check_popup_remap()
     open_menu(search_enabled=False)
     def column_width():
         browse = find('All Applications', 'button') or find('All Applications', 'push button')
@@ -461,6 +537,9 @@ try:
     wait(lambda: find('Favorites'), 'Escape did not clear search')
     # Never actually end a session in this headless build harness.
     shutdown = wait(lambda: find('Shut down', 'button') or find('Shut down', 'push button'), 'Shutdown control missing')
+    power = [surface_bounds(launcher_button(name)) for name in ('Suspend', 'Restart', 'Shut down')]
+    assert all(w == h == 36 for _, _, w, h in power), power
+    assert all(b[0] - a[0] == 44 and a[1] == b[1] for a, b in zip(power, power[1:])), power
     home = wait(lambda: find('Home', 'button') or find('Home', 'push button'), 'Home control missing')
     original_bounds = (bounds(home), bounds(shutdown))
     click(shutdown)
@@ -469,14 +548,22 @@ try:
     assert (bounds(home), bounds(shutdown)) == original_bounds, 'Confirmation shifted the right column'
     click(find('Cancel', 'push button') or find('Cancel', 'button'))
     wait(lambda: not find('Cancel', 'push button') and not find('Cancel', 'button'), 'Shutdown confirmation did not close')
-    logout = wait(lambda: find('Log out'), 'Logout control missing')
-    click(logout)
+    assert not launcher_button('Log out') and not launcher_button('Lock')
+    open_user_menu()
+    screenshot(str(results / 'start-menu-profile.png'))
+    command('wtype', '-k', 'Escape')
+    wait(lambda: not launcher_button('Log out'), 'Escape did not dismiss the user menu')
+    assert menu(), 'Escape dismissed Start along with the user menu'
+    wait(lambda: launcher_button('User menu').getState().contains(pyatspi.STATE_FOCUSED),
+         'Closing the user menu did not restore profile focus')
+    click(open_user_menu())
     cancel = wait(lambda: find('Cancel', 'push button') or find('Cancel', 'button'), 'Logout did not ask for confirmation')
+    wait(lambda: cancel.getState().contains(pyatspi.STATE_FOCUSED), 'Log out did not focus Cancel')
     click(cancel)
     wait(lambda: not find('Cancel', 'push button') and not find('Cancel', 'button'), 'Cancel did not dismiss confirmation')
     assert menu(), 'Cancelling logout dismissed the menu'
     assert not Path('/tmp/uflinux-login1-actions.log').read_text(), 'Cancelling an action issued a power request'
-    click(logout)
+    click(open_user_menu())
     wait(lambda: find('Cancel', 'push button') or find('Cancel', 'button'), 'Logout confirmation did not reopen')
     command('wtype', '-k', 'Escape')
     wait(lambda: not find('Cancel', 'push button') and not find('Cancel', 'button'), 'Escape did not cancel confirmation')
@@ -484,7 +571,7 @@ try:
     wait(lambda: not menu(), 'Escape did not close the empty menu')
     # Consecutive Escape presses cancel confirmation and close the menu.
     open_menu()
-    click(wait(lambda: find('Log out'), 'Logout control missing'))
+    click(open_user_menu())
     wait(lambda: find('Cancel', 'push button') or find('Cancel', 'button'), 'Logout confirmation missing')
     command('wtype', '-k', 'Escape', '-k', 'Escape')
     wait(lambda: not menu(), 'Rapid Escape presses did not cancel confirmation and close Start')
@@ -520,16 +607,22 @@ try:
     click(settings_shortcut)
     wait(lambda: not menu(), 'Settings shortcut did not dismiss Start')
     wait(lambda: find('Settings', 'frame'), 'Settings shortcut did not open Settings')
-    command('uflinux-desktop', '--start-menu', '--output', 'HEADLESS-1')
+    command('uflinux-desktop', '--start-menu', '--output', 'Meta-0')
     wait(menu, 'Desktop command did not open Start while Settings is open')
+    open_user_menu()
+    click(launcher_button('User Settings'))
+    wait(lambda: not menu(), 'User Settings did not dismiss Start')
+    wait(lambda: find('My Account') and find('Manage'), 'User Settings did not open Users')
+    open_menu()
+    assert not launcher_button('Log out'), 'Profile menu remained open after dismissing Start'
     command('uflinux-desktop', '--start-menu')
     wait(lambda: not menu(), 'Desktop command did not hide Start')
-    command('uflinux-desktop', '--panel', 'network', '--output', 'HEADLESS-1')
+    command('uflinux-desktop', '--panel', 'network', '--output', 'Meta-0')
     wait(lambda: find('Network', 'frame'), 'Network panel did not appear')
     pointer_click(100, 100)
     wait(lambda: not find('Network', 'frame'), 'Outside click did not dismiss the Network panel')
     for panel, title, control in [('network', 'Network', 'Network Settings…'), ('bluetooth', 'Bluetooth', 'Bluetooth Settings…'), ('sound', 'Sound', 'Sound Settings…'), ('power', 'Power', 'Power Settings…')]:
-        command('uflinux-desktop', '--panel', panel, '--output', 'HEADLESS-1')
+        command('uflinux-desktop', '--panel', panel, '--output', 'Meta-0')
         frame = wait(lambda: find(title, 'frame'), title + ' panel did not appear')
         wait(lambda: find(control), title + ' control missing')
         snapshot = json.loads(subprocess.check_output(['uflinux-settingsctl', 'status'], text=True))
@@ -569,21 +662,21 @@ try:
         else:
             wait(lambda: shown('Brightness') == bool(snapshot['displays']['brightness']), 'Brightness visibility did not match the hardware')
             wait(lambda: shown('Power mode') == snapshot['power']['available'], 'Power profile visibility did not match availability')
-    command('uflinux-desktop', '--panel', 'power', '--output', 'HEADLESS-1')
+    command('uflinux-desktop', '--panel', 'power', '--output', 'Meta-0')
     wait(lambda: not find('Power', 'frame'), 'Power panel did not toggle closed')
     open_menu()
-    command('uflinux-desktop', '--panel', 'network', '--output', 'HEADLESS-1')
+    command('uflinux-desktop', '--panel', 'network', '--output', 'Meta-0')
     wait(lambda: not menu(), 'Quick settings did not replace Start')
-    command('uflinux-desktop', '--panel', 'network', '--output', 'HEADLESS-1')
+    command('uflinux-desktop', '--panel', 'network', '--output', 'Meta-0')
     open_menu()
     panel_click('External power')
     wait(lambda: find('Power', 'frame'), 'Taskbar power button was blocked by Start')
     assert not menu(), 'Taskbar quick-settings click left Start open'
-    command('uflinux-desktop', '--start-menu', '--output', 'HEADLESS-1')
+    command('uflinux-desktop', '--start-menu', '--output', 'Meta-0')
     wait(menu, 'Start did not replace panel')
     command('uflinux-desktop', '--start-menu')
     open_menu()
-    command('grim', str(results / 'start-menu.png'))
+    screenshot(str(results / 'start-menu.png'))
     # A genuine outside click dismisses the transparent layer.
     pointer_click(900, 80)
     wait(lambda: not menu(), 'Clicking outside the card did not dismiss it')
@@ -606,29 +699,41 @@ try:
     wait(lambda: not find('Search', 'frame'), 'Escape did not dismiss Search')
     # The selected monitor disappearing must close its layer immediately.
     hotplug_output(True)
-    wait(lambda: 'UF-TEST' in subprocess.check_output(['wlr-randr'], text=True), 'Virtual monitor was not added')
-    command('uflinux-desktop', '--start-menu', '--output', 'UF-TEST')
+    wait(lambda: 'Meta-1' in [o['name'] for o in compositor_state()['outputs']], 'Virtual monitor was not added')
+    command('uflinux-desktop', '--start-menu', '--output', 'Meta-1')
     wait(menu, 'Start did not open on the second output')
     command('wtype', '-k', 'f')
     wait(lambda: find('Search', 'frame') and search_text() == 'f', 'Typing on the second output did not open Search')
     assert json.loads(subprocess.check_output(
-        ['uflinux-desktop', '--status'], text=True, timeout=10))['output'] == 'UF-TEST'
+        ['uflinux-desktop', '--status'], text=True, timeout=10))['output'] == 'Meta-1'
     set_start_search(True)
-    command('uflinux-desktop', '--start-menu', '--output', 'UF-TEST')
+    command('uflinux-desktop', '--start-menu', '--output', 'Meta-1')
     wait(menu, 'Start did not reopen on the second output')
     hotplug_output(False)
     wait(lambda: not menu(), 'Start survived removal of its monitor')
-    command('wlr-randr', '--output', 'HEADLESS-1', '--scale', '1.25')
-    open_menu(); command('grim', str(results / 'start-menu-scaled.png')); close_menu()
-    command('wlr-randr', '--output', 'HEADLESS-1', '--scale', '1')
+    scale(1.25)
+    open_menu(); screenshot(str(results / 'start-menu-scaled.png')); close_menu()
+    scale(1)
     # Exercise bounded height on a small output, then restore its mode.
     output_size = primary_size()
-    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '640x480')
-    open_menu(); command('grim', str(results / 'start-menu-small.png')); close_menu()
-    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '%dx%d' % output_size)
+    mode('640x480')
+    open_menu(); screenshot(str(results / 'start-menu-small.png')); close_menu()
+    command('uflinux-desktop', '--search', '--output', 'Meta-0')
+    wait(lambda: find('Search', 'frame'), 'Compact Search missing')
+    click(wait(lambda: search_tab('Apps'), 'Apps filter missing'))
+    search('STRASSE launchprobe')
+    wait(lambda: find('UFLinux Fixture Straße'), 'Compact application search failed')
+    click(wait(lambda: launcher_button('More options'), 'Compact actions missing'))
+    wait(lambda: launcher_button('Open'), 'Compact result cannot be opened')
+    command('wtype', '-k', 'Escape')
+    wait(lambda: not launcher_button('Open'), 'Compact actions did not close')
+    assert find('Search', 'frame'), 'Closing compact actions dismissed Search'
+    command('uflinux-desktop', '--hide')
+    wait(lambda: not find('Search', 'frame'), 'Compact Search stayed open')
+    mode('%dx%d' % output_size)
     open_menu()
-    assert not find('Files', 'toggle button')
-    assert not find('Apps', 'toggle button')
+    assert not find('Files', 'page tab')
+    assert not find('Apps', 'page tab')
     close_menu()
 
     (results / 'start-menu.json').write_text(json.dumps({'gio_launch': True, 'unicode_search': True, 'visibility': True,

@@ -131,6 +131,7 @@ pub const PAGES: &[(&str, &str, bool)] = &[
     ("haptics", mark("Buttplug"), false),
     ("pointing-devices", mark("Pointing Devices"), false),
     ("displays", mark("Displays"), true),
+    ("graphics", mark("Graphics"), false),
     ("audio", mark("Sound"), false),
     ("power", mark("Power"), true),
     ("performance", mark("Performance"), true),
@@ -1317,7 +1318,7 @@ impl App {
         card.set_valign(gtk::Align::End);
         card.set_margin_end(8);
         card.set_margin_start(8);
-        card.set_margin_bottom(48);
+        card.set_margin_bottom(crate::popup::PANEL_INSET);
         card.set_size_request(available_width.min(400), -1);
         card.append(&scroll);
         root.add_overlay(&card);

@@ -1,20 +1,51 @@
-/* The same secondary-text size and error tint as the Settings card's pair in
-   shared/style.css; these two files load in different processes. */
-.uflinux-start-menu .description { opacity: 0.75; font-size: 0.95em; font-weight: 400; }
-.uflinux-start-menu .error { color: @error_color; padding: 8px; opacity: 1; }
-/* The shell is transparent and only the card paints a background. */
+/* Only the card paints onto the full-output input surface. */
 .uflinux-start-menu.start-shell { background: transparent; }
-/* Cairo renders the card shadow into a full-output surface. */
-.uflinux-start-menu.start-shell.software-renderer .uflinux-popup-card { box-shadow: none; }
-.uflinux-start-menu .start-heading { font-weight: 600; opacity: 0.7; padding: 3px 8px; }
+.uflinux-start-menu.software-renderer .uflinux-popup-card,
+.uflinux-start-menu.software-renderer popover.launcher-popover > contents {
+    box-shadow: none;
+}
+.uflinux-start-menu .description { color: var(--window-fg-color); opacity: 0.72; }
+.uflinux-start-menu .error { color: var(--error-color); padding: 6px; opacity: 1; }
+.uflinux-start-menu .start-heading { padding: 3px 8px; opacity: 0.72; }
 .uflinux-start-menu .start-apps { background: transparent; }
 .uflinux-start-menu .start-apps row { border-radius: 6px; padding: 0; }
-.uflinux-start-menu .start-apps row:selected { background: alpha(@theme_selected_bg_color, 0.45); }
+.uflinux-start-menu .start-apps row:selected {
+    background: color-mix(in srgb, var(--accent-bg-color) 42%, transparent);
+    color: var(--window-fg-color);
+}
 .uflinux-start-menu .start-app-row { min-height: 38px; padding: 2px 8px; }
-.uflinux-start-menu .start-shortcut { padding: 3px 6px; min-height: 28px; }
+.uflinux-start-menu .start-app-row .dim-label { font-size: 0.90em; opacity: 0.75; }
+.uflinux-start-menu .start-apps row:selected .dim-label { opacity: 0.9; }
+.uflinux-start-menu .start-shortcut {
+    min-height: 28px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-weight: normal;
+}
 .uflinux-start-menu .start-places { min-width: 192px; }
-.uflinux-start-menu .start-places image { -gtk-icon-size: 18px; }
-.uflinux-start-menu .start-places separator { margin: 8px 4px; }
-.uflinux-start-menu .start-power { min-width: 28px; min-height: 28px; padding: 3px; }
-.uflinux-start-menu .start-shortcut label { font-weight: normal; }
-.uflinux-start-menu .start-confirmation { background: @theme_bg_color; padding: 8px; border: 1px solid alpha(@theme_fg_color, 0.18); border-radius: 8px; }
+.uflinux-start-menu .start-profile > button { padding: 2px 4px; font-weight: normal; }
+.uflinux-start-menu .start-places > separator { margin: 2px 4px; }
+.uflinux-start-menu .start-folders separator { margin: 6px 4px; }
+.uflinux-start-menu .start-folders image { -gtk-icon-size: 18px; }
+.uflinux-start-menu .start-power { min-width: 36px; min-height: 36px; padding: 0; }
+.uflinux-start-menu .start-confirmation,
+popover.launcher-popover > contents {
+    background: var(--window-bg-color);
+    color: var(--window-fg-color);
+}
+.uflinux-start-menu .start-confirmation {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+popover.launcher-popover separator { margin: 2px 8px; }
+.uflinux-start-menu .compact .start-folders .start-shortcut {
+    padding: 2px 6px;
+}
+popover.launcher-popover > contents {
+    min-width: 184px;
+    padding: 4px;
+    border-radius: 14px;
+    outline: 1px solid alpha(currentColor, 0.22);
+    outline-offset: -1px;
+}

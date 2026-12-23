@@ -28,6 +28,8 @@ pub fn fallback(current: &[Output]) -> Result<Vec<OutputConfig>> {
             scale: 1.,
             transform: 0,
             adaptive_sync: false,
+            hdr: false,
+            six_bpc: false,
         })
         .collect::<Vec<_>>();
     validate::displays(&configs, current)?;
@@ -68,6 +70,8 @@ pub fn restore(saved: &[Output], current: &[Output]) -> Result<Vec<OutputConfig>
                 config.mode = usable_mode(output);
             }
             config.adaptive_sync &= output.adaptive_sync_control;
+            config.hdr &= output.hdr_control;
+            config.six_bpc &= output.six_bpc_control && !config.hdr;
             config.enabled &= config.mode.is_some();
             config
         })

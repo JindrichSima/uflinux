@@ -16,15 +16,7 @@ has_only_simpledrm() (
 )
 
 : "${XDG_RUNTIME_DIR:?A login session is required}"
-original_umask=$(umask)
-umask 077
-dir=${XDG_CONFIG_HOME:-"$HOME/.config"}/pila
-defaults=/etc/xdg/pila/uflinux.toml
-config=$dir/config.toml
-if [ "${UFLINUX_RDS_SESSION:-0}" != 1 ] && rv2_has_framebuffer; then
-    defaults=/etc/xdg/pila/uflinux-rv2.toml
-fi
-export UFLINUX_PILA_DEFAULTS=$defaults UFLINUX_COMPOSITOR_PID=$$
+export UFLINUX_COMPOSITOR=mutter UFLINUX_COMPOSITOR_PID=$$
 export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}" XCURSOR_THEME="${XCURSOR_THEME:-simp1e-cursors-adw-dark}"
 # Never source arbitrary shell input as keyboard settings.
 if [ -r /etc/uflinux-keyboard ]; then
@@ -38,86 +30,26 @@ fi
 if [ -n "${UFLINUX_USER_LAYOUT:-}" ]; then
     export XKB_DEFAULT_LAYOUT="$UFLINUX_USER_LAYOUT" XKB_DEFAULT_VARIANT="${UFLINUX_USER_VARIANT:-}"
 fi
-if ! mkdir -p "$dir" || ! uflinux-settingsctl migrate-pila ||
-   ! pila --check-config --config "$config"; then
-    echo "Using distribution Pila defaults for this session" >&2
-    unset UFLINUX_PILA_DEFAULTS
-    config=$defaults
+if [ "${UFLINUX_RDS_SESSION:-0}" = 1 ]; then
+    export UFLINUX_RDS_TRANSPORT=pipewire
+    exec /usr/bin/uflinux-compositor --headless --virtual-monitor "${UFLINUX_RDS_MODE:-1280x720@60}" \
+        --role=rds -- /usr/libexec/uflinux-autostart
 fi
-umask "$original_umask"
-set -- --config "$config" --command /usr/libexec/uflinux-autostart
-case "${UFLINUX_RDS_SESSION:-0}" in
-    1)
-        if [ -n "${WAYLAND_SOCKET:-}" ]; then
-            set -- "$@" --backend winit
-        else
-            set -- "$@" --backend headless --headless-outputs "HEADLESS-1:${UFLINUX_RDS_MODE:-1280x720@60}/fixed"
-        fi ;;
-    *)
-        set -- "$@" --backend udev
-        # Explicit driver choices belong to the user, including in child apps.
-        if [ -z "${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ]; then
-            ready="$XDG_RUNTIME_DIR/uflinux-compositor-ready"
-            rm -f "$ready"
-            if rv2_has_powervr; then
-                # The HDMI device scans out frames allocated through Mesa's
-                # render-only path. Let Mesa select the driver for that device.
-                if [ "${UFLINUX_PILA_RENDERER:-auto}" != gles ]; then
-                    if (
-                        rv2_enable_powervr
-                        exec sh -c '
-                            export UFLINUX_PILA_ATTEMPT=zink UFLINUX_COMPOSITOR_PID=$$
-                            exec pila "$@"
-                        ' pila "$@"
-                    ); then
-                        exit 0
-                    else
-                        status=$?
-                    fi
-                    [ "$status" = 75 ] && [ ! -e "$ready" ] || exit "$status"
-                fi
-                export UFLINUX_PILA_ATTEMPT=software GALLIUM_DRIVER=llvmpipe
-                export GSK_RENDERER="${GSK_RENDERER:-cairo}"
-                exec pila "$@"
-            fi
-            # With only simpledrm, leave Mesa's GBM driver selection automatic.
-            # Forcing kms_swrast can make EGL reject the framebuffer device.
-            if rv2_has_framebuffer || has_only_simpledrm; then
-                export UFLINUX_PILA_ATTEMPT=software GALLIUM_DRIVER=llvmpipe
-                export GSK_RENDERER="${GSK_RENDERER:-cairo}"
-                exec pila "$@"
-            fi
-            case "${UFLINUX_PILA_RENDERER:-auto}" in
-                gles) attempts=gles ;;
-                zink) attempts="zink gles" ;;
-                *) attempts="gles zink" ;;
-            esac
-            for driver in $attempts; do
-                if [ "$driver" = zink ]; then
-                    if [ ! -r /usr/lib/dri/zink_dri.so ] ||
-                       [ ! -x /usr/libexec/pila-vulkan-probe ] ||
-                       ! timeout 4 /usr/libexec/pila-vulkan-probe; then
-                        continue
-                    fi
-                fi
-                # A child shell sets the actual compositor PID even on ash.
-                if UFLINUX_PILA_ATTEMPT="$driver" sh -c '
-                    export UFLINUX_COMPOSITOR_PID=$$
-                    if [ "$UFLINUX_PILA_ATTEMPT" = zink ]; then
-                        export MESA_LOADER_DRIVER_OVERRIDE=zink UFLINUX_PILA_ZINK=1
-                    fi
-                    exec pila "$@"
-                ' pila "$@"; then
-                    exit 0
-                else
-                    status=$?
-                fi
-                # Only renderer initialization can request another attempt.
-                [ "$status" = 75 ] && [ ! -e "$ready" ] || exit "$status"
-            done
-            export UFLINUX_PILA_ATTEMPT=software MESA_LOADER_DRIVER_OVERRIDE=kms_swrast
-            export GSK_RENDERER="${GSK_RENDERER:-cairo}"
-        fi ;;
-esac
-# exec keeps UFLINUX_COMPOSITOR_PID valid until logout, including after a shell restart.
-exec pila "$@"
+set -- --wayland --role=desktop -- /usr/libexec/uflinux-autostart
+rv2_kiosk_graphics
+if [ -n "${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ]; then
+    exec /usr/bin/uflinux-compositor "$@"
+fi
+if has_only_simpledrm; then
+    export LIBGL_ALWAYS_SOFTWARE=1 GSK_RENDERER="${GSK_RENDERER:-cairo}"
+    exec /usr/bin/uflinux-compositor "$@"
+fi
+# Only a backend failure before a client has launched permits a retry.
+if /usr/bin/uflinux-compositor "$@"; then exit 0; else status=$?; fi
+[ "$status" = 75 ] || exit "$status"
+if ! rv2_has_powervr && [ -r /usr/lib/dri/zink_dri.so ] && [ -d /usr/share/vulkan/icd.d ]; then
+    if MESA_LOADER_DRIVER_OVERRIDE=zink /usr/bin/uflinux-compositor "$@"; then exit 0; else status=$?; fi
+    [ "$status" = 75 ] || exit "$status"
+fi
+export LIBGL_ALWAYS_SOFTWARE=1 GSK_RENDERER="${GSK_RENDERER:-cairo}"
+exec /usr/bin/uflinux-compositor "$@"

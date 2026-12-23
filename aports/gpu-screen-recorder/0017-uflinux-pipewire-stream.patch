@@ -1,0 +1,39 @@
+--- a/src/capture/portal.c
++++ b/src/capture/portal.c
+@@ -71,7 +71,8 @@
+ 
+     gsr_capture_portal_cleanup_plane_fds(self);
+     gsr_pipewire_video_deinit(&self->pipewire);
+-    gsr_dbus_screencast_close(&self->dbus, self->session_handle);
++    if(self->session_handle)
++        gsr_dbus_screencast_close(&self->dbus, self->session_handle);
+     free(self->session_handle);
+     self->session_handle = NULL;
+     gsr_dbus_deinit(&self->dbus);
+@@ -301,7 +302,25 @@
+ 
+     int pipewire_fd = 0;
+     uint32_t pipewire_node = 0;
+-    int response_status = gsr_capture_portal_setup_dbus(self, &pipewire_fd, &pipewire_node);
++    /* UFlinux passes a connected PipeWire socket as stdin. The parent
++     * owns the selected Mutter stream for the lifetime of the recording.
++     * No desktop permission is granted by a node number alone. */
++    const char *node = getenv("UFLINUX_PIPEWIRE_NODE");
++    int response_status = 0;
++    if(node) {
++        char *end;
++        const unsigned long id = strtoul(node, &end, 10);
++        struct stat st;
++        if(!*node || *end || id == 0 || id >= UINT32_MAX ||
++           fstat(STDIN_FILENO, &st) || !S_ISSOCK(st.st_mode))
++            return -1;
++        pipewire_fd = fcntl(STDIN_FILENO, F_DUPFD_CLOEXEC, 5);
++        if(pipewire_fd < 0)
++            return -1;
++        pipewire_node = (uint32_t)id;
++    } else {
++        response_status = gsr_capture_portal_setup_dbus(self, &pipewire_fd, &pipewire_node);
++    }
+     if(response_status != 0 && self->params.portal_running && !atomic_load(self->params.portal_running))
+         response_status = 1;
+     if(response_status != 0) {

@@ -4,4 +4,4 @@ set -eu
 # shellcheck source=/dev/null
 . /usr/libexec/uflinux-rv2-graphics
 rv2_kiosk_graphics
-exec /usr/libexec/uflinux-setup/cage -s -mlast -d -- /usr/bin/uflinux-oobe
+exec /usr/bin/uflinux-compositor --wayland --no-x11 --role=oobe -- /usr/bin/uflinux-oobe

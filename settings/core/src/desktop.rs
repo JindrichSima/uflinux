@@ -1,5 +1,16 @@
-//! Preferences shared by the shell, Settings and the Pila session layer.
+//! Preferences shared by the shell, Settings and the compositor.
 use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WindowRule {
+    pub app: String,
+    pub title: String,
+    pub output: String,
+    pub workspace: u32,
+    pub placement: u32,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Desktop {
@@ -22,6 +33,10 @@ pub struct Desktop {
     pub slide: bool,
     pub spread: bool,
     pub popups: bool,
+    pub animation_speed: u32,
+    pub prioritize: bool,
+    pub window_rules: Vec<WindowRule>,
+    pub shortcuts: std::collections::BTreeMap<String, String>,
 }
 impl Default for Desktop {
     fn default() -> Self {
@@ -45,6 +60,10 @@ impl Default for Desktop {
             slide: true,
             spread: true,
             popups: true,
+            animation_speed: 1,
+            prioritize: true,
+            window_rules: Vec::new(),
+            shortcuts: Default::default(),
         }
     }
 }
@@ -79,45 +98,25 @@ impl Desktop {
             }
         }
     }
-    pub fn layer(&self) -> crate::Result<String> {
-        if self.search > 2 || self.reduced_motion > 2 || self.corner > 3 || self.delay > 1000 {
+    pub fn validate(&self) -> crate::Result<()> {
+        if self.animation_speed > 2 || self.search > 2 || self.reduced_motion > 2 || self.corner > 3 || self.delay > 1000 {
             return Err(crate::mark("Invalid desktop preferences").into());
         }
-        let position =
-            ["top-left", "top-right", "bottom-left", "bottom-right"][self.corner as usize];
-        let duration = |on: bool, ms: u32| if on { ms.to_string() } else { "false".into() };
-        Ok(format!(
-            r#"dynamic-workspaces = {}
-automatic-motion = {}
-workspaces = 1
-[overview]
-hot-corner = {}
-hot-corner-position = "{}"
-hot-corner-delay = {}
-[animations]
-enabled = {}
-window-open = {}
-window-close = {}
-minimize = {}
-maximize = false
-hot-corner = false
-workspace = {}
-overview = {}
-layer = {}
-"#,
-            self.dynamic,
-            self.reduced_motion == 0,
-            self.hot_corner,
-            position,
-            self.delay,
-            self.motion(),
-            duration(self.open, 120),
-            duration(self.close, 90),
-            duration(self.minimize, 120),
-            duration(self.slide, 150),
-            duration(self.spread, 150),
-            duration(self.popups, 100)
-        ))
+        if self.window_rules.len() > 64 || self.window_rules.iter().any(|r| {
+            r.app.trim().is_empty() || r.workspace > 32 || r.placement > 4 ||
+            [&r.app, &r.title, &r.output].iter().any(|v| v.len() > 256 || v.chars().any(char::is_control))
+        }) {
+            return Err(crate::mark("Invalid window rule").into());
+        }
+        let mut used = std::collections::BTreeSet::new();
+        for (action, key) in &self.shortcuts {
+            if !matches!(action.as_str(), "overview" | "show-desktop" | "minimize" | "snap" | "uflinux-files" | "uflinux-settings")
+                || key.len() > 80 || !key.starts_with('<') || key.chars().any(char::is_control)
+                || !used.insert(key.to_lowercase()) {
+                return Err(crate::mark("Invalid or duplicate keyboard shortcut").into());
+            }
+        }
+        Ok(())
     }
 }
 #[cfg(test)]
@@ -141,14 +140,22 @@ mod tests {
     fn dynamic_desktops_are_opt_in() {
         let defaults: Desktop = serde_json::from_str("{}").unwrap();
         assert!(!defaults.dynamic);
-        assert!(
-            defaults
-                .layer()
-                .unwrap()
-                .contains("dynamic-workspaces = false")
-        );
+        assert!(defaults.validate().is_ok());
         let saved: Desktop = serde_json::from_str(r#"{"dynamic":true}"#).unwrap();
-        assert!(saved.layer().unwrap().contains("dynamic-workspaces = true"));
+        assert!(saved.dynamic);
+    }
+
+    #[test]
+    fn rule_and_shortcut_validation() {
+        let mut d = Desktop::default();
+        d.window_rules.push(WindowRule { app: "org.example.Editor".into(), ..Default::default() });
+        assert!(d.validate().is_ok());
+        d.window_rules[0].workspace = 33;
+        assert!(d.validate().is_err());
+        d.window_rules.clear();
+        d.shortcuts.insert("overview".into(), "<Super>z".into());
+        d.shortcuts.insert("snap".into(), "<Super>Z".into());
+        assert!(d.validate().is_err());
     }
 
     #[test]
@@ -156,9 +163,7 @@ mod tests {
         let mut d: Desktop = serde_json::from_str("{}").unwrap();
         assert_eq!(d.reduced_motion, 1);
         assert!(!d.motion_for("AMD Radeon"));
-        let default_layer = d.layer().unwrap();
-        assert!(default_layer.contains("automatic-motion = false"));
-        assert!(default_layer.contains("enabled = false"));
+        assert!(d.validate().is_ok());
         d = serde_json::from_str(r#"{"reduced_motion":0}"#).unwrap();
         for r in [
             "",
@@ -177,6 +182,6 @@ mod tests {
         d.reduced_motion = 2;
         assert!(d.motion_for("software"));
         d.corner = 4;
-        assert!(d.layer().is_err());
+        assert!(d.validate().is_err());
     }
 }

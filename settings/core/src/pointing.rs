@@ -85,7 +85,7 @@ impl Device {
     }
 }
 
-/// Pila encodes the hardware identity as lowercase hexadecimal bytes.
+/// The session encodes the hardware identity as lowercase hexadecimal bytes.
 pub fn valid_mouse_profile_id(id: &str) -> bool {
     (2..=512).contains(&id.len())
         && id.len().is_multiple_of(2)

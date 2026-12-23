@@ -1,40 +1,4 @@
 use crate::routes;
-use gio::prelude::*;
-
-async fn open_haptics(
-    conn: &gio::DBusConnection,
-    sender: &str,
-    params: glib::Variant,
-    invocation: &gio::DBusMethodInvocation,
-) -> Result<String> {
-    let invalid = crate::mark("Invalid controller connection");
-    if sender.is_empty() || params.get::<(glib::variant::Handle,)>().map(|h| h.0.0) != Some(0) {
-        return Err(invalid.into());
-    }
-    let fd = invocation
-        .message()
-        .unix_fd_list()
-        .filter(|l| l.length() == 1)
-        .ok_or(invalid)?
-        .get(0)
-        .map_err(|_| invalid)?;
-    check_permission(conn, sender, "org.uflinux.settings.haptics").await?;
-    let uid = bus::call(
-        conn,
-        "org.freedesktop.DBus",
-        "/org/freedesktop/DBus",
-        "org.freedesktop.DBus",
-        "GetConnectionUnixUser",
-        Some(&(sender,).to_variant()),
-    )
-    .await?
-    .get::<(u32,)>()
-    .ok_or(invalid)?
-    .0;
-    crate::haptics::serve(fd, uid)?;
-    Ok("ok".into())
-}
-
 use glib::variant::ToVariant;
 use settings_core::{bus, *};
 use sha2::{Digest, Sha256};
@@ -309,7 +273,7 @@ pub fn run() -> Result<()> {
                     let sender = sender.unwrap_or_default().to_owned();
                     glib::spawn_future_local(async move {
                         let result = if haptics {
-                            open_haptics(&conn, &sender, parameters, &invocation).await
+                            crate::haptics::open(&conn, &sender, parameters, &invocation).await
                         } else if background {
                             set_sign_in_background(&conn, &sender, parameters.child_value(0)).await
                         } else {

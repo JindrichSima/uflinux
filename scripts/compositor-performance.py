@@ -143,18 +143,18 @@ def record(args):
     identities = {}
     for prefix, proc in processes.items():
         name = (proc / 'comm').read_text().strip()
-        expected = 'uflinux-desktop' if prefix else ('labwc' if args.variant == 'labwc' else 'pila')
+        expected = 'uflinux-desktop' if prefix else ('labwc' if args.variant == 'labwc' else 'uflinux-composi')
         if name != expected:
             raise ValueError(f'Unexpected process {name}, expected {expected}')
         identities[prefix + 'binary'] = digest(proc / 'exe')
     renderer = os.environ.get('UFLINUX_RENDERER', '')
-    timing = 'default'
+    timing = 'adaptive'
     if args.variant in ('baseline', 'candidate'):
         # The recorder can be started from a shell with different overrides.
         entry = next((v for v in (processes[''] / 'environ').read_bytes().split(b'\0')
-                      if v.startswith(b'UFLINUX_PILA_TIMING=')), b'')
+                      if v.startswith(b'UFLINUX_FRAME_SCHEDULER=')), b'')
         mode = entry.partition(b'=')[2].decode(errors='replace')
-        if mode in ('margin', 'outputs', 'recovery', 'all'):
+        if mode in ('mutter', 'adaptive', 'immediate'):
             timing = mode
 
     setup = [platform.node(), platform.machine(), platform.release(), args.setup, args.hz,
@@ -232,12 +232,12 @@ def record(args):
 
 
 def compare(reports):
-    if any(row['variant'] not in ('labwc', 'pila', 'optimized') for row in reports):
+    if any(row['variant'] not in ('labwc', 'mutter', 'optimized') for row in reports):
         raise ValueError('Use paired for baseline/candidate reports')
     if len({tuple(row['setup']) for row in reports}) != 1:
         raise ValueError('Record the same system, monitor, refresh and workload')
     groups = {name: [r for r in reports if r['variant'] == name]
-              for name in ('labwc', 'pila', 'optimized')}
+              for name in ('labwc', 'mutter', 'optimized')}
     if any(len(group) < 3 for group in groups.values()):
         raise ValueError('Need at least three runs per variant')
     metrics = {name: {key: statistics.median(r[key] for r in rows) for key in
@@ -305,7 +305,7 @@ def paired(reports, change, primary):
     if len(pairs) < 3 or any(len(p) != 2 for p in pairs.values()):
         raise ValueError('At least three complete pairs are required')
     different = {k for k in fields if identities['candidate'][k] != identities['baseline'][k]}
-    if 'timing' in different and first['output'].startswith('HEADLESS-'):
+    if 'timing' in different and first['output'].startswith(('HEADLESS-', 'Meta-')):
         raise ValueError('Timing comparisons require a DRM/KMS output')
     if not different or not different <= varying:
         raise ValueError('Missing or undeclared configuration change')
@@ -355,7 +355,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     run = commands.add_parser('record')
-    run.add_argument('variant', choices=['labwc', 'pila', 'optimized', 'baseline', 'candidate'])
+    run.add_argument('variant', choices=['labwc', 'mutter', 'optimized', 'baseline', 'candidate'])
     run.add_argument('--pid', type=int, default=os.environ.get('UFLINUX_COMPOSITOR_PID'))
     run.add_argument('--hz', type=float, required=True)
     run.add_argument('--setup', required=True, help='GPU, driver, output, mode and scale')

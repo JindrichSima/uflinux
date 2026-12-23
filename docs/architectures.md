@@ -45,7 +45,7 @@ UFLinux provides a serial console, while the desktop can be tested with a headle
 Wayland backend. No remote-desktop service is enabled by default.
 
 Every target runs the Settings workspace unit tests during compilation
-(`cargo test --workspace --frozen`). Verification checks a headless Pila compositor, foreign-toplevel
+(`cargo test --workspace --frozen`). Verification checks a headless UFlinux compositor, window tracking
 protocol availability, terminal mapping, minimizing/focusing, panel survival,
 screenshot creation, and memory reporting. Missing physical battery/network/audio
 hardware is not represented as physical-device testing. The VM tests exercise real

@@ -1,5 +1,5 @@
 #!/bin/sh
-# RDP has only a virtual keyboard. Pila blocks it on the lock screen.
+# RDP has only a virtual keyboard. Remote sessions do not offer local authentication.
 if [ -n "${UFLINUX_RDS_MODE:-}" ]; then
     notify-send -u critical "Screen not locked" "Log out to end this remote session."
     exit 1
@@ -15,7 +15,7 @@ if ! mkfifo -m 600 "$lock/ready"; then
 fi
 (
     if ! /usr/bin/uflinux-lockscreen --lock >&3; then
-        # A dead lock client leaves Pila locked. The fallback can take over.
+        # A dead lock client leaves the compositor locked. The fallback can take over.
         swaylock --ready-fd 3 -c 102c46 || exit 1
     fi
     rm -f "$lock/ready"

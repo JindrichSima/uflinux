@@ -7,6 +7,7 @@ mod append;
 mod auth;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
+mod menu_icons;
 #[path = "../../shared/metrics.rs"]
 mod metrics;
 #[path = "../../shared/pages/mod.rs"]

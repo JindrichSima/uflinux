@@ -36,9 +36,6 @@ for name in FEATURES:
         parser.error('Invalid hardware result')
     if status in ('pass','fail') and not notes.strip():parser.error('Pass/fail requires the device, method and observation in notes')
     if virtual and status=='pass':parser.error('Virtual-machine results cannot certify physical hardware')
-    if name == 'hdr':
-        results[name]={'status':'unavailable','notes':'Pila 0.15 supports SDR only','evidence':'compositor'}
-        continue
     results[name]={'status':status,'notes':notes,'evidence':'operator-reported' if args.results else 'not-tested'}
 report={'schema':1,'recorded_utc':datetime.now(timezone.utc).isoformat(),
     'scope':'physical hardware inventory and operator evidence; not automatic certification',
@@ -46,7 +43,7 @@ report={'schema':1,'recorded_utc':datetime.now(timezone.utc).isoformat(),
         'board':board,'known_virtual_machine':virtual},
     'observed':{'about':state['about'],'renderer':state['displays']['renderer'],
         'outputs':state['displays']['outputs'],'brightness_devices':state['displays']['brightness'],
-        'hdr_requested':state['displays']['hdr_requested'],'hdr_activation':'SDR only',
+        'hdr_requested':state['displays']['hdr_requested'],'hdr_activation':state['displays']['hdr_status'],
         'power':state['power']},'results':results}
 output=args.output or Path('out-settings/checks')/platform.machine()/'hardware.json'
 output.parent.mkdir(parents=True,exist_ok=True)

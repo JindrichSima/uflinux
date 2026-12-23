@@ -1,6 +1,6 @@
 # UFLinux
 
-A minimal Alpine Linux desktop with Pila and a Windows 10-inspired taskbar built in
+A minimal Alpine Linux desktop with a [libmutter compositor](docs/compositor.md) and a Windows 10-inspired taskbar built in
 GTK4 with libadwaita quick settings. The initial source baseline is Alpine **3.25.0**.
 
 The repository builds Alpine packages and ISO images for `x86_64`, `aarch64`,
@@ -75,7 +75,7 @@ account printer and scanner device access and reveals the scanner app, and
 nothing runs until it is turned on.
 Boot **Standard** on a live ISO to open the [installer](docs/installing.md)
 directly. Choose **Install UFlinux** to install without starting the desktop, or
-**Try UFlinux** to open Pila and explore the system. The application menu
+**Try UFlinux** to open the desktop and explore the system. The application menu
 lets you reopen the installer in a window while your other apps stay open.
 
 Live ISOs provide **live / live** with passwordless local `doas` and **user / user**

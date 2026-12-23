@@ -1,0 +1,141 @@
+From 311c5f1e622184d729fdc3913b638bf919e25559 Mon Sep 17 00:00:00 2001
+From: UFLinux contributors <noreply@example.invalid>
+Date: Tue, 22 Dec 2026 22:47:16 +0100
+Subject: [PATCH] Prefer HEVC for automatic V4L2 recordings
+
+Try HEVC before H.264 when a V4L2 encoder is selected and the codec
+is automatic. Check codec availability, the video size and container
+compatibility before selecting it.
+
+Retry with V4L2 H.264 when automatic HEVC cannot be opened, before
+the existing fallbacks. Explicit codec choices keep their behavior.
+---
+ src/recorder/codec_select.c | 46 ++++++++++++++++++++++++-------------
+ src/recorder/recorder.c     | 10 +++++++-
+ 2 files changed, 39 insertions(+), 17 deletions(-)
+
+diff --git a/src/recorder/codec_select.c b/src/recorder/codec_select.c
+index 7e359cb..0a22590 100644
+--- a/src/recorder/codec_select.c
++++ b/src/recorder/codec_select.c
+@@ -611,12 +611,26 @@ gsr_video_codec select_appropriate_video_codec_automatically(vec2i video_size, b
+     }
+ }
+ 
++static gsr_video_codec select_v4l2_codec_automatically(vec2i video_size, const char *file_extension, const gsr_supported_video_codecs *supported_video_codecs) {
++    const bool hevc_allowed = LIBAVFORMAT_VERSION_INT >= AV_VERSION_INT(60, 10, 100) || strcmp(file_extension, "flv") != 0;
++    if(hevc_allowed && video_codec_can_be_selected_automatically(&supported_video_codecs->hevc, video_size, false)) {
++        gsr_log(GSR_LOG_LEVEL_INFO, "using hevc v4l2 encoder because a codec was not specified");
++        return GSR_VIDEO_CODEC_HEVC_V4L2;
++    }
++    if(video_codec_can_be_selected_automatically(&supported_video_codecs->h264, video_size, false)) {
++        gsr_log(GSR_LOG_LEVEL_INFO, "using h264 v4l2 encoder because hevc v4l2 is unavailable for this recording");
++        return GSR_VIDEO_CODEC_H264_V4L2;
++    }
++    return (gsr_video_codec)GSR_VIDEO_CODEC_AUTO;
++}
++
+ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *settings, const char *file_extension, gsr_egl *egl, bool *low_power, const AVCodec **video_codec) {
++    const bool video_codec_auto = settings->video_codec == (gsr_video_codec)GSR_VIDEO_CODEC_AUTO;
+     bool use_v4l2_encoder = false;
+ #ifdef GSR_V4L2_ENCODER
+     use_v4l2_encoder = (settings->video_encoder == GSR_VIDEO_ENCODER_HW_V4L2);
+-    if(use_v4l2_encoder && !video_codec_is_v4l2(settings->video_codec)) {
+-        if(settings->video_codec == (gsr_video_codec)GSR_VIDEO_CODEC_AUTO || settings->video_codec == GSR_VIDEO_CODEC_H264) {
++    if(use_v4l2_encoder && !video_codec_auto && !video_codec_is_v4l2(settings->video_codec)) {
++        if(settings->video_codec == GSR_VIDEO_CODEC_H264) {
+             settings->video_codec = GSR_VIDEO_CODEC_H264_V4L2;
+         } else if(settings->video_codec == GSR_VIDEO_CODEC_HEVC) {
+             settings->video_codec = GSR_VIDEO_CODEC_HEVC_V4L2;
+@@ -640,7 +654,7 @@ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *se
+     get_supported_video_codecs(egl, settings->video_codec, settings->video_encoder == GSR_VIDEO_ENCODER_HW_CPU, true, &supported_video_codecs_non_vulkan);
+ 
+     gsr_supported_video_codecs supported_video_codecs_vulkan = supported_video_codecs_non_vulkan;
+-    if(settings->video_codec == GSR_VIDEO_CODEC_AUTO && settings->video_encoder == GSR_VIDEO_ENCODER_HW_GPU) {
++    if(video_codec_auto && settings->video_encoder == GSR_VIDEO_ENCODER_HW_GPU) {
+         get_supported_video_codecs(egl, GSR_VIDEO_CODEC_H264_VULKAN, false, true, &supported_video_codecs_vulkan);
+     }
+ #ifdef GSR_V4L2_ENCODER
+@@ -654,7 +668,6 @@ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *se
+         ? &supported_video_codecs_vulkan
+         : &supported_video_codecs_non_vulkan;
+ 
+-    const bool video_codec_auto = settings->video_codec == (gsr_video_codec)GSR_VIDEO_CODEC_AUTO;
+     if(video_codec_auto) {
+         if(strcmp(file_extension, "webm") == 0) {
+ #ifdef GSR_V4L2_ENCODER
+@@ -669,8 +682,11 @@ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *se
+             gsr_log(GSR_LOG_LEVEL_INFO, "using h264 encoder because a codec was not specified");
+             settings->video_codec = GSR_VIDEO_CODEC_H264;
+         } else if(settings->video_encoder == GSR_VIDEO_ENCODER_HW_V4L2) {
+-            gsr_log(GSR_LOG_LEVEL_INFO, "using h264 v4l2 encoder because a codec was not specified");
+-            settings->video_codec = GSR_VIDEO_CODEC_H264_V4L2;
++            settings->video_codec = select_v4l2_codec_automatically(video_size, file_extension, &supported_video_codecs_non_vulkan);
++            if(settings->video_codec == (gsr_video_codec)GSR_VIDEO_CODEC_AUTO) {
++                gsr_log(GSR_LOG_LEVEL_ERROR, "no V4L2 video encoder supports the requested resolution and container");
++                return GSR_ERROR_NO_VIDEO_CODEC_AVAILABLE;
++            }
+         } else if(settings->video_encoder != GSR_VIDEO_ENCODER_HW_CPU) {
+             const bool yuv444 = settings->pixel_format == GSR_PIXEL_FORMAT_YUV444;
+             settings->video_codec = select_appropriate_video_codec_automatically(video_size, yuv444, &supported_video_codecs_non_vulkan);
+@@ -694,16 +710,14 @@ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *se
+ #ifdef GSR_V4L2_ENCODER
+                 // No GPU encoder available. If a v4l2 mem2mem encoder exists (raspberry pi, radxa, rockchip, ...) then use it.
+                 gsr_supported_video_codecs v4l2_video_codecs;
+-                if(gsr_get_supported_video_codecs_v4l2_m2m(&v4l2_video_codecs, settings->v4l2_device, true)
+-                    && (video_codec_can_be_selected_automatically(&v4l2_video_codecs.h264, video_size, false) || video_codec_can_be_selected_automatically(&v4l2_video_codecs.hevc, video_size, false))) {
++                if(gsr_get_supported_video_codecs_v4l2_m2m(&v4l2_video_codecs, settings->v4l2_device, true)) {
+                     set_supported_video_codecs_ffmpeg(NULL, NULL, &v4l2_video_codecs, egl->gpu_info.vendor);
+-                    const gsr_video_codec v4l2_codec = select_appropriate_video_codec_automatically(video_size, false, &v4l2_video_codecs);
+-                    if(v4l2_codec != (gsr_video_codec)-1) {
++                    const gsr_video_codec v4l2_codec = select_v4l2_codec_automatically(video_size, file_extension, &v4l2_video_codecs);
++                    if(v4l2_codec != (gsr_video_codec)GSR_VIDEO_CODEC_AUTO) {
+                         gsr_log(GSR_LOG_LEVEL_WARNING, "gpu encoding is not available on your system, using v4l2 mem2mem encoder at %s instead. Specify a codec with -v4l2-device if you have multiple encoder devices", gsr_v4l2_m2m_get_device_path());
+-                        force_v4l2_encoding(settings);
+-                        if(v4l2_codec == GSR_VIDEO_CODEC_HEVC)
+-                            settings->video_codec = GSR_VIDEO_CODEC_HEVC_V4L2;
+-                        memcpy(&supported_video_codecs_non_vulkan, &v4l2_video_codecs, sizeof(supported_video_codecs_non_vulkan));
++                        settings->video_encoder = GSR_VIDEO_ENCODER_HW_V4L2;
++                        settings->video_codec = v4l2_codec;
++                        supported_video_codecs_non_vulkan = v4l2_video_codecs;
+                         supported_video_codecs = &supported_video_codecs_non_vulkan;
+                     }
+                 }
+@@ -724,8 +738,8 @@ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *se
+     }
+ 
+     if(LIBAVFORMAT_VERSION_INT < AV_VERSION_INT(60, 10, 100) && strcmp(file_extension, "flv") == 0) {
+-        if(settings->video_codec != GSR_VIDEO_CODEC_H264) {
+-            settings->video_codec = GSR_VIDEO_CODEC_H264;
++        if(settings->video_codec != GSR_VIDEO_CODEC_H264 && settings->video_codec != GSR_VIDEO_CODEC_H264_V4L2) {
++            settings->video_codec = settings->video_encoder == GSR_VIDEO_ENCODER_HW_V4L2 ? GSR_VIDEO_CODEC_H264_V4L2 : GSR_VIDEO_CODEC_H264;
+             gsr_log(GSR_LOG_LEVEL_WARNING, "hevc/av1 is not compatible with flv in your outdated version of ffmpeg, falling back to h264 instead.");
+         }
+     } else if(strcmp(file_extension, "m3u8") == 0) {
+diff --git a/src/recorder/recorder.c b/src/recorder/recorder.c
+index 071d2f2..fdbda68 100644
+--- a/src/recorder/recorder.c
++++ b/src/recorder/recorder.c
+@@ -295,10 +295,18 @@ static int recorder_setup_video_encoder(gsr_recorder *self) {
+ 
+     const gsr_recorder_settings requested = self->settings;
+     const bool automatic_fallback = requested.portal_monitor &&
+-        requested.video_codec == GSR_VIDEO_CODEC_AUTO &&
++        requested.video_codec == (gsr_video_codec)GSR_VIDEO_CODEC_AUTO &&
+         requested.fallback_cpu_encoding && strcmp(self->file_extension, "webm") != 0;
+ 
+     int result = recorder_open_video_encoder(self);
++    if(result != GSR_ERROR_OK && requested.video_codec == (gsr_video_codec)GSR_VIDEO_CODEC_AUTO &&
++        self->settings.video_codec == GSR_VIDEO_CODEC_HEVC_V4L2) {
++        recorder_clear_video_encoder(self);
++        self->settings = requested;
++        force_v4l2_encoding(&self->settings);
++        gsr_log(GSR_LOG_LEVEL_WARNING, "V4L2 HEVC could not start, trying V4L2 H.264");
++        result = recorder_open_video_encoder(self);
++    }
+     if(result != GSR_ERROR_OK && automatic_fallback && self->settings.video_encoder != GSR_VIDEO_ENCODER_HW_CPU) {
+         if(!video_codec_is_vulkan(self->settings.video_codec)) {
+             recorder_clear_video_encoder(self);
+-- 
+2.56.1
+

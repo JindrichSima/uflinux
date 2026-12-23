@@ -1,12 +1,4 @@
-# What xdg-desktop-portal must be told before it will use this implementation at all. The key is
-# UseIn: the portal matches it against XDG_CURRENT_DESKTOP, which aports/uflinux/uflinux-session:6
-# exports as pila. A description naming no desktop is not offered at all, and one naming a different
-# desktop is ranked below every other implementation, so in both cases the interfaces go to a fallback
-# and the implementation registered by uflinux-desktop is never activated. Measured on 1.22.2: without
-# this key ten interfaces log "Choosing gtk.portal … as a last-resort fallback"; with it, none do. 1.22
-# warns that the key is deprecated but reads no replacement (neither use-mode= nor desktop-names= nor
-# a lowercase use-in= is accepted by 1.22.1 or 1.22.2), so this is the spelling that works today.
 [portal]
 DBusName=org.freedesktop.impl.portal.desktop.uflinux
-UseIn=pila
-Interfaces=org.freedesktop.impl.portal.FileChooser;org.freedesktop.impl.portal.Email;org.freedesktop.impl.portal.Access;org.freedesktop.impl.portal.Account;org.freedesktop.impl.portal.Notification;org.freedesktop.impl.portal.DynamicLauncher;org.freedesktop.impl.portal.Print;org.freedesktop.impl.portal.Inhibit;org.freedesktop.impl.portal.Settings;org.freedesktop.impl.portal.Lockdown;org.freedesktop.impl.portal.AppChooser;org.freedesktop.impl.portal.Usb;org.freedesktop.impl.portal.Clipboard;
+UseIn=UFlinux
+Interfaces=org.freedesktop.impl.portal.FileChooser;org.freedesktop.impl.portal.Email;org.freedesktop.impl.portal.Access;org.freedesktop.impl.portal.Account;org.freedesktop.impl.portal.Notification;org.freedesktop.impl.portal.DynamicLauncher;org.freedesktop.impl.portal.Print;org.freedesktop.impl.portal.Inhibit;org.freedesktop.impl.portal.Settings;org.freedesktop.impl.portal.Lockdown;org.freedesktop.impl.portal.AppChooser;org.freedesktop.impl.portal.Usb;org.freedesktop.impl.portal.Clipboard;org.freedesktop.impl.portal.Screenshot;org.freedesktop.impl.portal.GlobalShortcuts;

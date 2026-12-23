@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run as an unprivileged user inside an existing headless pila + PipeWire session.
+# Run as an unprivileged user inside an existing headless UFlinux + PipeWire session.
 set -eu
 results=/tmp/uflinux-settings-smoke-results
 mkdir -p "$results"
@@ -41,7 +41,7 @@ if [ "${UFLINUX_TEST_CONNMAN_FIXTURE:-0}" = 1 ]; then
 	python3 "$(dirname "$0")/settings-network-protocol.py"
 	python3 "$(dirname "$0")/settings-vpn-bluetooth-protocol.py"
 	# Authentication opens the quick panel through the normal activation path.
-	uflinux-desktop --panel network --output HEADLESS-1
+	uflinux-desktop --panel network --output Meta-0
 	uflinux-desktop --hide
 	sleep 1
 fi
@@ -98,7 +98,7 @@ python3 "$(dirname "$0")/start-menu-bench.py"
 G_DEBUG=fatal-criticals UFLINUX_SETTINGS_BENCH=1 /usr/bin/uflinux-settings --page network > "$results/ui.log" 2>&1 &
 gui=$!
 for _attempt in $(seq 1 30); do
-	pila msg --json windows > "$results/windows.txt"
+	python3 "$(dirname "$0")/compositor_control.py" windows > "$results/windows.txt"
 	grep -q org.uflinux.Settings "$results/windows.txt" && break
 	kill -0 "$gui"
 	sleep 1
@@ -111,16 +111,16 @@ for page in network displays audio power performance default-apps datetime appea
 	/usr/bin/uflinux-settings --page "$page"
 	sleep 1
 	kill -0 "$gui"
-	grim "$results/$page.png"
+	python3 "$(dirname "$0")/compositor_control.py" screenshot "$results/$page.png"
 	if [ "$page" = audio ]; then python3 "$(dirname "$0")/settings-audio-protocol.py"; fi
 	if [ "$page" = screen-capture ]; then
 		python3 "$(dirname "$0")/settings-capture-ui-protocol.py"
 	fi
 done
-uflinux-desktop --panel network --output HEADLESS-1
+uflinux-desktop --panel network --output Meta-0
 sleep 2
 kill -0 "$gui"
-grim "$results/quick-settings.png"
+python3 "$(dirname "$0")/compositor_control.py" screenshot "$results/quick-settings.png"
 python3 - "$daemon" "$gui" "$results/metrics.json" <<'PY'
 import json,sys,os,time,re
 from pathlib import Path
@@ -141,8 +141,8 @@ maps=Path('/proc',sys.argv[1],'maps').read_text()
 assert 'libgtk-4' in maps and 'libadwaita' in maps
 assert 'libadwaita' in Path('/proc',sys.argv[2],'maps').read_text()
 PY
-uflinux-desktop --panel network --output HEADLESS-1
-python3 "$(dirname "$0")/pila_control.py" close org.uflinux.Settings
+uflinux-desktop --panel network --output Meta-0
+python3 "$(dirname "$0")/compositor_control.py" close org.uflinux.Settings
 for _attempt in $(seq 1 10); do
 	kill -0 "$gui" 2>/dev/null || break
 	sleep 1

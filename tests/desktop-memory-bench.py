@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure desktop PSS and idle CPU in one disposable native pila session.
+"""Measure desktop PSS and idle CPU in one disposable native uflinux-compositor session.
 
 Run separately for baseline and replacement, at least three times each. This
 collector intentionally does not assert the release gate: latency, interactive
@@ -100,7 +100,6 @@ def main():
         runtime = Path(temporary)
         runtime.chmod(0o700)
         (runtime / 'config').mkdir()
-        (runtime / 'config/pila.toml').write_text('autostart=[]\ntool-configs=false\n[animations]\nenabled=false\n[shadow]\nenabled=false\n[xwayland]\nenabled=false\n')
         # Snapshot fixtures so edits during a long run cannot alter its inputs.
         fixtures = {}
         for name in ('mock-connman.py', 'mock-login1.py', 'desktop-tray-protocol.py'):
@@ -109,7 +108,7 @@ def main():
         env = dict(os.environ, XDG_RUNTIME_DIR=str(runtime), XDG_CONFIG_HOME=str(runtime / 'preferences'),
                    XDG_DATA_HOME=str(runtime / 'data'), XDG_CACHE_HOME=str(runtime / 'cache'),
                    PILA_HEADLESS_DEVICE='software', LP_NUM_THREADS='2', GSK_RENDERER='cairo',
-                   XDG_SESSION_TYPE='wayland', XDG_CURRENT_DESKTOP='pila',
+                   XDG_SESSION_TYPE='wayland', XDG_CURRENT_DESKTOP='UFlinux', UFLINUX_COMPOSITOR='mutter',
                    DBUS_SYSTEM_BUS_ADDRESS=os.environ['DBUS_SESSION_BUS_ADDRESS'])
         env['PATH'] = str(args.legacy_dir) + os.pathsep + env['PATH']
 
@@ -142,11 +141,11 @@ def main():
             return result.returncode == 0 and 'true' in result.stdout.lower()
 
         try:
-            compositor = spawn('pila', ['pila', '--backend', 'headless', '--config', runtime / 'config/pila.toml'])
+            compositor = spawn('compositor', ['uflinux-compositor', '--headless', '--virtual-monitor', '1920x1080@60', '--no-x11', '--role=test', '--wayland-display', 'wayland-bench'])
             spawn('connman', [sys.executable, fixtures['mock-connman.py']])
             spawn('login1', [sys.executable, fixtures['mock-login1.py']])
-            wait_for(lambda: any(runtime.glob('wayland-*.control')), 'Wayland socket')
-            env['WAYLAND_DISPLAY'] = next(runtime.glob('wayland-*.control')).stem
+            wait_for(lambda: (runtime / 'wayland-bench').is_socket(), 'Wayland socket')
+            env['WAYLAND_DISPLAY'] = 'wayland-bench'
             wait_for(lambda: dbus_owned('net.connman') and dbus_owned('org.freedesktop.login1'), 'device fixtures')
             if args.mode == 'baseline':
                 daemon = spawn('settingsd', [args.daemon])
@@ -188,16 +187,16 @@ def main():
             def cycle(menu):
                 if args.mode == 'replacement':
                     command = [args.desktop, '--start-menu'] if menu == 'start' else [args.desktop, '--panel', menu]
-                    run([*command, '--output', 'HEADLESS-1'])
+                    run([*command, '--output', 'Meta-0'])
                     wait_for(lambda: json.loads(run([args.desktop, '--status']))['popup'] == menu, f'{menu} open')
                     run([args.desktop, '--hide'])
                     wait_for(lambda: json.loads(run([args.desktop, '--status']))['popup'] is None, f'{menu} close')
                 elif menu == 'start':
-                    run([args.legacy_dir / 'uflinux-start-menu', '--output', 'HEADLESS-1'])
+                    run([args.legacy_dir / 'uflinux-start-menu', '--output', 'Meta-0'])
                     wait_for(lambda: 'visible=true' in run([args.legacy_dir / 'uflinux-start-menu', '--status']), 'Start open')
                     run([args.legacy_dir / 'uflinux-start-menu', '--hide'])
                 else:
-                    command = [args.legacy_dir / 'uflinux-settings', '--panel', menu, '--output', 'HEADLESS-1']
+                    command = [args.legacy_dir / 'uflinux-settings', '--panel', menu, '--output', 'Meta-0']
                     temporary_log = (args.output.parent / f'{args.output.stem}-quick.log').open('a')
                     quick = None
                     try:
@@ -242,7 +241,7 @@ def main():
             cpu = {p.pid: max(0, tree_measure(p.pid, ticks) - before[p.pid]) / os.sysconf('SC_CLK_TCK') / elapsed * 100
                    for p in accounting}
             result = {'mode': args.mode, 'cycles': args.cycles, 'accounting_version': 2,
-                      'environment': {'compositor': 'pila', 'renderer': 'cairo', 'backend': 'headless-mesa',
+                      'environment': {'compositor': 'uflinux-compositor', 'renderer': 'cairo', 'backend': 'headless-mesa',
                                       'outputs': 1, 'device_fixture': 'mock-connman-and-login1',
                                       'tray_fixture': 'desktop-tray-protocol', 'machine': os.uname().machine,
                                       'kernel': os.uname().release, 'catalog_sha256': catalog_digest(env),

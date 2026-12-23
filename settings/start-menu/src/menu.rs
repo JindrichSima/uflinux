@@ -2,14 +2,14 @@
 use crate::{
     app::App,
     catalog::{self, Catalog, Entry},
-    panel::{PANEL_BUTTON_WIDTH, SEARCH_WIDTH},
+    panel::{PANEL_BUTTON_WIDTH, SEARCH_BOX_MIN_WIDTH, SEARCH_WIDTH},
     start_search::{Hit, Search},
     widgets::{self, NO_TEXT, tr},
 };
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use std::{
-    cell::{Cell, RefCell},
+    cell::{Cell, OnceCell, RefCell},
     path::{Path, PathBuf},
     rc::{Rc, Weak},
     time::Instant,
@@ -28,19 +28,256 @@ struct SearchUi {
     entry: gtk::SearchEntry,
     status: gtk::Label,
     retry: gtk::Button,
-    dedicated: Option<DedicatedSearch>,
+    dedicated: Option<Rc<DedicatedSearch>>,
     indexed: Rc<Search>,
     available: Cell<bool>,
     selection_explicit: Cell<bool>,
     probe: RefCell<Option<glib::JoinHandle<()>>>,
     details_handler: Cell<Option<glib::SignalHandlerId>>,
-    css: gtk::CssProvider,
+}
+
+impl SearchUi {
+    fn scope(&self) -> Option<glib::GString> {
+        self.dedicated.as_ref()?.stack.visible_child_name()
+    }
 }
 
 struct DedicatedSearch {
-    tabs: gtk::Box,
-    filters: [gtk::ToggleButton; 3],
+    header: gtk::Box,
+    filters: adw::InlineViewSwitcher,
+    stack: adw::ViewStack,
+    files_page: adw::ViewStackPage,
+    label_width: Cell<i32>,
+    more: gtk::MenuButton,
+    popup: gtk::Popover,
     details: gtk::Box,
+    image: gtk::Image,
+    name: gtk::Label,
+    description: gtk::Label,
+    actions: gtk::Box,
+    new_window: gtk::Button,
+    pin: gtk::Button,
+    unpin: gtk::Button,
+    folder: gtk::Button,
+}
+
+impl DedicatedSearch {
+    fn new(menu: &Menu) -> Self {
+        let header = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        // Only the scope changes. Use the stack as the switcher's selection
+        // model and keep one stable, accessible results list below it.
+        let stack = adw::ViewStack::builder().enable_transitions(false).build();
+        let page = |id: &str, name: &str, icon: &str| {
+            stack.add_titled_with_icon(
+                &gtk::Box::new(gtk::Orientation::Vertical, 0),
+                Some(id),
+                &tr(name),
+                icon,
+            )
+        };
+        page("all", mark("All"), "system-search-symbolic");
+        page("apps", mark("Apps"), "view-grid-symbolic");
+        let files_page = page("files", mark("Files"), "folder-symbolic");
+        let filters = adw::InlineViewSwitcher::builder()
+            .stack(&stack)
+            .css_classes(["round"])
+            .display_mode(adw::InlineViewSwitcherDisplayMode::Both)
+            .homogeneous(true)
+            .can_shrink(true)
+            .hexpand(true)
+            .build();
+        let weak = menu.me.clone();
+        stack.connect_visible_child_name_notify(move |_| {
+            if let Some(menu) = weak.upgrade()
+                && let Some(search) = menu.search()
+            {
+                search.selection_explicit.set(false);
+                menu.query(&search);
+                menu.rebuild();
+                search.entry.grab_focus();
+            }
+        });
+        header.append(&filters);
+        let popup = gtk::Popover::builder().has_arrow(false).build();
+        popup.add_css_class("launcher-popover");
+        let more = gtk::MenuButton::builder()
+            .icon_name("view-more-symbolic")
+            .tooltip_text(tr("More options"))
+            .css_classes(["flat", "circular"])
+            .popover(&popup)
+            .build();
+        more.update_property(&[gtk::accessible::Property::Label(&tr("More options"))]);
+        header.append(&more);
+
+        let details = widgets::column();
+        details.add_css_class("search-details");
+        let image = gtk::Image::new();
+        image.set_pixel_size(64);
+        image.set_margin_top(12);
+        details.append(&image);
+        let name = gtk::Label::new(None);
+        name.add_css_class("title-3");
+        name.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        name.set_max_width_chars(24);
+        details.append(&name);
+        let description = widgets::description(NO_TEXT);
+        description.set_xalign(0.5);
+        description.set_justify(gtk::Justification::Center);
+        description.set_max_width_chars(28);
+        description.set_lines(3);
+        description.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+        details.append(&description);
+
+        // A single set of actions moves between the details pane and the
+        // narrow menu. Resolve the selection when invoked, including after
+        // asynchronous result updates or a pin change.
+        let actions = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        let action = |title, icon, invoke: fn(&Rc<Menu>)| {
+            let button = shortcut(title, icon);
+            let weak = menu.me.clone();
+            button.connect_clicked(move |_| {
+                if let Some(menu) = weak.upgrade() {
+                    if let Some(search) = menu.search()
+                        && let Some(ui) = &search.dedicated
+                    {
+                        ui.more.popdown();
+                    }
+                    invoke(&menu);
+                }
+            });
+            actions.append(&button);
+            button
+        };
+        action(
+            mark("Open"),
+            "uflinux-menu-media-playback-start-symbolic",
+            Menu::launch_selected,
+        );
+        let new_window = action(
+            mark("New window"),
+            "uflinux-menu-new-window-symbolic",
+            |menu| {
+                if let Some(Row::App(app)) = menu.selected_row()
+                    && app.new_window
+                    && let Some(info) =
+                        gio_unix::DesktopAppInfo::new(&app.id).filter(|i| i.should_show())
+                {
+                    let context =
+                        gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
+                    uflinux_settings_daemon::compositor::track_launch(&context);
+                    crate::graphics::prepare(info).launch_action("new-window", Some(&context));
+                    menu.hide();
+                }
+            },
+        );
+        let toggle = |menu: &Rc<Menu>| {
+            if let Some(Row::App(entry)) = menu.selected_row()
+                && let Some(panel) = menu.app.upgrade().and_then(|a| a.panel.borrow().clone())
+            {
+                panel.toggle_pin(&entry.id);
+                menu.show_details();
+            }
+        };
+        let pin = action(
+            mark("Pin to taskbar"),
+            "uflinux-menu-view-pin-symbolic",
+            toggle,
+        );
+        let unpin = action(
+            mark("Unpin from taskbar"),
+            "uflinux-menu-list-remove-symbolic",
+            toggle,
+        );
+        let folder = action(
+            mark("Open containing folder"),
+            "uflinux-menu-folder-open-symbolic",
+            |menu| {
+                if let Some(Row::File(hit)) = menu.selected_row()
+                    && let Some(dir) = Path::new(&hit.path).parent()
+                {
+                    let context =
+                        gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
+                    let uri = gio::File::for_path(dir).uri();
+                    uflinux_settings_daemon::compositor::track_launch(&context);
+                    glib::spawn_future_local(async move {
+                        let _ = crate::graphics::open_uri(&uri, &context).await;
+                    });
+                    menu.hide();
+                }
+            },
+        );
+        popup.set_child(Some(&actions));
+        details.set_visible(false);
+        Self {
+            header,
+            filters,
+            stack,
+            files_page,
+            label_width: Cell::new(0),
+            more,
+            popup,
+            details,
+            image,
+            name,
+            description,
+            actions,
+            new_window,
+            pin,
+            unpin,
+            folder,
+        }
+    }
+
+    fn set_wide(&self, wide: bool) {
+        self.more.popdown();
+        self.more.set_visible(!wide);
+        if wide {
+            self.popup.set_child(None::<&gtk::Widget>);
+            self.details.append(&self.actions);
+        } else {
+            self.details.remove(&self.actions);
+            self.popup.set_child(Some(&self.actions));
+            self.image.clear();
+        }
+    }
+
+    fn set_files(&self, files: bool) {
+        if !files && self.stack.visible_child_name().as_deref() == Some("files") {
+            self.stack.set_visible_child_name("all");
+        }
+        self.files_page.set_visible(files);
+        self.label_width.set(0);
+    }
+
+    fn fit_filters(&self, width: i32) {
+        use adw::InlineViewSwitcherDisplayMode::{Both, Icons};
+        // Measure the translated labels at their actual font size. Keep the
+        // full width while in icon mode so resizing doesn't oscillate.
+        if self.label_width.get() == 0 {
+            self.filters.set_display_mode(Both);
+            self.label_width
+                .set(self.filters.measure(gtk::Orientation::Horizontal, -1).1);
+        }
+        let actions = if self.more.get_visible() {
+            self.more.measure(gtk::Orientation::Horizontal, -1).1 + self.header.spacing()
+        } else {
+            0
+        };
+        self.filters
+            .set_display_mode(if width - actions < self.label_width.get() {
+                Icons
+            } else {
+                Both
+            });
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct Layout {
+    width: i32,
+    height: i32,
+    dedicated: bool,
+    search_offset: Option<i32>,
 }
 
 pub struct Menu {
@@ -48,17 +285,22 @@ pub struct Menu {
     output: RefCell<String>,
     app: Weak<App>,
     card: gtk::Box,
+    fade: crate::popup::CardFade,
     dedicated: Cell<bool>,
     dragging: Cell<bool>,
     prefs: RefCell<settings_core::desktop::Desktop>,
     left: gtk::Box,
     right: gtk::Overlay,
+    profile: gtk::MenuButton,
     me: Weak<Menu>,
     root: gtk::Overlay,
     search: RefCell<Option<Rc<SearchUi>>>,
     store: gio::ListStore,
     selection: gtk::SingleSelection,
     view: gtk::ListView,
+    scroll: gtk::ScrolledWindow,
+    empty: OnceCell<adw::StatusPage>,
+    search_controls: OnceCell<Rc<DedicatedSearch>>,
     heading: gtk::Label,
     browse: gtk::Button,
     error: gtk::Label,
@@ -67,6 +309,8 @@ pub struct Menu {
     loaded: Cell<bool>,
     closed: Cell<bool>,
     presentation: Cell<u64>,
+    pending_paint: Cell<Option<Instant>>,
+    layout: Cell<Option<Layout>>,
     busy: Cell<bool>,
     confirm: RefCell<Option<gtk::Box>>,
     confirmation_host: gtk::Box,
@@ -141,6 +385,8 @@ impl Menu {
                 window.set_anchor(edge, true);
             }
             crate::popup::select_monitor(&window, &output);
+        } else if uflinux_settings_daemon::compositor::active() {
+            window.set_title(Some(&format!("uflinux:menu:{output}")));
         }
         let root = gtk::Overlay::new();
         let empty = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -154,13 +400,15 @@ impl Menu {
         card.set_valign(gtk::Align::End);
         card.set_margin_start(8);
         card.set_margin_end(8);
-        card.set_margin_bottom(BAR_HEIGHT + 8);
+        card.set_margin_bottom(crate::popup::PANEL_INSET);
         root.add_overlay(&card);
         window.set_child(Some(&root));
         let left = gtk::Box::new(gtk::Orientation::Vertical, 8);
         left.set_hexpand(true);
         let heading = gtk::Label::new(Some(&tr("Favorites")));
+        heading.set_ellipsize(gtk::pango::EllipsizeMode::End);
         heading.set_xalign(0.0);
+        heading.add_css_class("heading");
         heading.add_css_class("start-heading");
         left.append(&heading);
         let store = gio::ListStore::new::<glib::BoxedAnyObject>();
@@ -191,8 +439,7 @@ impl Menu {
             label.set_hexpand(true);
             let labels = gtk::Box::new(gtk::Orientation::Vertical, 0);
             labels.set_hexpand(true);
-            // A vertical box stacks from the top, so without this the name sits high in the
-            // 38px row while the icon stays centered.
+            // Center both one-line and two-line labels against the icon.
             labels.set_valign(gtk::Align::Center);
             labels.append(&label);
             row.append(&labels);
@@ -277,30 +524,44 @@ impl Menu {
         error.set_visible(false);
         left.append(&error);
         let browse = shortcut(mark("All Applications"), "go-next-symbolic");
+        browse.set_tooltip_text(Some(&tr("All Applications")));
         left.append(&browse);
         card.append(&left);
-        let right = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        let right = gtk::Box::new(gtk::Orientation::Vertical, 4);
         right.add_css_class("start-places");
         let places = gtk::Box::new(gtk::Orientation::Vertical, 2);
         let account = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        let avatar = gtk::Image::from_icon_name("avatar-default-symbolic");
-        avatar.set_pixel_size(32);
-        account.append(&avatar);
         let name = glib::real_name();
         let name = name.to_string_lossy();
-        let login_os = glib::user_name();
-        let login = login_os.to_string_lossy();
-        let username = gtk::Label::new(Some(if name.is_empty() || name == "Unknown" {
+        let login = glib::user_name();
+        let login = login.to_string_lossy();
+        let name = if name.is_empty() || name == "Unknown" {
             &login
         } else {
             &name
-        }));
+        };
+        let avatar = gtk::Image::from_icon_name("avatar-default-symbolic");
+        avatar.set_pixel_size(32);
+        account.append(&avatar);
+        let username = gtk::Label::new(Some(name));
         username.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        username.set_max_width_chars(14);
         username.set_xalign(0.0);
         username.set_hexpand(true);
         account.append(&username);
-        places.append(&account);
-        places.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        let profile = gtk::MenuButton::builder()
+            .child(&account)
+            .always_show_arrow(true)
+            .css_classes(["flat", "start-profile"])
+            .tooltip_text(name.as_ref())
+            .build();
+        profile.update_property(&[
+            gtk::accessible::Property::Label(&tr("User menu")),
+            gtk::accessible::Property::Description(name),
+        ]);
+        right.append(&profile);
+        right.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        places.add_css_class("start-folders");
         let right_scroll = gtk::ScrolledWindow::builder()
             .vexpand(true)
             .min_content_height(64)
@@ -308,21 +569,19 @@ impl Menu {
             .child(&places)
             .build();
         right.append(&right_scroll);
-        let power_row = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+        let power_row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         power_row.set_halign(gtk::Align::End);
         let actions = [
-            (mark("Lock"), "system-lock-screen-symbolic", "Lock"),
-            (mark("Log out"), "system-log-out-symbolic", "Logout"),
-            (mark("Suspend"), "media-playback-pause-symbolic", "Suspend"),
+            (mark("Suspend"), "system-suspend-symbolic", "Suspend"),
             settings_core::power::SESSION_RESTART,
             settings_core::power::SESSION_SHUTDOWN,
         ];
         let power_buttons = actions
             .iter()
             .map(|(name, icon, _)| {
-                let b = icon_button(name, icon);
+                let b = icon_button(name, &format!("uflinux-menu-{icon}"));
                 b.add_css_class("start-power");
-                b.add_css_class("flat");
+                b.add_css_class("circular");
                 power_row.append(&b);
                 b
             })
@@ -344,17 +603,22 @@ impl Menu {
             dragging: Cell::new(false),
             left,
             right: right_overlay,
+            profile,
             prefs: Default::default(),
             dedicated: Cell::new(false),
             window,
             output: RefCell::new(output),
             app: Rc::downgrade(app),
             card,
+            fade: Default::default(),
             root,
             search: RefCell::new(None),
             store,
             selection,
             view,
+            scroll,
+            empty: OnceCell::new(),
+            search_controls: OnceCell::new(),
             heading,
             browse,
             error,
@@ -363,17 +627,27 @@ impl Menu {
             loaded: Cell::new(false),
             closed: Cell::new(false),
             presentation: Cell::new(0),
+            pending_paint: Cell::new(None),
+            layout: Cell::new(None),
             busy: Cell::new(false),
             confirm: RefCell::new(None),
             confirmation_host,
             monitor: RefCell::new(None),
         });
         menu.places(&places);
+        let weak = Rc::downgrade(&menu);
+        menu.profile.set_create_popup_func(move |button| {
+            if button.popover().is_none()
+                && let Some(menu) = weak.upgrade()
+            {
+                menu.build_profile_popup();
+            }
+        });
         owner.replace(Rc::downgrade(&menu));
         let weak = Rc::downgrade(&menu);
         menu.browse.connect_clicked(move |_| {
             if let Some(menu) = weak.upgrade() {
-                menu.all.set(!menu.all.get());
+                menu.show_all(!menu.all.get());
                 menu.rebuild();
                 menu.focus_launcher();
             }
@@ -392,29 +666,74 @@ impl Menu {
             }
         });
         for (button, (label, _, action)) in power_buttons.iter().zip(actions) {
-            if action == "Lock" && std::env::var_os("UFLINUX_RDS_MODE").is_some() {
-                button.set_sensitive(false);
-                button.set_tooltip_text(Some(&tr("Log out to end this remote session")));
-                continue;
-            }
             let weak = Rc::downgrade(&menu);
             button.connect_clicked(move |_| {
                 if let Some(menu) = weak.upgrade() {
-                    if matches!(action, "Suspend" | "Lock") {
+                    if action == "Suspend" {
                         menu.session_action(action);
                     } else {
                         menu.confirm_action(label, action);
                     }
                 }
             });
-            if !matches!(action, "Logout" | "Lock") {
-                Self::capability(&menu, button, label, action);
-            }
+            Self::capability(&menu, button, label, action);
         }
         menu.wire();
 
         menu
     }
+    fn build_profile_popup(&self) {
+        let popup = gtk::Popover::builder().has_arrow(false).build();
+        popup.add_css_class("launcher-popover");
+        let actions = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        let settings = shortcut(
+            mark("User Settings"),
+            "uflinux-menu-preferences-system-symbolic",
+        );
+        let lock = shortcut(mark("Lock"), "uflinux-menu-system-lock-screen-symbolic");
+        let logout = shortcut(mark("Log out"), "uflinux-menu-system-log-out-symbolic");
+        if std::env::var_os("UFLINUX_RDS_MODE").is_some() {
+            lock.set_sensitive(false);
+            lock.set_tooltip_text(Some(&tr("Log out to end this remote session")));
+        }
+        actions.append(&settings);
+        actions.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        actions.append(&lock);
+        actions.append(&logout);
+        popup.set_child(Some(&actions));
+        let weak = self.me.clone();
+        settings.connect_clicked(move |_| {
+            if let Some(menu) = weak.upgrade() {
+                menu.profile.popdown();
+                menu.settings("users");
+            }
+        });
+        let weak = self.me.clone();
+        lock.connect_clicked(move |_| {
+            if let Some(menu) = weak.upgrade() {
+                menu.profile.popdown();
+                menu.session_action("Lock");
+            }
+        });
+        let weak = self.me.clone();
+        logout.connect_clicked(move |_| {
+            if let Some(menu) = weak.upgrade() {
+                menu.confirm_action("Log out", "Logout");
+            }
+        });
+        let weak = self.me.clone();
+        popup.connect_closed(move |_| {
+            if let Some(menu) = weak.upgrade()
+                && menu.profile.is_mapped()
+                && menu.confirm.borrow().is_none()
+            {
+                menu.profile.grab_focus();
+            }
+        });
+        popup.set_offset(0, 4);
+        self.profile.set_popover(Some(&popup));
+    }
+
     pub fn is_search(&self) -> bool {
         self.dedicated.get()
     }
@@ -434,35 +753,16 @@ impl Menu {
         status.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         status.set_visible(false);
         let retry = gtk::Button::with_label(&tr("Try again"));
+        retry.add_css_class("pill");
+        retry.set_halign(gtk::Align::Center);
         retry.set_visible(false);
+        // Keep only the presentation widgets for the launcher's bounded
+        // lifetime. Each opening has a fresh provider, query and selection.
         let controls = dedicated.then(|| {
-            let tabs = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-            tabs.add_css_class("search-tabs");
-            let filters = [mark("All"), mark("Apps"), mark("Files")].map(|title| {
-                let button = gtk::ToggleButton::with_label(&tr(title));
-                button.add_css_class("flat");
-                tabs.append(&button);
-                button
-            });
-            filters[1].set_group(Some(&filters[0]));
-            filters[2].set_group(Some(&filters[0]));
-            filters[0].set_active(true);
-            let details = gtk::Box::new(gtk::Orientation::Vertical, 6);
-            details.add_css_class("search-details");
-            details.set_visible(false);
-            DedicatedSearch {
-                tabs,
-                filters,
-                details,
-            }
+            self.search_controls
+                .get_or_init(|| Rc::new(DedicatedSearch::new(self)))
+                .clone()
         });
-        let css = gtk::CssProvider::new();
-        css.load_from_string(include_str!("search.css"));
-        gtk::style_context_add_provider_for_display(
-            &gtk::prelude::WidgetExt::display(&self.window),
-            &css,
-            gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
         let search = Rc::new(SearchUi {
             entry,
             status,
@@ -473,7 +773,6 @@ impl Menu {
             selection_explicit: Cell::new(false),
             probe: RefCell::new(None),
             details_handler: Cell::new(None),
-            css,
         });
         self.search.replace(Some(search.clone()));
         self.left
@@ -502,6 +801,7 @@ impl Menu {
             let header = object.downcast_ref::<gtk::ListHeader>().unwrap();
             let label = gtk::Label::new(Some(&tr("Files and folders")));
             label.set_xalign(0.0);
+            label.add_css_class("heading");
             label.add_css_class("start-heading");
             header.set_child(Some(&label));
         });
@@ -571,22 +871,8 @@ impl Menu {
             }
         });
         if let Some(controls) = &search.dedicated {
-            self.left.prepend(&controls.tabs);
+            self.left.prepend(&controls.header);
             self.card.append(&controls.details);
-            for filter in &controls.filters {
-                let weak = self.me.clone();
-                let source = Rc::downgrade(&search);
-                filter.connect_toggled(move |button| {
-                    if button.is_active()
-                        && let (Some(menu), Some(search)) = (weak.upgrade(), source.upgrade())
-                    {
-                        search.selection_explicit.set(false);
-                        menu.query(&search);
-                        menu.rebuild();
-                        search.entry.grab_focus();
-                    }
-                });
-            }
             let weak = self.me.clone();
             search
                 .details_handler
@@ -599,6 +885,7 @@ impl Menu {
                 )));
         }
         self.update_search_preferences(&search);
+        self.show_details();
     }
 
     fn unmount_search(&self) -> bool {
@@ -624,13 +911,17 @@ impl Menu {
         self.left.remove(&search.status);
         self.left.remove(&search.retry);
         if let Some(controls) = &search.dedicated {
-            self.left.remove(&controls.tabs);
+            controls.more.popdown();
+            controls.stack.set_visible_child_name("all");
+            controls.filters.set_sensitive(true);
+            controls.image.clear();
+            for label in [&controls.name, &controls.description] {
+                label.set_text("");
+                label.set_tooltip_text(None);
+            }
+            self.left.remove(&controls.header);
             self.card.remove(&controls.details);
         }
-        gtk::style_context_remove_provider_for_display(
-            &gtk::prelude::WidgetExt::display(&self.window),
-            &search.css,
-        );
         true
     }
 
@@ -680,10 +971,8 @@ impl Menu {
     fn update_search_preferences(&self, search: &SearchUi) {
         let files = self.prefs.borrow().files;
         if let Some(dedicated) = &search.dedicated {
-            dedicated.filters[2].set_visible(files);
-            if !files && dedicated.filters[2].is_active() {
-                dedicated.filters[0].set_active(true);
-            }
+            self.layout.take();
+            dedicated.set_files(files);
             search.entry.set_placeholder_text(Some(&tr(if files {
                 "Search apps and files"
             } else {
@@ -704,18 +993,12 @@ impl Menu {
             return;
         }
         let prefs = self.prefs.borrow();
+        let scope = search.scope();
         search.indexed.set_text(
             &search.entry.text(),
             crate::start_search::Options {
-                apps: !search
-                    .dedicated
-                    .as_ref()
-                    .is_some_and(|d| d.filters[2].is_active()),
-                files: prefs.files
-                    && !search
-                        .dedicated
-                        .as_ref()
-                        .is_some_and(|d| d.filters[1].is_active()),
+                apps: scope.as_deref() != Some("files"),
+                files: prefs.files && scope.as_deref() != Some("apps"),
                 content: prefs.content,
                 hidden: prefs.hidden,
             },
@@ -726,9 +1009,10 @@ impl Menu {
         if self.dedicated.replace(dedicated) == dedicated {
             return;
         }
+        self.profile.popdown();
         self.dismiss_confirmation();
         self.unmount_search();
-        self.all.set(false);
+        self.show_all(false);
         self.failure("");
         self.card.set_homogeneous(dedicated);
         self.window.set_title(Some(&if dedicated {
@@ -738,134 +1022,81 @@ impl Menu {
         }));
         self.right.set_visible(!dedicated);
         self.browse.set_visible(!dedicated);
-        self.rebuild();
+        if !dedicated && !self.prefs.borrow().start_menu_search {
+            self.rebuild();
+        }
+    }
+
+    fn show_all(&self, all: bool) -> bool {
+        if self.all.replace(all) == all {
+            return false;
+        }
+        let text = tr(if all {
+            mark("Back to favorites")
+        } else {
+            mark("All Applications")
+        });
+        self.browse.set_tooltip_text(Some(&text));
+        self.browse
+            .update_property(&[gtk::accessible::Property::Label(&text)]);
+        if let Some(label) = self
+            .browse
+            .child()
+            .and_then(|row| row.last_child())
+            .and_downcast::<gtk::Label>()
+        {
+            label.set_text(&text);
+        }
+        true
+    }
+
+    fn selected_row(&self) -> Option<Row> {
+        let object = self
+            .selection
+            .selected_item()
+            .and_downcast::<glib::BoxedAnyObject>()?;
+        Some(object.borrow::<Row>().clone())
     }
 
     fn show_details(&self) {
         let Some(search) = self.search() else { return };
-        let Some(dedicated) = &search.dedicated else {
+        let Some(ui) = &search.dedicated else { return };
+        let selection = self.selected_row();
+        ui.more.set_sensitive(selection.is_some());
+        ui.details
+            .set_visible(!ui.more.get_visible() && selection.is_some());
+        let Some(row) = selection else {
+            ui.more.popdown();
+            ui.image.clear();
             return;
         };
-        let details = &dedicated.details;
-        if !details.is_visible() {
-            return;
-        }
-        while let Some(w) = details.first_child() {
-            details.remove(&w)
-        }
-        let Some(obj) = self
-            .selection
-            .selected_item()
-            .and_downcast::<glib::BoxedAnyObject>()
-        else {
-            return;
+        let (name, description, new_window, pinned, folder) = match &row {
+            Row::App(app) => {
+                let pinned = self
+                    .app
+                    .upgrade()
+                    .and_then(|a| a.panel.borrow().as_ref().map(|p| p.pinned(&app.id)));
+                (&app.name, &app.description, app.new_window, pinned, false)
+            }
+            Row::File(hit) => (
+                &hit.name,
+                &hit.path,
+                false,
+                None,
+                Path::new(&hit.path).parent().is_some(),
+            ),
         };
-        let row = obj.borrow::<Row>().clone();
-        let image = gtk::Image::new();
-        let (name, description) = match &row {
-            Row::App(e) => {
-                if let Ok(icon) = gio::Icon::for_string(&e.icon) {
-                    image.set_from_gicon(&icon);
-                }
-                (&e.name, &e.description)
-            }
-            Row::File(h) => {
-                if h.kind == "dir" {
-                    image.set_icon_name(Some("folder"))
-                } else {
-                    image.set_from_gicon(&gio::content_type_get_icon(
-                        h.mime.as_deref().unwrap_or("application/octet-stream"),
-                    ))
-                }
-                (&h.name, &h.path)
-            }
-        };
-        image.set_pixel_size(64);
-        image.set_margin_top(18);
-        details.append(&image);
-        let label = gtk::Label::new(Some(name));
-        label.add_css_class("title-3");
-        label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        label.set_max_width_chars(24);
-        label.set_tooltip_text(Some(name));
-        details.append(&label);
-        let note = widgets::description(description);
-        note.set_xalign(0.5);
-        note.set_justify(gtk::Justification::Center);
-        note.set_max_width_chars(28);
-        note.set_lines(3);
-        note.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
-        note.set_tooltip_text(Some(description));
-        details.append(&note);
-        details.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        let open = shortcut(mark("Open"), "go-next-symbolic");
-        let weak = self.me.clone();
-        open.connect_clicked(move |_| {
-            if let Some(m) = weak.upgrade() {
-                m.launch_selected()
-            }
-        });
-        details.append(&open);
-        match row {
-            Row::App(e) => {
-                if e.new_window {
-                    let new = shortcut(mark("New window"), "window-new-symbolic");
-                    let id = e.id.clone();
-                    let weak = self.me.clone();
-                    new.connect_clicked(move |_| {
-                        if let Some(m) = weak.upgrade()
-                            && let Some(info) =
-                                gio_unix::DesktopAppInfo::new(&id).filter(|i| i.should_show())
-                        {
-                            let context =
-                                gtk::prelude::WidgetExt::display(&m.window).app_launch_context();
-                            info.launch_action("new-window", Some(&context));
-                            m.hide();
-                        }
-                    });
-                    details.append(&new);
-                }
-                if let Some(panel) = self.app.upgrade().and_then(|a| a.panel.borrow().clone()) {
-                    let pinned = panel.pinned(&e.id);
-                    let pin = shortcut(
-                        if pinned {
-                            mark("Unpin from taskbar")
-                        } else {
-                            mark("Pin to taskbar")
-                        },
-                        "view-pin-symbolic",
-                    );
-                    let weak = self.me.clone();
-                    pin.connect_clicked(move |_| {
-                        panel.toggle_pin(&e.id);
-                        if let Some(m) = weak.upgrade() {
-                            m.show_details()
-                        }
-                    });
-                    details.append(&pin);
-                }
-            }
-            Row::File(hit) => {
-                if let Some(dir) = Path::new(&hit.path).parent() {
-                    let folder = shortcut(mark("Open containing folder"), "folder-open-symbolic");
-                    let uri = gio::File::for_path(dir).uri();
-                    let weak = self.me.clone();
-                    folder.connect_clicked(move |_| {
-                        if let Some(m) = weak.upgrade() {
-                            let context =
-                                gtk::prelude::WidgetExt::display(&m.window).app_launch_context();
-                            gio::AppInfo::launch_default_for_uri_async(
-                                &uri,
-                                Some(&context),
-                                gio::Cancellable::NONE,
-                                |_| {},
-                            );
-                            m.hide();
-                        }
-                    });
-                    details.append(&folder);
-                }
-            }
+        ui.new_window.set_visible(new_window);
+        ui.pin.set_visible(pinned == Some(false));
+        ui.unpin.set_visible(pinned == Some(true));
+        ui.folder.set_visible(folder);
+        if ui.details.get_visible() {
+            row_icon(&ui.image, &row);
+            ui.name.set_text(name);
+            ui.name.set_tooltip_text(Some(name));
+            ui.description.set_text(description);
+            ui.description.set_tooltip_text(Some(description));
+            ui.description.set_visible(!description.is_empty());
         }
     }
     pub fn matches_output(&self, output: &str) -> bool {
@@ -896,7 +1127,18 @@ impl Menu {
         }
     }
     fn escape(&self) {
+        if self.profile.is_active() {
+            self.profile.popdown();
+            return;
+        }
         if self.is_search() {
+            if let Some(search) = self.search()
+                && let Some(ui) = &search.dedicated
+                && ui.more.is_active()
+            {
+                ui.more.popdown();
+                return;
+            }
             self.hide();
             return;
         }
@@ -909,7 +1151,7 @@ impl Menu {
             .filter(|search| !search.entry.text().is_empty())
         {
             search.entry.set_text("");
-        } else if self.all.replace(false) {
+        } else if self.show_all(false) {
             self.rebuild();
             self.focus_launcher();
         } else {
@@ -930,6 +1172,7 @@ impl Menu {
             || !self.window.is_visible()
             || self.dragging.get()
             || self.busy.get()
+            || self.profile.is_active()
             || self.confirm.borrow().is_some()
             || modifiers
                 .intersects(Modifiers::SUPER_MASK | Modifiers::META_MASK | Modifiers::HYPER_MASK)
@@ -1015,12 +1258,13 @@ impl Menu {
         self.presentation
             .set(self.presentation.get().wrapping_add(1));
         self.card.set_opacity(1.);
+        self.profile.popdown();
         self.window.set_visible(false);
         if gtk4_layer_shell::is_supported() {
             self.window.set_keyboard_mode(KeyboardMode::None);
         }
         self.dismiss_confirmation();
-        let all = self.all.replace(false);
+        let all = self.show_all(false);
         let had_search = self.unmount_search();
         self.failure("");
         if had_search || all {
@@ -1045,7 +1289,7 @@ impl Menu {
         }
         search.entry.set_sensitive(available);
         if let Some(dedicated) = &search.dedicated {
-            dedicated.tabs.set_sensitive(available);
+            dedicated.filters.set_sensitive(available);
         }
         if !available {
             // Cancel both requests. Retain the entry text to retry the same query.
@@ -1099,42 +1343,51 @@ impl Menu {
         if gtk4_layer_shell::is_supported() {
             self.window.set_keyboard_mode(KeyboardMode::Exclusive);
         }
-        if !self.window.is_visible() {
-            crate::popup::animate_card(&self.card, self.prefs.borrow().popups);
-        }
+        let opening = !self.window.is_visible();
         self.window.present();
+        if opening {
+            self.fade.play(&self.card, self.prefs.borrow().popups);
+        }
         if let Some(app) = self.app.upgrade() {
             app.report_status();
         }
         self.layout(self.window.width(), self.window.height());
         self.focus_launcher();
         if std::env::var_os("UFLINUX_SETTINGS_BENCH").is_some() {
-            let weak = Rc::downgrade(self);
-            self.window.add_tick_callback(move |window, _| {
-                if !weak.upgrade().is_some_and(|menu| menu.loaded.get()) {
-                    return glib::ControlFlow::Continue;
-                }
-                if let Some(clock) = window.frame_clock() {
-                    let token = Rc::new(RefCell::new(None));
-                    let target = token.clone();
-                    let id = clock.connect_after_paint(move |clock| {
-                        eprintln!(
-                            "UFLINUX_START_MENU_FIRST_FRAME_MS={:.1}",
-                            began.elapsed().as_secs_f64() * 1000.0
-                        );
-                        eprintln!("UFLINUX_START_PAINT_US={}", glib::monotonic_time());
-                        if let Some(id) = target.borrow_mut().take() {
-                            clock.disconnect(id);
-                        }
-                    });
-                    token.replace(Some(id));
-                }
-                glib::ControlFlow::Break
-            });
+            self.pending_paint.set(Some(began));
         }
     }
     fn wire(self: &Rc<Self>) {
         crate::popup::manage_popup_surface(&self.window);
+        let weak = self.me.clone();
+        self.window.connect_unmap(move |_| {
+            if let Some(menu) = weak.upgrade() {
+                menu.layout.take();
+                menu.pending_paint.take();
+            }
+        });
+        // Observe frames that GTK paints anyway. A rapid hide must not leave
+        // a tick callback waiting for the next presentation's catalog.
+        if std::env::var_os("UFLINUX_SETTINGS_BENCH").is_some() {
+            let weak = self.me.clone();
+            self.window.connect_realize(move |window| {
+                if let Some(clock) = window.frame_clock() {
+                    let weak = weak.clone();
+                    clock.connect_after_paint(move |_| {
+                        if let Some(menu) = weak.upgrade()
+                            && menu.loaded.get()
+                            && let Some(began) = menu.pending_paint.take()
+                        {
+                            eprintln!(
+                                "UFLINUX_START_MENU_FIRST_FRAME_MS={:.1}",
+                                began.elapsed().as_secs_f64() * 1000.0
+                            );
+                            eprintln!("UFLINUX_START_PAINT_US={}", glib::monotonic_time());
+                        }
+                    });
+                }
+            });
+        }
         let weak = Rc::downgrade(self);
         self.window.connect_realize(move |window| {
             // Cairo has no shadow fast path: the card's box-shadow costs a
@@ -1164,7 +1417,6 @@ impl Menu {
         self.window.connect_map(move |window| {
             if let Some(menu) = weak.upgrade() {
                 menu.layout(window.width(), window.height());
-                menu.show_details();
                 menu.focus_launcher();
                 if let Some(monitor) = gtk4_layer_shell::is_supported()
                     .then(|| window.monitor())
@@ -1259,19 +1511,17 @@ impl Menu {
             glib::Propagation::Stop
         });
     }
-    fn place_entry(&self, entry: &gtk::SearchEntry, overlay: bool, offset: i32) {
+    fn place_entry(&self, entry: &gtk::SearchEntry, overlay: bool, offset: i32, column_width: i32) {
         let moved = entry.parent().as_ref() == Some(self.root.upcast_ref()) && !overlay
             || entry.parent().as_ref() == Some(self.left.upcast_ref()) && overlay;
         if moved {
             if overlay {
                 self.left.remove(entry);
-                entry.set_halign(gtk::Align::Start);
                 entry.set_valign(gtk::Align::End);
                 entry.add_css_class("taskbar-entry");
                 self.root.add_overlay(entry);
             } else {
                 self.root.remove_overlay(entry);
-                entry.set_halign(gtk::Align::Fill);
                 entry.set_valign(gtk::Align::Fill);
                 entry.remove_css_class("taskbar-entry");
                 self.left.append(entry);
@@ -1283,18 +1533,25 @@ impl Menu {
         } else {
             0
         });
-        entry.set_width_request(if overlay { SEARCH_WIDTH } else { -1 });
+        entry.set_width_request(if overlay { SEARCH_WIDTH } else { column_width });
+        entry.set_halign(if overlay || column_width > 0 {
+            gtk::Align::Start
+        } else {
+            gtk::Align::Fill
+        });
         if moved && self.window.is_visible() {
             entry.grab_focus();
         }
     }
-    fn search_offset(&self) -> i32 {
-        let output = self.output.borrow();
-        let active_monitor = self
-            .monitor
+    pub fn monitor_connector(&self) -> Option<glib::GString> {
+        self.monitor
             .borrow()
             .as_ref()
-            .and_then(|(monitor, _)| monitor.connector());
+            .and_then(|(monitor, _)| monitor.connector())
+    }
+    fn search_offset(&self) -> i32 {
+        let output = self.output.borrow();
+        let active_monitor = self.monitor_connector();
         let output = if output.is_empty() {
             active_monitor.as_deref().unwrap_or_default()
         } else {
@@ -1316,22 +1573,55 @@ impl Menu {
         }
         let dedicated = self.is_search();
         let wide = dedicated && width >= 660 && height >= 445;
-        let overlay = dedicated && self.prefs.borrow().search == 0 && width >= 920;
-        let search_offset = if overlay { self.search_offset() } else { 8 };
+        let overlay = dedicated && self.prefs.borrow().search == 0 && width >= SEARCH_BOX_MIN_WIDTH;
+        // Map, present and the surface layout signal can all deliver the same
+        // allocation. Reapply on remap or when the search entry changes.
+        let layout = Layout {
+            width,
+            height,
+            dedicated,
+            search_offset: overlay.then(|| self.search_offset()),
+        };
+        if self.layout.replace(Some(layout)) == Some(layout) {
+            return;
+        }
+        let search_offset = layout.search_offset.unwrap_or(8);
         let offset = search_offset.min((width - SEARCH_WIDTH).max(0));
         self.card.set_margin_start(search_offset);
+        let (max_width, max_height) = if dedicated {
+            (if wide { 680 } else { 520 }, 480)
+        } else {
+            (480, 560)
+        };
+        let card_width = (width - search_offset - 8).clamp(200, max_width);
+        if height < 510 {
+            self.right.add_css_class("compact");
+        } else {
+            self.right.remove_css_class("compact");
+        }
         self.card.set_size_request(
-            (width - search_offset - 8).clamp(200, if wide { 680 } else { 520 }),
-            (height - BAR_HEIGHT - 24).clamp(160, if dedicated { 480 } else { 560 }),
+            card_width,
+            (height - crate::popup::PANEL_INSET - 16).clamp(160, max_height),
         );
         if let Some(search) = self.search()
             && let Some(controls) = &search.dedicated
         {
-            if controls.details.is_visible() != wide {
-                controls.details.set_visible(wide);
+            // Keep the filters and entry stationary when an empty state spans
+            // both columns. The card has two 12px insets and a 12px gutter.
+            let column_width = if wide { (card_width - 36) / 2 } else { -1 };
+            let align = if wide {
+                gtk::Align::Start
+            } else {
+                gtk::Align::Fill
+            };
+            controls.header.set_halign(align);
+            controls.header.set_width_request(column_width);
+            if controls.more.get_visible() == wide {
+                controls.set_wide(wide);
                 self.show_details();
             }
-            self.place_entry(&search.entry, overlay, offset);
+            controls.fit_filters(if wide { column_width } else { card_width - 24 });
+            self.place_entry(&search.entry, overlay, offset, column_width);
         }
         if let Some(surface) = self.window.surface() {
             crate::popup::set_input_region(
@@ -1368,6 +1658,14 @@ impl Menu {
             }
         });
         self.monitor.replace(Some((monitor.clone(), id)));
+        // A keyboard shortcut can omit the output until the compositor
+        // places the popup. Update the active taskbar button on arrival.
+        if self.output.borrow().is_empty()
+            && self.window.is_visible()
+            && let Some(app) = self.app.upgrade()
+        {
+            app.report_status();
+        }
     }
     fn cleanup(&self) {
         if self.closed.replace(true) {
@@ -1396,19 +1694,16 @@ impl Menu {
         let search = self.search();
         let query = search.as_ref().map(|search| search.entry.text());
         let searching = query.as_ref().is_some_and(|q| !q.trim().is_empty());
-        let dedicated = search.as_ref().and_then(|search| search.dedicated.as_ref());
-        let all = self.all.get() || dedicated.is_some_and(|d| d.filters[1].is_active());
+        let scope = search.as_ref().and_then(|search| search.scope());
+        let all = self.all.get() || scope.as_deref() == Some("apps");
+        let files_only = scope.as_deref() == Some("files");
         let data = self.catalog.borrow();
         let mut rows = Vec::new();
         let mut status = "";
         if let Some(search) = search.as_ref().filter(|_| searching) {
             search.indexed.results(|apps, files| {
                 for hit in &apps.hits {
-                    if let Some(entry) = data
-                        .entries
-                        .iter()
-                        .find(|e| e.path.as_deref() == Some(Path::new(&hit.path)))
-                    {
+                    if let Some(entry) = data.find_path(Path::new(&hit.path)) {
                         rows.push(Row::App(entry.clone()));
                     }
                 }
@@ -1424,7 +1719,7 @@ impl Menu {
                 };
             });
         } else {
-            let entries = if dedicated.is_some_and(|d| d.filters[2].is_active()) {
+            let entries = if files_only {
                 status = mark("Type to search files and folders");
                 &[][..]
             } else if all {
@@ -1438,7 +1733,9 @@ impl Menu {
             if !search.available.get() {
                 status = mark("Search unavailable. Check UFlinux Files and try again.");
             }
-            search.status.set_visible(!status.is_empty());
+            search
+                .status
+                .set_visible(!rows.is_empty() && !status.is_empty());
             if !status.is_empty() {
                 search.status.set_text(&tr(status));
             }
@@ -1452,43 +1749,34 @@ impl Menu {
         } else {
             "Favorites"
         }));
-        self.browse.set_tooltip_text(Some(&tr(if self.all.get() {
-            mark("Back to favorites")
-        } else {
-            mark("All Applications")
-        })));
-        if let Some(row) = self.browse.child().and_downcast::<gtk::Box>() {
-            if let Some(label) = row.last_child().and_downcast::<gtk::Label>() {
-                label.set_text(&tr(if self.all.get() {
-                    mark("Back to favorites")
-                } else {
-                    mark("All Applications")
-                }));
-            }
-        }
-        self.browse
-            .update_property(&[gtk::accessible::Property::Label(&tr(if self.all.get() {
-                mark("Back to favorites")
-            } else {
-                mark("All Applications")
-            }))]);
-        // Preserve bound rows and their icons when returning to the same screen.
-        let unchanged = self.store.n_items() as usize == rows.len()
-            && rows.iter().enumerate().all(|(index, entry)| {
-                self.store
-                    .item(index as u32)
-                    .and_downcast::<glib::BoxedAnyObject>()
-                    .is_some_and(|object| *object.borrow::<Row>() == *entry)
-            });
-        if !unchanged {
+        // File hits often arrive after the apps. Keep unchanged rows bound
+        // so their icons, accessibility objects and selection survive.
+        let old_len = self.store.n_items() as usize;
+        let new_len = rows.len();
+        let matches = |old: usize, new: usize| {
+            self.store
+                .item(old as u32)
+                .and_downcast::<glib::BoxedAnyObject>()
+                .is_some_and(|object| *object.borrow::<Row>() == rows[new])
+        };
+        let common = old_len.min(new_len);
+        let prefix = (0..common).take_while(|&i| matches(i, i)).count();
+        if prefix != old_len || prefix != new_len {
+            let suffix = (1..=common - prefix)
+                .take_while(|&i| matches(old_len - i, new_len - i))
+                .count();
             let selected = self
                 .selection
                 .selected_item()
                 .and_downcast::<glib::BoxedAnyObject>()
                 .and_then(|object| rows.iter().position(|row| *object.borrow::<Row>() == *row));
-            let objects: Vec<_> = rows.into_iter().map(glib::BoxedAnyObject::new).collect();
-            self.store.splice(0, self.store.n_items(), &objects);
-            if !objects.is_empty() {
+            let objects: Vec<_> = rows
+                .drain(prefix..new_len - suffix)
+                .map(glib::BoxedAnyObject::new)
+                .collect();
+            self.store
+                .splice(prefix as u32, (old_len - prefix - suffix) as u32, &objects);
+            if new_len > 0 {
                 let preserve = !searching
                     || search
                         .as_ref()
@@ -1500,12 +1788,34 @@ impl Menu {
                 });
             }
         }
-        if self.loaded.get() && self.store.n_items() == 0 && status.is_empty() {
-            self.heading.set_text(&tr(if !searching {
-                mark("No applications available")
+        let empty = self.loaded.get() && self.store.n_items() == 0;
+        // File rows already have a "Files and folders" section heading.
+        self.heading.set_visible(!empty && !files_only);
+        self.scroll.set_visible(!empty);
+        if empty {
+            let page = self.empty.get_or_init(|| {
+                let page = adw::StatusPage::builder()
+                    .css_classes(["compact"])
+                    .vexpand(true)
+                    .build();
+                self.left.insert_child_after(&page, Some(&self.heading));
+                page
+            });
+            page.set_icon_name(Some(if searching || !status.is_empty() {
+                "system-search-symbolic"
             } else {
-                mark("No matching results")
+                "view-app-grid-symbolic"
             }));
+            page.set_title(&tr(if !status.is_empty() {
+                status
+            } else if searching {
+                mark("No matching results")
+            } else {
+                mark("No applications available")
+            }));
+            page.set_visible(true);
+        } else if let Some(page) = self.empty.get() {
+            page.set_visible(false);
         }
     }
     pub fn failure(&self, message: &str) {
@@ -1539,7 +1849,10 @@ impl Menu {
         }
         let (launch, failure) = match &*object.borrow::<Row>() {
             Row::App(entry) => {
-                if entry.id == "org.uflinux.Settings.desktop" {
+                if entry.id == "org.uflinux.Settings.desktop"
+                    && !settings_core::graphics::load()
+                        .contains_key("native:org.uflinux.Settings.desktop")
+                {
                     self.settings("network");
                     return;
                 }
@@ -1552,6 +1865,7 @@ impl Menu {
                     }
                     return;
                 };
+                let info = crate::graphics::prepare(info);
                 if entry.id == catalog::TERMINAL
                     && self
                         .search()
@@ -1561,6 +1875,7 @@ impl Menu {
                 {
                     let context =
                         gtk::prelude::WidgetExt::display(&self.window).app_launch_context();
+                    uflinux_settings_daemon::compositor::track_launch(&context);
                     info.launch_action("new-window", Some(&context));
                     self.hide();
                     return;
@@ -1584,14 +1899,13 @@ impl Menu {
         self.view.set_sensitive(false);
         self.failure("");
         let context = gtk::prelude::WidgetExt::display(&self.window).app_launch_context();
+        uflinux_settings_daemon::compositor::track_launch(&context);
         let weak = Rc::downgrade(self);
         let presentation = self.presentation.get();
         glib::MainContext::default().spawn_local(async move {
             let result = match launch {
                 Launch::App(info) => info.launch_uris_future(&[], Some(&context)).await,
-                Launch::File(uri) => {
-                    gio::AppInfo::launch_default_for_uri_future(&uri, Some(&context)).await
-                }
+                Launch::File(uri) => crate::graphics::open_uri(&uri, &context).await,
             };
             if let Some(menu) = weak.upgrade() {
                 menu.busy.set(false);
@@ -1616,33 +1930,33 @@ impl Menu {
         self.place(
             parent,
             mark("Home"),
-            "user-home-symbolic",
+            "uflinux-menu-user-home-symbolic",
             Some(home.clone()),
         );
         for (name, icon, kind) in [
             (
                 mark("Documents"),
-                "folder-documents-symbolic",
+                "uflinux-menu-folder-documents-symbolic",
                 glib::UserDirectory::Documents,
             ),
             (
                 mark("Downloads"),
-                "folder-download-symbolic",
+                "uflinux-menu-folder-download-symbolic",
                 glib::UserDirectory::Downloads,
             ),
             (
                 mark("Music"),
-                "folder-music-symbolic",
+                "uflinux-menu-folder-music-symbolic",
                 glib::UserDirectory::Music,
             ),
             (
                 mark("Pictures"),
-                "folder-pictures-symbolic",
+                "uflinux-menu-folder-pictures-symbolic",
                 glib::UserDirectory::Pictures,
             ),
             (
                 mark("Videos"),
-                "folder-videos-symbolic",
+                "uflinux-menu-folder-videos-symbolic",
                 glib::UserDirectory::Videos,
             ),
         ] {
@@ -1650,7 +1964,7 @@ impl Menu {
             self.place(parent, name, icon, path);
         }
         parent.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        let settings = shortcut("Settings", "preferences-system-symbolic");
+        let settings = shortcut("Settings", "uflinux-menu-preferences-system-symbolic");
         let weak = Rc::downgrade(self);
         settings.connect_clicked(move |_| {
             if let Some(menu) = weak.upgrade() {
@@ -1658,13 +1972,15 @@ impl Menu {
             }
         });
         parent.append(&settings);
-        let terminal = shortcut("Terminal", "utilities-terminal-symbolic");
+        let terminal = shortcut("Terminal", "uflinux-menu-utilities-terminal-symbolic");
         let weak = Rc::downgrade(self);
         terminal.connect_clicked(move |_| {
             if let Some(menu) = weak.upgrade() {
                 if let Some(info) = gio_unix::DesktopAppInfo::new(catalog::TERMINAL) {
                     let context =
                         gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
+                    uflinux_settings_daemon::compositor::track_launch(&context);
+                    let info = crate::graphics::prepare(info);
                     if info.list_actions().iter().any(|a| a == "new-window") {
                         info.launch_action("new-window", Some(&context));
                     } else if let Err(error) = info.launch(&[], Some(&context)) {
@@ -1700,9 +2016,9 @@ impl Menu {
                     let presentation = menu.presentation.get();
                     let context =
                         gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
+                    uflinux_settings_daemon::compositor::track_launch(&context);
                     glib::MainContext::default().spawn_local(async move {
-                        let result =
-                            gio::AppInfo::launch_default_for_uri_future(&uri, Some(&context)).await;
+                        let result = crate::graphics::open_uri(&uri, &context).await;
                         if let Some(menu) = weak.upgrade() {
                             if menu.presentation.get() != presentation || !menu.window.is_visible()
                             {
@@ -1778,6 +2094,7 @@ impl Menu {
         if self.busy.get() {
             return;
         }
+        self.profile.popdown();
         self.dismiss_confirmation();
         // Keep confirmation in the same native surface so keyboard focus and
         // rapid Escape events cannot get stranded in a closing Wayland popup.
@@ -1832,18 +2149,7 @@ impl Menu {
                     Err(e) => Err(e.to_string()),
                 }
             } else if action == "Logout" {
-                match gio::Subprocess::newv(
-                    &[
-                        std::ffi::OsStr::new("pila"),
-                        std::ffi::OsStr::new("msg"),
-                        std::ffi::OsStr::new("action"),
-                        std::ffi::OsStr::new("quit"),
-                    ],
-                    gio::SubprocessFlags::STDERR_PIPE,
-                ) {
-                    Ok(process) => process.wait_check_future().await.map_err(|e| e.to_string()),
-                    Err(e) => Err(e.to_string()),
-                }
+                settings_core::power::logout().await
             } else {
                 settings_core::power::session_action(action).await
             };
@@ -1896,11 +2202,11 @@ fn app_source(
             let weak = menu.me.clone();
             glib::idle_add_local_once(move || {
                 if let Some(menu) = weak.upgrade().filter(|m| m.dragging.get()) {
-                    menu.card.set_opacity(0.);
                     if gtk4_layer_shell::is_supported() {
                         menu.window.set_keyboard_mode(KeyboardMode::None);
                     }
                     menu.window.set_visible(false);
+                    menu.card.set_opacity(0.);
                     // Let the pending frame finish before remapping.
                     let weak = menu.me.clone();
                     glib::timeout_add_local_once(std::time::Duration::from_millis(80), move || {

@@ -83,14 +83,21 @@ def write(root, name, value, mode=0o644):
 
 
 SUITES = {
-    "office": ("libreoffice", "libreoffice-gtk"),
-    "graphics": ("gimp", "inkscape"),
+    "photography-design": ("photocraft", "lightcraft", "vectorcraft"),
+    "layout-publishing": ("designcraft", "figcraft", "pdfcraft"),
+    "video-animation-audio": ("filmcraft", "anicraft", "effectcraft", "soundcraft", "loopcraft"),
+    "3d-cad-fabrication": ("cadcraft", "solidcraft", "stencilcraft", "texturecraft", "materialcraft"),
+    "office-productivity": ("wordcraft", "gridcraft", "deckcraft", "notecraft"),
     "development": ("gnome-builder", "git", "build-base"),
     "htpc": ("kodi-wayland",),
     "gaming": ("com.valvesoftware.Steam", "com.discordapp.Discord"),
     "virtualization": ("virt-manager", "virt-install", "libvirt-qemu", "libvirt-daemon-openrc",
                        "qemu-img", "qemu-ui-spice-core", "qemu-chardev-spice", "qemu-audio-spice",
                        "qemu-hw-display-virtio-gpu-pci"),
+}
+SUITE_EXTRAS = {
+    "video-animation-audio": ("obs-studio",),
+    "3d-cad-fabrication": ("blender",),
 }
 EMULATORS = {
     "x86_64": ("qemu-system-x86_64", "qemu-hw-display-virtio-vga", "qemu-hw-display-qxl", "ovmf", "seabios"),
@@ -104,7 +111,12 @@ RELEASE_REPOS = Path("/usr/share/uflinux/repositories")
 def suite_packages(suite, arch):
     if suite not in SUITES or (suite == "gaming" and arch != "x86_64"):
         raise InstallError("Unsupported software suite")
-    return SUITES[suite] + (EMULATORS[arch] if suite == "virtualization" else ())
+    packages = SUITES[suite]
+    if suite == "virtualization":
+        return packages + EMULATORS[arch]
+    if arch in ("x86_64", "aarch64", "ppc64le"):
+        return packages + SUITE_EXTRAS.get(suite, ())
+    return packages
 
 
 def supported_nvidia(arch, pci=Path("/sys/bus/pci/devices"),
@@ -151,7 +163,7 @@ def suite_sizes(arch):
     with tempfile.TemporaryDirectory() as cache:
         for suite in SUITES:
             if suite == "gaming":
-                continue  # runtime sharing makes a static Flatpak size misleading
+                continue  # The wizard shows a download estimate without assuming an installed size.
             try:
                 data = subprocess.run(["apk", "--cache-dir", cache, "--repositories-file", str(RELEASE_REPOS),
                                        "--timeout", "4", "query", "--recursive", "--format", "json",

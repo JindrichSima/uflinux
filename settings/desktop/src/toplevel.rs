@@ -128,16 +128,17 @@ impl State {
         let _ = self.notify.try_send(());
     }
 }
+#[path = "mutter.rs"]
+mod mutter;
+
 fn worker(
     mut wake: UnixStream,
     commands: mpsc::Receiver<Command>,
     notify: async_channel::Sender<()>,
     shared: Arc<Mutex<Snapshot>>,
 ) -> Result<(), String> {
-    if let Some(path) = std::env::var_os("PILA_SOCKET")
-        && let Ok(socket) = UnixStream::connect(path)
-    {
-        return pila::track(socket, wake, commands, notify, shared).map_err(|e| e.to_string());
+    if uflinux_settings_daemon::compositor::active() {
+        return mutter::track(wake, commands, notify, shared);
     }
     let connection = Connection::connect_to_env().map_err(|e| e.to_string())?;
     let mut queue = connection.new_event_queue::<State>();
@@ -361,6 +362,3 @@ impl Dispatch<ZwlrForeignToplevelHandleV1, ()> for State {
         }
     }
 }
-
-#[path = "pila.rs"]
-mod pila;

@@ -7,6 +7,7 @@ const fn mark(text: &str) -> &str {
 
 use crate::app_drag::{self, AppId, ShellMove};
 use crate::desktop_grid::Movement;
+use crate::menu_icons::button as task_button;
 use crate::{app::App, catalog, tray::Tray};
 use gtk::{gdk, prelude::*};
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
@@ -69,6 +70,7 @@ fn show_day(calendar: &gtk::Calendar, date: &glib::DateTime) {
 
 pub(crate) const PANEL_BUTTON_WIDTH: i32 = crate::popup::PANEL_HEIGHT;
 pub(crate) const SEARCH_WIDTH: i32 = 240;
+pub(crate) const SEARCH_BOX_MIN_WIDTH: i32 = 920;
 
 fn panel_icon_button(name: &str, size: i32) -> gtk::Button {
     let image = gtk::Image::from_icon_name(name);
@@ -134,6 +136,7 @@ impl Insertion {
     }
 }
 struct Surface {
+    popup_buttons: Vec<(&'static str, gtk::Button)>,
     search: gtk::Button,
     search_label: gtk::Label,
     overview: gtk::Button,
@@ -170,7 +173,7 @@ pub struct Panel {
 }
 impl Surface {
     fn controls(&self, p: &settings_core::desktop::Desktop) {
-        let wide = p.search == 0 && self.monitor.geometry().width() >= 920;
+        let wide = p.search == 0 && self.monitor.geometry().width() >= SEARCH_BOX_MIN_WIDTH;
         self.search.set_visible(p.search != 2);
         self.search_label.set_visible(wide);
         self.search_label.set_text(&if p.files {
@@ -178,8 +181,11 @@ impl Surface {
         } else {
             crate::tr("Search apps")
         });
-        self.search
-            .set_width_request(if wide { SEARCH_WIDTH } else { 36 });
+        self.search.set_width_request(if wide {
+            SEARCH_WIDTH
+        } else {
+            PANEL_BUTTON_WIDTH
+        });
         if wide {
             self.search.add_css_class("search-box")
         } else {
@@ -197,6 +203,28 @@ impl Panel {
         }
         self.update_windows();
     }
+    pub fn active_popup(&self, popup: Option<&str>, output: Option<&str>) {
+        // A popup can close while its output is being removed.
+        let Ok(surfaces) = self.surfaces.try_borrow() else {
+            return;
+        };
+        for surface in surfaces.iter() {
+            let on_output = output.map_or(surfaces.len() == 1, |name| {
+                surface.monitor.connector().as_deref() == Some(name)
+            });
+            for (name, button) in &surface.popup_buttons {
+                let active = on_output && popup == Some(*name);
+                if button.has_css_class("popup-active") != active {
+                    if active {
+                        button.add_css_class("popup-active");
+                    } else {
+                        button.remove_css_class("popup-active");
+                    }
+                }
+            }
+        }
+    }
+
     pub fn search_offset(&self, output: &str) -> Option<i32> {
         let surfaces = self.surfaces.try_borrow().ok()?;
         let s = surfaces
@@ -790,7 +818,13 @@ impl Panel {
             for group in &groups {
                 let item = surface.buttons.entry(group.id.clone()).or_insert_with(|| {
                     let button = gtk::Button::new();
-                    let menu = gtk::Popover::new();
+                    button.add_css_class("panel-task");
+                    let menu = gtk::Popover::builder()
+                        .position(gtk::PositionType::Top)
+                        .has_arrow(false)
+                        .build();
+                    menu.add_css_class("uflinux-popup-surface");
+                    menu.add_css_class("uflinux-task-popup");
                     menu.set_parent(&button);
                     let output = surface
                         .monitor
@@ -965,7 +999,11 @@ impl Panel {
             );
             return;
         };
+        let info = crate::graphics::prepare(info);
         let context = gtk::gdk::Display::default().map(|d| d.app_launch_context());
+        if let Some(context) = &context {
+            uflinux_settings_daemon::compositor::track_launch(context);
+        }
         if new_window && info.list_actions().iter().any(|a| a == "new-window") {
             info.launch_action("new-window", context.as_ref());
             return;
@@ -1006,15 +1044,12 @@ impl Panel {
         }
         for (window_id, title) in &windows {
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-            let activate =
-                gtk::Button::with_label(if title.is_empty() { &group.name } else { title });
-            if let Some(label) = activate.child().and_downcast::<gtk::Label>() {
-                label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-                label.set_max_width_chars(28);
-            }
+            let activate = task_button(
+                if title.is_empty() { &group.name } else { title },
+                "uflinux-menu-focus-windows-symbolic",
+            );
             activate.set_hexpand(true);
             activate.set_halign(gtk::Align::Fill);
-            activate.add_css_class("flat");
             activate.add_css_class("uflinux-task-row");
             let weak = Rc::downgrade(self);
             let popup = menu.clone();
@@ -1048,15 +1083,15 @@ impl Panel {
             let can_create = gio_unix::DesktopAppInfo::new(&group.id)
                 .is_some_and(|info| info.list_actions().iter().any(|a| a == "new-window"));
             let existing = group.windows.first().map(|w| w.id);
-            let launch = gtk::Button::with_label(&crate::tr(if can_create {
-                mark("New Window")
+            let (label, symbol) = if can_create {
+                (mark("New Window"), "uflinux-menu-new-window-symbolic")
             } else if existing.is_some() {
-                mark("Activate")
+                (mark("Activate"), "uflinux-menu-focus-windows-symbolic")
             } else {
-                mark("Open")
-            }));
+                (mark("Open"), "uflinux-menu-media-playback-start-symbolic")
+            };
+            let launch = task_button(&crate::tr(label), symbol);
             launch.set_halign(gtk::Align::Fill);
-            launch.add_css_class("flat");
             launch.add_css_class("uflinux-task-row");
             let weak = Rc::downgrade(self);
             let popup = menu.clone();
@@ -1079,9 +1114,15 @@ impl Panel {
             } else {
                 crate::tr("Pin to taskbar")
             };
-            let pin = gtk::Button::with_label(&pin_label);
+            let pin = task_button(
+                &pin_label,
+                if group.pinned {
+                    "uflinux-menu-list-remove-symbolic"
+                } else {
+                    "uflinux-menu-view-pin-symbolic"
+                },
+            );
             pin.set_halign(gtk::Align::Fill);
-            pin.add_css_class("flat");
             pin.add_css_class("uflinux-task-row");
             let weak = Rc::downgrade(self);
             let popup = menu.clone();
@@ -1094,9 +1135,11 @@ impl Panel {
             column.append(&pin);
         }
         if windows.len() > 1 {
-            let close_all = gtk::Button::with_label(&crate::tr("Close all windows"));
+            let close_all = task_button(
+                &crate::tr("Close all windows"),
+                "uflinux-menu-window-close-symbolic",
+            );
             close_all.set_halign(gtk::Align::Fill);
-            close_all.add_css_class("flat");
             close_all.add_css_class("uflinux-task-row");
             let weak = Rc::downgrade(self);
             let popup = menu.clone();
@@ -1169,6 +1212,11 @@ impl Panel {
             window.set_anchor(Edge::Right, true);
             window.set_exclusive_zone(crate::popup::PANEL_HEIGHT);
             window.set_keyboard_mode(KeyboardMode::None);
+        } else if uflinux_settings_daemon::compositor::active() {
+            if let Some(connector) = monitor.connector() {
+                window.set_title(Some(&format!("uflinux:panel:{connector}")));
+                window.set_default_size(monitor.geometry().width(), crate::popup::PANEL_HEIGHT);
+            }
         }
         window.add_css_class("uflinux-panel");
         window.connect_realize(|window| {
@@ -1181,6 +1229,7 @@ impl Panel {
         });
         window.set_height_request(crate::popup::PANEL_HEIGHT);
         let root = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        root.add_css_class("panel-strip");
         let start = panel_icon_button("uflinux-start-symbolic", 24);
         let label = crate::tr("Start");
         start.set_tooltip_text(Some(&label));
@@ -1217,6 +1266,7 @@ impl Panel {
             }
         });
         root.append(&search);
+        let mut popup_buttons = vec![("start", start), ("search", search.clone())];
         let overview = panel_icon_button("workspace-switcher-symbolic", 20);
         let desktop = gtk::Button::new();
         desktop.add_css_class("show-desktop");
@@ -1248,6 +1298,7 @@ impl Panel {
         }
         root.append(&overview);
         let tasks = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        tasks.set_margin_start(4);
         let task_scroll = gtk::ScrolledWindow::builder()
             .child(&tasks)
             .hexpand(true)
@@ -1291,6 +1342,7 @@ impl Panel {
             .position(gtk::PositionType::Top)
             .has_arrow(false)
             .build();
+        overflow_popover.add_css_class("uflinux-popup-surface");
         overflow_popover.add_css_class("uflinux-tray-popover");
         // A plain button rather than a MenuButton: GTK exposes a MenuButton as
         // a combo box with no accessibility action, which would leave the
@@ -1352,7 +1404,9 @@ impl Panel {
                     app.open_quick(name, &output);
                 }
             });
+            button.add_css_class("quick-button");
             root.append(&button);
+            popup_buttons.push((name, button.clone()));
             button.downgrade()
         });
         // Derive all labels once per snapshot and output. A volume update
@@ -1541,6 +1595,7 @@ impl Panel {
             glib::ControlFlow::Break
         });
         let surface = Surface {
+            popup_buttons,
             search,
             search_label,
             overview,

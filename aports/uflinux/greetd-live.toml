@@ -1,7 +1,7 @@
 [terminal]
 vt = 1
 [default_session]
-command = "env WLR_LIBINPUT_NO_DEVICES=1 dbus-run-session cage -s -mlast -d -- /usr/bin/uflinux-lockscreen --greeter"
+command = "dbus-run-session /usr/bin/uflinux-compositor --wayland --no-x11 --role=greeter -- /usr/bin/uflinux-lockscreen --greeter"
 user = "greetd"
 [initial_session]
 command = "/usr/libexec/uflinux-live-session"

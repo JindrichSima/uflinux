@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the real Files services from the resident shell in a private session."""
 import json
-from pila_control import output as hotplug_output
+from compositor_control import mode, scale, screenshot, state as compositor_state, output as hotplug_output
 import os
 from pathlib import Path
 import select
@@ -88,7 +88,7 @@ def search(text):
 
 
 def icon_memory():
-    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '1920x1200')
+    mode('1920x1200')
     wait(lambda: any(grid['rows'] * grid['columns'] >= 202
                      for grid in provider('GetModel', 'get-model')['monitors']),
          'The memory test needs room for 200 additional icons')
@@ -122,7 +122,7 @@ def icon_memory():
     wait(lambda: find('Icon memory fixture 199'), 'The 200 desktop icons were not displayed')
     assert increase <= 12 * 1024, f'200 icons added {increase} KiB PSS'
     print(f'200 directory icons added {increase} KiB PSS')
-    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '1280x720')
+    mode('1280x720')
 
 
 def keyboard_reply(keyboard):
@@ -224,7 +224,7 @@ try:
         hotplug_output(False)
         wait(lambda: slot()['monitor'] == moved['monitor'], 'Icon was not repacked after removal')
 
-    shell('--search', '--output', 'HEADLESS-1')
+    shell('--search', '--output', 'Meta-0')
     retry = wait(lambda: find('Try again'), 'Search did not report that its service was absent')
     processes.append(service('UFLINUX_SEARCHD_BIN'))
     wait(lambda: bus.call_sync(
@@ -241,7 +241,7 @@ try:
     wait(app_marker.exists, 'The indexed application did not launch first')
     wait(lambda: json.loads(shell('--status'))['popup'] is None, 'Launch did not close Search')
     for path, query in ((file, 'DeskFileUnique'), (folder, 'DeskFolderUnique')):
-        shell('--search', '--output', 'HEADLESS-1')
+        shell('--search', '--output', 'Meta-0')
         search(query)
         wait(lambda: find(path.name), 'Indexed path was missing')
         keys(keyboard, 'key Return')
@@ -249,7 +249,7 @@ try:
         assert file_marker.read_text() in (str(path), path.as_uri())
         file_marker.unlink()
         wait(lambda: json.loads(shell('--status'))['popup'] is None, 'File activation did not close Search')
-    shell('--search', '--output', 'HEADLESS-1')
+    shell('--search', '--output', 'Meta-0')
     search('RemoteSearchNeedle')
     search('SecondFileOnly')
     wait(lambda: find(stopword.name), 'Latest query did not show its file')

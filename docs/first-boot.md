@@ -51,13 +51,17 @@ While setup is pending, the Settings system helper allows the greeter to save
 protected Wi-Fi profiles and additional routes. The authorization expires when
 the pending marker is removed.
 
-On boot, greetd starts the GTK wizard through the setup build of Cage.
+On boot, greetd starts the GTK wizard through the OOBE role of `uflinux-compositor`.
 Language suggestions and manual keyboard changes update the keymap in place.
 Test the layout on the keyboard page before entering credentials. Changing
 layouts clears both account password fields. The text wizard is
 available on tty2 and the board’s serial console. The first wizard to leave
 Welcome holds an exclusive lock on the marker. Return to Welcome to switch
 consoles. A process exit releases the lock.
+
+The [software suites](installing.md#software-suites) are shared with the live
+installer. Select any whole suite to download its apps or continue with all
+suites unchecked.
 
 ## Completion and recovery
 

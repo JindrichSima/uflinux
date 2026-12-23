@@ -227,7 +227,7 @@ mod tests {
         for (raw, expected) in [
             (None, None),
             (Some(""), None),
-            (Some("Pila"), None),
+            (Some("UFlinux Compositor"), None),
             (Some("0"), None),
             (Some("-1"), None),
             (Some("42"), Some(42)),

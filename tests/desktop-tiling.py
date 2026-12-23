@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Exercise the focused terminal in the disposable Pila desktop smoke session."""
+"""Exercise the focused terminal in the disposable UFlinux desktop smoke session."""
 import json
 import os
 from pathlib import Path
 import subprocess
 import time
 
-from pila_control import _request
+from compositor_control import _request
 
 
 def send(cmd, **args):
@@ -42,7 +42,7 @@ def open_picker(count):
             return view
         combo("Escape")
         time.sleep(.1)
-    raise AssertionError("layout changes did not reach Pila")
+    raise AssertionError("layout changes did not reach UFlinux")
 
 
 def write(settings):
@@ -50,19 +50,19 @@ def write(settings):
         {"action": "set-tiling", "settings": settings}), text=True, check=True, timeout=15)
 
 
-def drag():
+def drag(offset=0):
     g = window(send("state"))["geometry"]
     send("move", x=g["x"] + g["w"] // 2, y=g["y"] + g["h"] // 2)
     send("key", key="Super_L", state="press")
     send("button", button="left", state="press")
     send("move", x=center, y=area["y"] + 135)
-    assert send("state")["snap_layouts"]["cells"] == []
-    send("move", x=center, y=area["y"] + 32)
-    cells = send("state")["snap_layouts"]["cells"]
+    assert not send("state")["snap_layouts"]
+    send("move", x=center, y=area["y"] + offset)
+    cells = wait(lambda s: s["snap_layouts"] and not s["snap_layouts"]["keyboard"])["snap_layouts"]["cells"]
     x, y, w, h, available = cells[0]
     assert available
     send("move", x=x + w // 2, y=y + h // 2)
-    return send("state")["snap_preview"]
+    return wait(lambda s: s["snap_preview"])["snap_preview"]
 
 
 def release():
@@ -88,12 +88,12 @@ def cycle(n):
 
 
 def check_output_removal():
-    # The custom layout is 60/40. A second portrait output forces Pila to
+    # The custom layout is 60/40. A second portrait output forces UFlinux to
     # recompute both the placement and the saved floating position.
-    send("output_add", spec="UF-TEST:900x1200@60")
+    send("output_add", spec="Meta-1:900x1200@60")
     try:
         outputs = wait(lambda s: len(s["outputs"]) == 2)["outputs"]
-        second = next(o["usable"] for o in outputs if o["name"] == "UF-TEST")
+        second = next(o["usable"] for o in outputs if o["name"] == "Meta-1")
         combo("Super+Shift+Right")
         wait(lambda s: window(s)["geometry"]["x"] >= second["x"])
         view = open_picker(3)
@@ -105,7 +105,7 @@ def check_output_removal():
         # Let the client process output enter and fractional scale changes.
         time.sleep(.3)
     finally:
-        send("output_remove", name="UF-TEST")
+        send("output_remove", name="Meta-1")
     wait(lambda s: not s["snap_layouts"] and not s["snap_preview"]
          and window(s)["geometry"]["w"] == (area["w"] - 6) * 3 // 5 - 6)
     combo("Super+Down")
@@ -125,7 +125,11 @@ if __name__ == "__main__":
                        text=True, check=True, timeout=15)
         combo("Super+Down")
         time.sleep(.4)
-        open_picker(22)
+        assert open_picker(22)["selected"] == 0
+        combo("Left")
+        assert send("state")["snap_layouts"]["selected"] == 21
+        combo("Right")
+        assert send("state")["snap_layouts"]["selected"] == 0
         combo("Right")
         assert send("state")["snap_layouts"]["selected"] == 1
         combo("Return")
@@ -145,7 +149,16 @@ if __name__ == "__main__":
         release()
         wait(lambda s: window(s)["geometry"] == before and not s["snap_preview"]
              and not s["snap_layouts"])
-        assert drag() == preview
+        # Crossing the top-center trigger should not swallow native maximize
+        # on the rest of the same edge.
+        drag()
+        send("move", x=area["x"] + area["w"] // 4, y=area["y"])
+        wait(lambda s: not s["snap_layouts"])
+        release()
+        wait(lambda s: window(s)["geometry"] == area and not window(s)["fullscreen"])
+        combo("Super+Down")
+        wait(lambda s: window(s)["geometry"]["w"] == before["w"])
+        assert drag(32) == preview
         release()
         wait(lambda s: window(s)["snapped"] == "custom"
              and window(s)["geometry"]["w"] == preview["w"] and not s["snap_layouts"])
@@ -153,7 +166,7 @@ if __name__ == "__main__":
         wait(lambda s: window(s)["snapped"] is None)
         if os.environ.get("UFLINUX_TEST_TILING_HOTPLUG") == "1":
             check_output_removal()
-        assert not send("invariants")["broken"]
+        assert not send("state")["snap_layouts"] and not send("state")["moving"]
         if os.environ.get("UFLINUX_TEST_TILING_MEMORY") == "1":
             cycle(10)
             start, fds = resources()

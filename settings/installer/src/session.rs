@@ -1,4 +1,4 @@
-//! Shared controls for the live installer and the first-boot Cage session.
+//! Shared controls for the live installer and the first-boot compositor session.
 use super::*;
 
 pub(super) fn power(state: &Installer) {
@@ -191,14 +191,12 @@ pub(super) fn desktop(ui: &Ui) {
 }
 
 pub(super) fn first_frame(window: &adw::ApplicationWindow, dir: Option<std::path::PathBuf>) {
-    // By the second tick the first GTK frame has been submitted to Cage.
+    // By the second tick the first GTK frame has been submitted to compositor.
     let first = std::cell::Cell::new(true);
     window.add_tick_callback(move |_, _| {
         if first.take() {
             return glib::ControlFlow::Continue;
         }
-        let owner = if dir.is_some() { "installer" } else { "setup" };
-        let _ = std::fs::write("/run/uflinux-first-frame", owner);
         if let Some(dir) = &dir {
             let _ = std::fs::write(dir.join("painted"), b"ready");
         }

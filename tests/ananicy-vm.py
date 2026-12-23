@@ -50,7 +50,7 @@ def worker_priorities():
 
 def main():
     subprocess.run(["rc-service", "ananicy-cpp", "status"], check=True)
-    wait_for_priority(lambda: desktop_pids("pila"), -5)
+    wait_for_priority(lambda: desktop_pids("uflinux-compositor"), -5)
     wait_for_priority(lambda: desktop_pids("uflinux-desktop"), -3)
     worker_priorities()
 

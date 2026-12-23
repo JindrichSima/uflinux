@@ -24,7 +24,7 @@ arbitrary remote wallpapers are never downloaded.
 
 Appearance previews Dark and Light over the selected wallpaper or solid color. The choice updates the session's
 color scheme and applies to the Settings window and the taskbar and its menus.
-The managed GTK theme and Pila title colors follow the same choice. Personal
+The managed GTK theme follows the same choice. Personal
 themes and hand-edited decoration overrides remain in control. Window previews
 affects taskbar thumbnails and Alt+Tab together.
 Dark is the default. Choose a shipped wallpaper from the preview grid, add a
@@ -40,7 +40,7 @@ load their font settings only at startup.
 
 The session reads the scale from `org.gnome.desktop.interface text-scaling-factor`.
 It saves the preset in `uflinux/appearance.json` under the XDG configuration
-directory. It updates its own Fontconfig and Pila files and creates a GTK 4
+directory. It updates its own Fontconfig files and creates a GTK 4
 settings file for hint metrics only when one is absent. Existing personal
 GTK settings files take precedence over generated defaults.
 
@@ -114,27 +114,23 @@ sets the screenshot format and folder, clipboard copying, flash, cursor capture 
 plus the shared capture target, quality preset, audio source and frame rate. The remaining
 recording options live behind an Advanced expander, mirroring the backend's own frontend;
 the expander state is itself a preference. The page also reports whether the
-`gpu-screen-recorder` backend was detected and can re-run that probe. Print Screen opens
-the dimmed capture overlay with Screen, Window, and Area modes. Record supports Screen
-and Area. With Window selected, recording prompts for an area from either the
-overlay or the keyboard. If Settings cannot be reached, capture also asks
-for an area. An explicit `--record --target window` returns an error.
-Both screenshots and recordings use Save location.
-Choose a folder or apply an absolute path. Clear and apply to restore the
-Screenshots folder under Pictures. Shift or Ctrl plus Print Screen starts a
-recording when Screen is selected in Settings. Share the display where you
-started the recording in the Wayland screen-sharing dialog. Select **Remember**
-in that dialog to skip it on future recordings of that display. The approval
-also applies when you record an area on that display.
+`gpu-screen-recorder` backend was detected and can re-run that probe.
 
-To revoke an approval, run `pila msg screen-shares` to find its ID, then run
-`pila msg forget-screen-share <id>`. The portal asks again when the approval
-can no longer be restored. Click the taskbar indicator to stop recording, or
-right-click it to pause and resume.
+Print Screen opens the capture toolbar. Choose Screenshot or Record and then
+Screen, Window or Area. Select a display or window thumbnail, or drag an area
+and adjust its handles. Use the gear for a one-time cursor, delay or audio
+change. Press Enter or click the shutter to start. Escape dismisses the chooser.
+If Settings is unavailable, the chooser defaults to Area.
 
-The codec list shows hardware encoders available to the recorder. Automatic
-tries hardware encoding and falls back to software H.264. The taskbar
-indicator shows **Software** when the recorder uses that fallback.
+Both modes use Save location. Clear the path to restore Screenshots under
+Pictures. Shift or Ctrl plus Print Screen starts recording directly for Screen
+and opens the corresponding selector for Window or Area. The built-in tool
+uses the selected Mutter stream without a second chooser. Third-party apps
+still request access through the desktop portals.
+
+The taskbar shows elapsed recording time with pause, resume and stop controls.
+The timer excludes pauses. Its tooltip identifies software encoding.
+Automatic encoding prefers hardware and falls back to software H.264.
 On boards whose encoder is the Qualcomm Iris/Venus V4L2 device (for example the Arrow
 Dragon Q6A), the capture buffer is aligned to 128 by 32 before it reaches the encoder,
 which is what that device requires and what removes the padding artefact seen at other
@@ -144,7 +140,7 @@ Remote Desktop administers `uflinux-rds`, the IronRDP-based server the apps repo
 publishes and every image installs, disabled until this page turns it on. The
 page turns the service on and off, sets the native RDP port and the web-client port, restricts
 logins to a user or group list, and caps concurrent sessions; each connected user gets a private
-headless Pila session with a private Wayland display and D-Bus session.
+headless Mutter session with a private Wayland display and D-Bus session.
 The codec section chooses H.264 (`auto`, `force` or `off`), RemoteFX and the
 frame-rate cap. `auto` prefers the out-of-process `ffmpeg -c:v h264_vaapi` encoder, which needs
 the optional `uflinux-rds-vaapi` package, and falls back to software OpenH264 and then RemoteFX.
@@ -456,13 +452,13 @@ policy cannot hide the recovery entries by accident.
 
 UFLinux enables reduced motion for new profiles. In **Settings → Desktop**,
 choose **Automatic** to follow the renderer or **Off** to enable animations.
-The preference applies to Pila, the desktop shell, and applications that use
+The preference applies to Mutter, the desktop shell, and applications that use
 the GTK or desktop portal animation setting.
 
 ## Pointing Devices
 
 Open **Settings → Pointing Devices** or run `uflinux-settings --page mouse`.
-Only device types connected to the current Pila session appear. In **Mouse**,
+Only device types connected to the current Mutter session appear. In **Mouse**,
 select a card under **Connected mice** to configure that device. The other tabs
 still share their settings by device type. Mouse and trackball acceleration
 defaults to **Flat**.
@@ -471,17 +467,15 @@ Mouse profiles follow a device with a unique hardware identifier. A mouse
 identified by its connection path needs to return to the same port. UFlinux
 shows the shared defaults when it cannot identify a mouse separately.
 
-Graphics tablets appear with their device names. This release reports tablet
-presence; native stylus input is unavailable in Pila. Trackballs identified
+Mutter handles native tablet input. Trackballs identified
 by udev or by a name containing “trackball” get a Trackball tab. A local udev
 rule can tag other models with `UFLINUX_INPUT_TRACKBALL=1`. Hardware without
 either hint appears under Mouse.
 
-The session service saves profiles to `pila/uflinux-pointing.toml` under
+The session service saves profiles to `uflinux/pointing.toml` under
 `$XDG_CONFIG_HOME`. Existing `[input.mouse]` entries supply the shared baseline.
 Individual overrides are stored as `[input.mice."<profile-id>"]` and apply over
-that baseline. A personal `pila/config.toml` entry for the same profile and
-setting takes precedence. **Restore Defaults** clears the selected mouse’s
+that baseline. **Restore Defaults** clears the selected mouse’s
 overrides so it inherits the shared baseline again.
 
 ## Window Tiling
@@ -495,7 +489,7 @@ then press **Enter** or **Space**. **Super+Down** restores a snapped window.
 Open **Settings → Window Tiling** or run `uflinux-settings --page tiling`.
 You can change activation sensitivity, hide the indicator or preview, and
 turn off the shortcut or the whole flyout. Window gaps also apply to ordinary
-snapping and maximized windows. Pila applies saved changes during the session.
+snapping and maximized windows. Mutter applies saved changes during the session.
 
 The gallery starts with eight presets. Use the checkboxes to choose which
 layouts appear and each card's menu to reorder or duplicate a layout. To
@@ -505,7 +499,7 @@ enter its position as a percentage. **Merge** rejoins two tiles from the
 same split. Use **Undo** to back up, then name and save the layout.
 
 Keep at least one layout visible. You can have up to 24 layouts, each with
-2–12 tiles spanning at least 10% of the width and height. Pila dims tiles
+2–12 tiles spanning at least 10% of the width and height. Mutter dims tiles
 that cannot fit the window. **Restore Defaults** removes custom layouts
 after confirmation.
 
@@ -518,7 +512,7 @@ coordinates. Drag the **Scale** slider or use the arrow keys to step from
 display's current custom scale. An action bar appears after an edit. Cancel
 discards the draft and Apply tests it.
 
-Display settings use the compositor's output-management protocol for advertised
+Display settings use Mutter DisplayConfig for advertised
 resolution/refresh modes, fractional scale, transforms, placement and enablement.
 The compositor tests a configuration before applying it. The session service
 requires confirmation within 15 seconds and restores the previous layout after
@@ -528,9 +522,14 @@ Missing outputs, duplicate identities, unavailable modes and invalid saved layou
 recover to a usable preferred-mode display. A rejected saved combination receives
 one bounded fallback attempt. Compositor rejection is reported as an error.
 
+HDR requires a display that advertises a compatible color mode. The **6-bit
+color** switch requests a lower link depth on supporting SDR outputs. Actual
+modes depend on the driver, cable and panel. Turn HDR off before requesting
+six bits per channel.
+
 The **Variable refresh rate** switch appears only on displays that advertise
 adaptive sync. Searching for VRR takes you to a compatible monitor when one is
-available. See the [Pila integration notes](pila.md) for hardware limitations.
+available. See the [compositor integration notes](compositor.md) for hardware limitations.
 
 UFLinux discovers external I²C and USB DDC/CI monitors with libddcutil. In
 **Displays → Monitor controls**, each monitor shows its hardware information and
@@ -552,14 +551,14 @@ share state with the flyout. Default Applications groups searchable pickers by p
 Use **Other file types** for a custom MIME type. Changes use GIO/XDG associations
 and preserve unrelated mappings. The shell loads local wallpapers up to 32 MiB
 and 16 megapixels, with fit, color and per-output preferences.
-GTK displays the wallpaper until Pila confirms a successful texture upload.
+GTK displays the wallpaper until Mutter confirms a successful texture upload.
 The shell then releases its decoded copy and continues to handle desktop icons
 and input. The active renderer appears in `uflinux-desktop --status`.
 
-`UFLINUX_WALLPAPER_RENDERER` accepts `gtk`, `pila` or the default `auto`.
-By default the shell tries Pila for every wallpaper mode, including on software
+`UFLINUX_WALLPAPER_RENDERER` accepts `gtk`, `mutter` or the default `auto`.
+By default the shell tries Mutter for every wallpaper mode, including on software
 renderers and low-memory systems. Set `gtk` to skip the upload. Frames larger
-than 4096 pixels on either axis use GTK because of the Pila upload limit.
+than 4096 pixels on either axis use GTK because of the Mutter upload limit.
 The low-memory profile reduces the shared window preview budget
 from 8 to 4 MiB. Set `UFLINUX_PREVIEW_LOW_MEMORY=1` to exercise this profile.
 Upload temporarily needs a full frame in the per-user runtime directory.
@@ -568,7 +567,7 @@ Unsupported compositors and failed uploads keep the GTK wallpaper.
 About groups hardware, software and graphics information and can copy a
 combined report. Missing hardware data is handled independently for each row.
 User preferences live under `$XDG_CONFIG_HOME/uflinux` (normally `~/.config/uflinux`)
-and personal Pila/GTK/XDG files; APK upgrades preserve user files.
+and personal GTK and XDG files. APK upgrades preserve user files.
 
 ## Resource and validation scope
 
@@ -581,7 +580,7 @@ and warm ≤500 ms are native reference targets, not emulated timing guarantees.
 The flyout budget includes GTK/Mesa's mapped shared libraries; their PSS share
 varies with the other desktop processes using them.
 
-Headless tests exercise real Pila output management, rollback and caller
+Headless tests exercise real Mutter output management, rollback and caller
 isolation, PipeWire controls, UI pages and process lifetime. A separate D-Bus
 fixture tests ConnMan credential/cancellation and property transitions; it does
 not certify wireless association. The disposable x86_64 VM adds mac80211_hwsim,
@@ -678,3 +677,13 @@ minutes since the last input. Zero disables it. On AC the desktop turns displays
 after 15 minutes. On battery it dims after 3 minutes and turns displays off after 6.
 Input wakes the displays and returns to the desktop. Automatic suspend starts disabled
 and is skipped in the live session. Use **Start → Lock** or **Super+L** to lock manually.
+
+## Graphics
+
+Open **Settings → Graphics** or run `uflinux-settings --page graphics`. Select an app and choose Automatic, Power saving, High performance or an available card by name. The subtitle identifies the preferred device. Use **Customized** to find overrides and the undo button to clear one. Fully quit and reopen the app to change GPUs. Start, the taskbar, Files and Store use the saved preference for each application. Existing processes keep their renderer.
+
+Settings saves preferences in `$XDG_CONFIG_HOME/uflinux/graphics.json`. Native desktop IDs and user and system Flatpak app IDs have independent entries. The default is Automatic. A missing GPU falls back to the normal launch path until the device returns. A driver that cannot target a specific card may limit available options. The list describes requested GPUs, not live renderer usage.
+
+The desktop consults the preferences before GIO launches. Files and Store can use the optional `/usr/libexec/uflinux-gpu` helper. Its `entry ID PATH` command returns a transient desktop entry for a supported override. Its `flatpak SCOPE APP_ID` command returns launch-specific environment arguments. Empty output means to launch normally. No service, global environment changes, persistent Flatpak overrides or changes to installed desktop entries are required.
+
+Mesa uses PRIME by PCI address. The proprietary NVIDIA path uses PRIME offload when only one NVIDIA target is present. Settings caches hardware names and integrated or discrete classifications from Vulkan. Unidentified cards only offer explicit selection when supported. Programs with their own renderer selection, D-Bus-only activation and launches outside the integrated launchers can bypass the preference. The compositor's renderer and the NVIDIA driver settings are independent.

@@ -3,7 +3,7 @@ use std::process::Command;
 use std::time::{Duration, Instant};
 use uflinux_supervisor::alive;
 
-/// If D-Bus activation raced Pila autostart, allow the winning supervisor's
+/// If D-Bus activation raced UFlinux Compositor autostart, allow the winning supervisor's
 /// child to register the requested alias before this activation process exits.
 fn wait_for_owner(name: &str, compositor: libc::pid_t) -> bool {
     use glib::variant::ToVariant;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exercise real pila output test/apply/confirmation/rollback, not a display mock."""
+"""Exercise real uflinux-compositor output test/apply/confirmation/rollback, not a display mock."""
 import json
-from pila_control import output as hotplug_output
+from compositor_control import output as hotplug_output
 import os
 import time
 import subprocess
@@ -152,7 +152,7 @@ try:
     raise AssertionError('The SDR compositor accepted HDR')
 except GLib.Error:
     pass
-# Pila anchors a single output at the origin. Change its scale for rollback.
+# Mutter anchors a single output at the origin. Change its scale for rollback.
 changed=[dict(o) for o in before]
 changed[-1]['scale']=1.25
 identifier=call({'action':'apply-displays','outputs':changed,'hdr':False})['id']
@@ -187,12 +187,12 @@ wait(lambda s:abs(s['displays']['outputs'][0]['scale']-1.25)<.01 and s['displays
 call({'action':'confirm-displays','id':identifier})
 identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
 call({'action':'confirm-displays','id':identifier})
-# Private Pila control requests create and remove a real headless output.
+# Private Mutter control requests create and remove a real headless output.
 hotplug_output(True)
-wait(lambda s:any(o['name']=='UF-TEST' for o in s['displays']['outputs']))
-adopted('UF-TEST')
+wait(lambda s:any(o['name']=='Meta-1' for o in s['displays']['outputs']))
+adopted('Meta-1')
 with_virtual=config(state()['displays']['outputs'])
-virtual_only=[dict(o,enabled=o['name']=='UF-TEST') for o in with_virtual]
+virtual_only=[dict(o,enabled=o['name']=='Meta-1') for o in with_virtual]
 identifier=call({'action':'apply-displays','outputs':virtual_only,'hdr':False})['id']
 call({'action':'confirm-displays','id':identifier})
 hotplug_output(False)
@@ -216,8 +216,8 @@ call({'action':'confirm-displays','id':identifier})
 settle()
 # A disappearing output during an unconfirmed change must also release the transaction.
 hotplug_output(True)
-wait(lambda s:any(o['name']=='UF-TEST' for o in s['displays']['outputs']))
-adopted('UF-TEST')
+wait(lambda s:any(o['name']=='Meta-1' for o in s['displays']['outputs']))
+adopted('Meta-1')
 temporary=config(state()['displays']['outputs'])
 temporary[-1]['x']+=40
 call({'action':'apply-displays','outputs':temporary,'hdr':False})

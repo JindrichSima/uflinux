@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Send real key events to Pila and observe the desktop and audio effects."""
+"""Send real key events to Mutter and observe the desktop and audio effects."""
 from contextlib import ExitStack
 import json
-from pila_control import _request, headless_key, output as hotplug_output, primary_size, window as pila_window
+from compositor_control import _request, headless_key, output as hotplug_output, primary_size, window as compositor_window
 import os
 from pathlib import Path
 import select
@@ -23,9 +23,7 @@ def command(*args, **kwargs):
 
 
 def key(name, *modifiers):
-    before = [arg for mod in modifiers for arg in ('-M', mod)]
-    after = [arg for mod in reversed(modifiers) for arg in ('-m', mod)]
-    command('wtype', *before, '-k', name, *after)
+    headless_key('+'.join((*modifiers, name)))
 
 
 def wait(predicate, message, timeout=15):
@@ -111,9 +109,8 @@ def osd_output_removal():
     connected = True
     try:
         def find_output():
-            return next((output for output in json.loads(
-                command('pila', 'msg', '--json', 'outputs'))['outputs']
-                if output['name'] == 'UF-TEST'), None)
+            return next((output for output in _request({'cmd':'state'})['outputs']
+                if output['name'] == 'Meta-1'), None)
 
         output = wait(find_output, 'OSD test output was not added')
         _request({'cmd': 'move', 'x': output['x'] + 100, 'y': output['y'] + 100})
@@ -163,12 +160,13 @@ def audio_hotkeys(cleanup):
         ('XF86AudioMicMute', (False, True), ('Microphone', 'Off'), ('Microphone', 'On')),
     ):
         wait(lambda: not osd_windows(), 'Previous OSD did not dismiss')
-        with subprocess.Popen(['wtype', '-P', symbol, '-s', '1200', '-p', symbol]) as held:
+        _request(dict(cmd='key', key=symbol, state='press'))
+        try:
             time.sleep(.9)
-            assert held.poll() is None, f'{symbol} was released before the hold check'
             assert mute_state() == (False, False), f'{symbol} fired while held'
             assert not osd_windows(), f'{symbol} showed the OSD while held'
-            assert held.wait(timeout=5) == 0
+        finally:
+            _request(dict(cmd='key', key=symbol, state='release'))
         wait(lambda: mute_state() == muted, f'{symbol} did not toggle its device once')
         wait(lambda: osd_with(*muted_text), f'{symbol} did not show the muted state')
         key(symbol)
@@ -212,7 +210,7 @@ def audio_hotkeys(cleanup):
             os.close(write_fd)
         try:
             assert select.select([ready], [], [], 15)[0] and ready.read(1) == b'\n', 'Lock failed'
-            # Pila blocks virtual keyboards during lock. Exercise the
+            # Mutter blocks virtual keyboards during lock. Exercise the
             # hardware input path on the private headless test seat.
             headless_key('XF86AudioMicMute')
             headless_key('XF86Search')
@@ -312,7 +310,7 @@ def move_between_outputs(window):
     try:
         wait(lambda: monitors.get_n_items() == 2, 'The second monitor was not added')
         key('Right', 'logo', 'shift')
-        wait(lambda: output() == 'UF-TEST', 'Super+Shift+Right did not move the window')
+        wait(lambda: output() == 'Meta-1', 'Super+Shift+Right did not move the window')
         key('Left', 'logo', 'shift')
         wait(lambda: output() == first, 'Super+Shift+Left did not move the window back')
     finally:
@@ -343,7 +341,7 @@ def desktop_hotkeys():
              'Super+Down did not restore the maximized window')
         move_between_outputs(primary)
         def desktops():
-            return json.loads(command('pila', 'msg', '--json', 'workspaces'))['workspaces']
+            return _request({'cmd':'state'})['workspaces']
 
         def overview():
             return _request({'cmd': 'state'})['overview']['open']
@@ -376,8 +374,8 @@ def desktop_hotkeys():
                  'Moving a window did not append an empty desktop')
             key('Left', 'logo', 'ctrl')
             wait(secondary.is_active, 'Switching left did not return to the first workspace')
-            # Target the window on the other workspace by its stable Pila ID.
-            pila_window('focus', title=primary.get_title())
+            # Target the window on the other workspace by its stable Mutter ID.
+            compositor_window('focus', title=primary.get_title())
             wait(primary.is_active, 'Activation did not follow the window to workspace two')
             key('Left', 'logo', 'ctrl', 'shift')
             wait(lambda: len(desktops()) == 2, 'The vacated desktop was not retired')
@@ -390,39 +388,27 @@ def desktop_hotkeys():
             key(symbol, *modifiers)
             wait(lambda: desktop_popup() == 'search', f'{symbol} did not open Search')
             wait(lambda: search_text(''), f'{symbol} did not focus the empty search field')
-            command('wtype', 'hotkey-focus-test')
+            for letter in 'hotkey-focus-test':
+                headless_key('minus' if letter == '-' else letter)
             wait(lambda: search_text('hotkey-focus-test'), f'{symbol} did not focus the search field')
             command('uflinux-desktop', '--hide')
             wait(lambda: desktop_popup() is None, 'Search did not close')
+        personal_override()
     finally:
         primary.destroy()
         secondary.destroy()
 
 
 def personal_override():
-    with tempfile.TemporaryDirectory() as runtime:
-        root = Path(runtime)
-        (root / 'personal/labwc').mkdir(parents=True)
-        marker = root / 'override-ran'
-        (root / 'personal/labwc/rc.xml').write_text(
-            '<labwc_config><keyboard><keybind key="XF86Search">'
-            f'<action name="Execute" command="touch {marker}"/>'
-            '</keybind></keyboard></labwc_config>'
-        )
-        env = dict(os.environ, XDG_RUNTIME_DIR=runtime, XDG_CONFIG_HOME=str(root / 'personal'),
-                   XDG_STATE_HOME=str(root / 'state'), UFLINUX_PILA_DEFAULTS='/etc/xdg/pila/uflinux.toml')
-        env.pop('DBUS_SESSION_BUS_ADDRESS', None)
-        command('uflinux-settingsctl', 'migrate-pila', env=env)
-        assert not marker.exists()
-        compositor = subprocess.Popen(['pila', '--backend', 'headless', '--command', ':'], env=env)
-        try:
-            wait(lambda: any(root.glob('wayland-*.control')), 'Override compositor did not start')
-            env['WAYLAND_DISPLAY'] = next(root.glob('wayland-*.control')).stem
-            command('wtype', '-k', 'XF86Search', env=env)
-            wait(marker.exists, 'A personal keybind did not override the packaged keybind')
-        finally:
-            compositor.terminate()
-            compositor.wait(timeout=10)
+    from compositor_control import control
+    previous = json.loads(command('uflinux-settingsctl', 'status', '--cached'))['appearance']
+    try:
+        control('Bindings', '(a{ss})', ({'overview': '<Control><Alt>o'},))
+        key('o', 'ctrl', 'alt')
+        wait(lambda: _request({'cmd':'state'})['overview']['open'], 'Remapped overview did not open')
+        key('Escape')
+    finally:
+        control('Bindings', '(a{ss})', (previous['desktop'].get('shortcuts', {}),))
 
 
 sink = 'uflinux_hotkey_output'
@@ -438,5 +424,4 @@ with ExitStack() as cleanup:
 media_hotkeys()
 unavailable_brightness_osd()
 desktop_hotkeys()
-personal_override()
 print('Audio hotkeys and OSD, lock policy, media playback, window shortcuts, Start and personal overrides passed')

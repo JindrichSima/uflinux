@@ -37,6 +37,7 @@ trusted = False
 connected = False
 removed = False
 resolved = not WATCH
+watch_controls_available = True
 alias = "PineTime" if WATCH else "UFLinux Test Headset"
 PULSE = DEVICE + "/service005/char006"
 STEPS = DEVICE + "/service001/char002"
@@ -65,7 +66,7 @@ def managed_objects():
     objects = [(ADAPTER, [("org.bluez.Adapter1", properties()["org.bluez.Adapter1"])])]
     if not removed:
         objects.append((DEVICE, [("org.bluez.Device1", properties()["org.bluez.Device1"])]))
-    if WATCH and connected and resolved:
+    if WATCH and connected and resolved and watch_controls_available:
         for path, uuid, flag in [(PULSE, "00002a37-0000-1000-8000-00805f9b34fb", "notify"),
                                  (STEPS, "00030001-78fc-48fe-8e23-433b3a1942d0", "read"),
                                  (ALERT, "00002a46-0000-1000-8000-00805f9b34fb", "write")]:
@@ -93,7 +94,7 @@ def removed_signal():
 
 
 def method(connection, sender, path, interface, name, args, invocation):
-    global powered, discovering, paired, trusted, connected, removed, resolved
+    global powered, discovering, paired, trusted, connected, removed, resolved, watch_controls_available
     if name == "GetManagedObjects":
         invocation.return_value(GLib.Variant("(a{oa{sa{sv}}})", (managed_objects(),)))
     elif path == PULSE and name == "StartNotify" and connected:
@@ -168,6 +169,16 @@ def method(connection, sender, path, interface, name, args, invocation):
         connected = False
         invocation.return_value(None)
         changed("org.bluez.Device1")
+    elif name == "RestartWatchServices":
+        watch_controls_available = False
+        for resolved in (False, True):
+            bus.emit_signal(None, DEVICE, "org.freedesktop.DBus.Properties", "PropertiesChanged",
+                            GLib.Variant("(sa{sv}as)", ("org.bluez.Device1",
+                                         {"ServicesResolved": GLib.Variant("b", resolved)}, [])))
+        invocation.return_value(None)
+    elif name == "RestoreWatchControls":
+        watch_controls_available = True
+        invocation.return_value(None)
     else:
         invocation.return_dbus_error("org.freedesktop.DBus.Error.UnknownMethod", "Unknown fixture operation")
 
@@ -203,6 +214,10 @@ if WATCH:
         </interface></node>""")
     bus.register_object(PULSE, char_node.interfaces[0], method, None, None)
     bus.register_object(STEPS, char_node.interfaces[0], method, None, None)
+    fixture_node = Gio.DBusNodeInfo.new_for_xml("""<node><interface name="org.uflinux.TestBlueZ">
+        <method name="RestartWatchServices"/><method name="RestoreWatchControls"/>
+        </interface></node>""")
+    bus.register_object(DEVICE, fixture_node.interfaces[0], method, None, None)
 agent_node = Gio.DBusNodeInfo.new_for_xml(MANAGER)
 bus.register_object("/org/bluez", agent_node.interfaces[0], method, None, set_prop)
 # GDBus keeps interface infos as [transfer none]; the node infos must outlive registration.

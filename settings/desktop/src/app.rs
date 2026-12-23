@@ -77,9 +77,14 @@ pub fn run() {
         let appearance = settings_core::theme::load_appearance(theme.as_ref());
         let css = gtk::CssProvider::new();
         css.load_from_string(&format!(
-            "{}\n{}\n{}",
+            ":root {{ --panel-gap: {}px; }}\n{}\n{}\n{}",
+            crate::popup::PANEL_GAP,
             crate::popup::CSS,
-            include_str!("../../start-menu/src/style.css"),
+            concat!(
+                include_str!("../../start-menu/src/style.css"),
+                "\n",
+                include_str!("../../start-menu/src/search.css")
+            ),
             include_str!("panel.css")
         ));
         if let Some(display) = gtk::gdk::Display::default() {
@@ -358,6 +363,8 @@ impl App {
         {
             return;
         }
+        let _ = uflinux_portal::portals::compositor::FRAME.set(portal_frame);
+        let _ = uflinux_portal::portals::compositor::CAPTURE.set(portal_screenshot);
         match uflinux_portal::Service::start() {
             Ok(service) => {
                 self.portal.replace(Some(service));
@@ -676,6 +683,13 @@ impl App {
             } else {
                 Some(output)
             };
+            if let Some(panel) = self.panel.borrow().as_ref() {
+                let monitor = menu
+                    .as_ref()
+                    .filter(|_| visible && output.is_none())
+                    .and_then(|m| m.monitor_connector());
+                panel.active_popup(popup.as_deref(), output.as_deref().or(monitor.as_deref()));
+            }
             if popup.is_none() {
                 self.schedule_trim();
             }
@@ -770,4 +784,36 @@ fn remote_action(name: &'static str, path: &'static str, action: &'static str) {
                 .await;
         }
     });
+}
+
+// Called on the portal worker after the user has accepted the request.
+fn portal_frame() -> Result<(i32, i32, Vec<u8>), String> {
+    let cancel = std::sync::atomic::AtomicBool::new(false);
+    let mut client = crate::wayland_capture::Client::connect(&cancel)?;
+    client.output_frame("", false, None, &cancel)
+}
+
+fn portal_screenshot() -> Result<String, String> {
+    use std::{io::Write, os::unix::fs::OpenOptionsExt};
+    let (w, h, rgba) = portal_frame()?;
+    let texture = gtk::gdk::MemoryTexture::new(
+        w,
+        h,
+        gtk::gdk::MemoryFormat::R8g8b8a8,
+        &glib::Bytes::from_owned(rgba),
+        w as usize * 4,
+    );
+    let png = texture.save_to_png_bytes();
+    let path = glib::user_runtime_dir().join(format!("uflinux-{}.png", glib::uuid_string_random()));
+    let mut file = std::fs::OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .mode(0o600)
+        .open(&path)
+        .map_err(|e| e.to_string())?;
+    if let Err(e) = file.write_all(&png) {
+        let _ = std::fs::remove_file(&path);
+        return Err(e.to_string());
+    }
+    Ok(gio::File::for_path(path).uri().to_string())
 }

@@ -138,10 +138,11 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             dialog.add_response("logout", &tr("Log out"));
             dialog.set_close_response("later");
             dialog.connect_response(Some("logout"), move |_, _| {
-                let _ = gio::Subprocess::newv(
-                    &["pila", "msg", "action", "quit"].map(std::ffi::OsStr::new),
-                    gio::SubprocessFlags::NONE,
-                );
+                glib::spawn_future_local(async {
+                    if let Err(error) = settings_core::power::logout().await {
+                        eprintln!("Logout failed: {error}");
+                    }
+                });
             });
             dialog.present(Some(&window));
         }

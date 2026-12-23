@@ -1,5 +1,4 @@
-#[path = "session/migration.rs"]
-mod migration;
+mod rds_stream;
 use glib::variant::ToVariant;
 use settings_core::{bus, *};
 use std::io::{Read, Write};
@@ -181,6 +180,9 @@ fn seed_home() -> Result<()> {
 }
 
 fn run() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("rds-stream") {
+        return rds_stream::run().map_err(|e| e.to_string());
+    }
     if std::env::args().nth(1).as_deref() == Some("seed-home") {
         return seed_home();
     }
@@ -210,26 +212,7 @@ fn run() -> Result<()> {
         return Ok(());
     }
     if args.first().map(String::as_str) == Some("renderer") {
-        println!(
-            "{}",
-            std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_| "Pila / OpenGL ES".into())
-        );
-        return Ok(());
-    }
-    if args.first().map(String::as_str) == Some("migrate-pila") {
-        migration::run()?;
-        // Install the session keyboard above migrated Labwc settings and
-        // below the personal Pila configuration. Never touch personal files.
-        let path = files::config_dir().with_file_name("pila/uflinux-preferences.toml");
-        let previous = std::fs::read_to_string(&path).unwrap_or_default();
-        let previews = previous
-            .lines()
-            .find(|line| line.starts_with("switcher-previews = "))
-            .unwrap_or("switcher-previews = true");
-        let text = files::pila_preferences(previews);
-        if text != previous {
-            files::atomic(&path, text.as_bytes(), 0o600)?;
-        }
+        println!("{}", std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_| "UFlinux / Mutter".into()));
         return Ok(());
     }
     // A boot policy command run through doas can come from a machine without

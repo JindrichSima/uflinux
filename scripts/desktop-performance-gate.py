@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare desktop performance reports from matching private pila sessions.
+"""Compare desktop performance reports from matching private UFlinux sessions.
 
 This program evaluates measurements; it does not manufacture them. Each input
 contains an environment object and at least three sessions. A session contains

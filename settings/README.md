@@ -19,7 +19,7 @@ query. When adding a setting, update `app/src/search.rs` with its page id,
 label, target and synonyms. Targets are native preference row/group titles,
 named widgets or tab ids. Only rows explicitly marked as subpages are activated.
 
-Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|language|appearance|desktop|tiling|screen-capture|remote-desktop|printing|nvidia|about`,
+Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|language|appearance|desktop|tiling|screen-capture|remote-desktop|printing|users|nvidia|about`,
 or `--panel network|bluetooth|sound|power --output DP-1` for the taskbar menus.
 `--quick-settings` remains an alias for the Network panel. CLI hotkeys use
 `uflinux-settingsctl volume 5`, `brightness -5`, and `mute`. `status` prints JSON.
@@ -45,7 +45,9 @@ All typed queries go to the UFlinux Files service `org.uflinux.Search1`.
 If the service is unavailable, browsing still works. Use **Try again** after
 restoring the service. In Search, use Up and Down to preview matches and
 Enter to open one. Narrow displays collapse the search box to an icon and
-omit the preview pane when there is too little space.
+move actions from the preview pane into **More options**. The Start profile
+button opens User Settings, Lock and Log out. User Settings uses the existing
+`--page users` route.
 
 Open **Settings → Desktop** to choose taskbar controls, file search options,
 desktops, a hot corner and animation preferences. The hot corner starts off.
@@ -94,11 +96,12 @@ resident desktop draws the wallpaper itself, so no separate background client ru
 
 `screencapture/` is the Print Screen tool shipped as the `uflinux-screencapture` package.
 It starts on demand and reads preferences from the Settings service over session D-Bus.
-The overlay captures screens, windows, and dragged areas through Pila's image capture
-protocol. Screenshots go to the configured folder and can be copied to the clipboard.
-`uflinux-screencapture --screenshot --target screen` captures directly, while the window
-and area targets open their selectors. Screen and area recording use `gpu-screen-recorder`.
-Click the taskbar timer or run `uflinux-screencapture --stop` to stop a recording.
+The toolbar captures screens, windows and areas using Mutter and PipeWire.
+Screenshots go to the configured folder and can also be copied to the clipboard.
+`uflinux-screencapture --screenshot --target screen` captures directly.
+`uflinux-screencapture --record --target window` opens a window picker.
+The desktop panel provides pause, resume and stop controls. The command
+`uflinux-screencapture --stop` also finishes the recording.
 
 Build with `cargo build --workspace --release --locked`; packaging uses frozen
 resolution and cargo auditable. Run `cargo test --workspace --locked`. Generate

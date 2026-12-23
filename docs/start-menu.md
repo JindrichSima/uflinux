@@ -23,17 +23,25 @@ indexed applications first, then matching file and folder names from the file
 manager's configured search roots. Applications launch through GIO
 desktop-entry handling. Files and folders open in their default applications.
 Every result row shows its icon with the program or file name vertically centered
-against it, so the text stays level with the icon instead of sitting at the top of
-the row.
+against it. In taskbar Search, use the **All**, **Apps** and **Files** tabs to
+filter results. When the labels would be cut off, the tabs show just the
+magnifier, grid and folder icons. The selected result’s actions appear on the right, or under **More
+options** on smaller displays. The Files filter follows the file search setting.
 
-The right column contains the account name, Home and configured XDG folders,
-Settings and Terminal. Unavailable folders have an explanation. `xdg-user-dirs`
+Select your avatar or name at the top of the right column to open the user menu.
+**User Settings** opens [Settings → Users](settings.md#users). **Lock** locks the
+session immediately and is disabled in remote sessions. **Log out** asks for
+confirmation. Escape closes the user menu and returns focus to the profile.
+
+Below the profile are Home and configured XDG folders, Settings and Terminal.
+Unavailable folders have an explanation. `xdg-user-dirs`
 initializes standard folders during login and respects existing configuration.
 Favorites are fixed; there is no tracking of recent files or applications.
 
-Log out, Restart and Shut down require confirmation with Cancel selected by default.
-Suspend is immediate. Unavailable elogind actions are disabled. Authorization
-errors appear inside the menu. Power-button policy remains in Settings.
+The three round buttons at the bottom right are Suspend, Restart and Shut down.
+Suspend is immediate.
+Log out, Restart and Shut down all focus Cancel by default. Unavailable elogind
+actions are disabled. Authorization errors appear inside the menu. Power-button policy remains in Settings.
 
 Start focuses All Applications when its search box is off. When search is
 available, it receives focus on opening. Arrow keys navigate results and Enter
@@ -43,7 +51,7 @@ it immediately. Start and the Network, Sound and Power menus replace each other 
 window can remain open.
 
 `uflinux-desktop --start-menu [--output NAME]` opens or toggles the menu on the
-specified monitor. With no monitor, Pila selects the keyboard activation output.
+specified monitor. With no monitor, UFlinux compositor selects the keyboard activation output.
 Panel buttons supply their originating monitor. The transparent
 layer captures outside clicks and the Start button while leaving other taskbar
 controls usable. Output removal closes the menu. The card adapts to smaller
@@ -52,19 +60,21 @@ outputs and compositor scaling.
 The desktop connects to the Settings state service and provides the session
 polkit agent. Settings shortcuts open `uflinux-settings` in a separate process.
 The native desktop harness exercises GTK controls, state and tray fixtures in a
-private Pila session. See the [validation report](desktop-prototype-validation.md)
+private UFlinux compositor session. See the [validation report](desktop-prototype-validation.md)
 for measurements and remaining release checks.
 
 `uflinux-desktop --daemon` starts or ensures the hidden resident process.
 `--hide` dismisses it, `--status` reports readiness and visibility, and `--quit`
-ends it explicitly. Closing the menu releases its search controls and resets
-selection and confirmations. The shell releases the hidden launcher after
-five idle minutes, keeping the catalog ready. It keeps at most one hidden
-quick panel for 60 seconds once active operations, authentication and submenus
-finish. Desktop-file changes refresh the
-catalog while hidden, and monitor removal dismisses the menu. Resident memory
-is part of the desktop's background cost; the old nonresident measurements in
-the validation record do not establish this version's memory or latency.
+ends it explicitly. Closing the menu cancels pending queries, drops the
+search entry and provider subscriptions, clears result details, and resets selection and confirmations.
+The shell reuses filters, actions and the optional fade animation until it
+releases the hidden launcher. The usual timeout is five minutes. It drops to
+60 seconds on low-memory systems and 30 seconds under memory pressure.
+The shell keeps at most one hidden quick panel for 60 seconds, or 20 seconds on
+low-memory systems, once active operations, authentication and submenus finish.
+Desktop-file changes refresh the catalog and its path index even while hidden.
+File hits arriving later leave unchanged application rows and their icons in
+place. Removing a monitor dismisses its menu.
 
 The taskbar has separate Network, [Bluetooth](bluetooth.md), Sound and Power buttons with Papirus-Dark symbolic
 icons. They track connection, output volume and battery state. Sound includes
@@ -79,19 +89,21 @@ after device changes. Desktop systems use a bolt icon.
 Beside the Start button, application buttons come from the pinned favourites in
 `$XDG_CONFIG_HOME/uflinux/taskbar.json` plus the running-window groups. A first
 session, which has no such file yet, starts from the web browser, Files and
-Software, in that order. Right click opens a menu listing the group's windows with
+Software, in that order. A dot below an icon indicates a running application.
+The focused app has a rounded highlight and an accent-colored dot.
+Right click opens a menu listing the group's windows with
 a close button each. Apps advertising a new-window action offer New Window.
 Other apps offer Activate when running and Open when closed. The menu also
 allows pinning, unpinning and closing all windows. A missing pinned app can
 still be unpinned after a failed launch. Resting the pointer on a running app opens a preview
 with a tile for each window. Click anywhere on a tile to activate its window
-or use the separate close button in the upper corner. The focused window
-uses the taskbar's accent underline. Hover over a shortened title to read it
+or use the separate close button in the upper corner. All previews use the
+same neutral background until hovered. Hover over a shortened title to read it
 in full. When a group overflows, the side arrows and mouse wheel move one
 window at a time. Narrow displays keep the horizontal scroller instead.
 
 Settings → Appearance → Window previews controls both these
-images and Pila's Alt+Tab previews. With previews disabled, hover cards
+images and UFlinux compositor's Alt+Tab previews. With previews disabled, hover cards
 retain window titles and the switcher omits thumbnail images.
 Drag an app from Start or the Applications page in Files to the desktop to
 create a symbolic link. Drop it between taskbar launchers to pin it there.
@@ -126,12 +138,15 @@ after each batch. Closing a card cancels pending work and releases images.
 There is no background refresh or cache between hovers.
 
 A card retains up to eight 320 × 180 RGBA images, at most 1.76 MiB of raw
-pixels. Offscreen images are evicted first and recaptured when scrolled back
-into view. A single full-resolution source can still use up to 64 MiB.
-Set `UFLINUX_PREVIEW_LOW_MEMORY=1` before starting the desktop to cap that
-source at 16 MiB. This leaves regular screenshots unchanged. Unsupported,
+pixels. Across monitors, preview images share an 8 MiB budget that drops to
+4 MiB on low-memory systems and 2 MiB under memory pressure. Offscreen images
+are evicted first and recaptured when scrolled back into view.
+The Wayland image capture path caps a full-resolution preview source at 64 MiB,
+or 16 MiB on low-memory systems. The desktop enables low-memory mode at 2 GiB
+of RAM or less, or when launched with `UFLINUX_PREVIEW_LOW_MEMORY=1`.
+Regular screenshots keep their original limits. Unsupported,
 oversized, minimized and ambiguous windows fall back to icons and titles.
-Alt+Tab rendering is handled directly by Pila.
+Alt+Tab rendering is handled directly by UFlinux compositor.
 
 StatusNotifier icons sit behind a single chevron at the right end of the taskbar,
 like the hidden-icons flyout on Windows, so background apps never push the clock

@@ -17,7 +17,7 @@ def report(pss=100 * gate.MIB, latency=20):
         'menus': {name: {'first_ms': latency, 'samples_ms': [latency] * 100} for name in gate.MENUS},
     }
     return {'measurement': 'input-to-usable-after-paint',
-            'environment': {'renderer': 'cairo', 'compositor': 'pila', 'scale': 1, 'catalog': 'fixture',
+            'environment': {'renderer': 'cairo', 'compositor': 'uflinux-compositor', 'scale': 1, 'catalog': 'fixture',
                             'tray_fixture': 'fixture', 'device_fixture': 'fixture', 'machine': 'test'},
             'sessions': [copy.deepcopy(session) for _ in range(3)]}
 

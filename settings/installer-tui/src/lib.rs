@@ -230,17 +230,15 @@ impl App {
                             "-"
                         };
                         let size = w
-                            .sizes
-                            .get(s.id)
-                            .map(|m| format!(" · ≈ {} MiB", m[0].div_ceil(1 << 20)))
+                            .suite_download_bytes(s.id)
+                            .map(|bytes| format!(" · ≈ {} MiB", bytes.div_ceil(1 << 20)))
                             .unwrap_or_default();
                         Field::Suite(
                             s.id,
                             format!(
-                                "[{check}] {}{size}{}\n    {}",
+                                "[{check}] {}{size}\n    {}",
                                 self.tr(s.name),
-                                if s.id == "gaming" { " · Flatpak" } else { "" },
-                                self.tr(s.description)
+                                self.tr(s.description(&w.discovery.arch))
                             ),
                         )
                     })
@@ -1140,7 +1138,7 @@ impl App {
                 } else {
                     Style::default()
                 };
-                if self.wizard.step == 5 && j > 0 {
+                if self.wizard.step == 5 {
                     lines.extend(
                         wrap_words(&line, form.width, "      ")
                             .into_iter()
@@ -1862,14 +1860,12 @@ mod tests {
         );
         advance(&mut app);
         shows(&mut app, "Selected suites");
-        shows(&mut app, "Office");
-        shows(&mut app, "Math");
-        shows(&mut app, "GNOME Builder");
-        shows(&mut app, "Virtualization");
+        shows(&mut app, "Photography & Design");
+        shows(&mut app, "VectorCraft");
         assert!(app.wizard.suites.is_empty());
         app.wizard.software.connected = true;
         key(&mut app, KeyCode::Char(' '));
-        assert!(app.wizard.suites.contains("office"));
+        assert!(app.wizard.suites.contains("photography-design"));
         key(&mut app, KeyCode::Enter);
         assert!(app.wizard.suites.is_empty());
         advance(&mut app);
@@ -1983,6 +1979,33 @@ mod tests {
         assert!(!app.restarting);
         assert!(!app.restart_accepted);
         assert!(app.error.contains("command failed"));
+    }
+
+    #[test]
+    fn software_suites_are_reachable_in_a_narrow_terminal() {
+        let mut app = app();
+        app.wizard.step = 5;
+        app.wizard.discovery.arch = "x86_64".into();
+        let mut terminal = Terminal::new(TestBackend::new(44, 16)).unwrap();
+        for (focus, words) in [
+            (2, "OBS Studio"),
+            (7, "Gaming · ≈ 1536 MiB"),
+            (8, "Virtualization"),
+        ] {
+            while app.focus < focus {
+                key(&mut app, KeyCode::Down);
+            }
+            terminal.draw(|frame| app.draw(frame)).unwrap();
+            let screen: String = terminal
+                .backend()
+                .buffer()
+                .content
+                .iter()
+                .map(|cell| cell.symbol())
+                .collect();
+            assert!(screen.contains(words), "{words:?} missing in:\n{screen}");
+            assert!(!screen.contains("Flatpak"));
+        }
     }
 
     #[test]

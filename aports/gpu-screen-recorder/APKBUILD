@@ -2,7 +2,7 @@
 # Upstream 6.1.7 plus the UFLinux patch series (V4L2 mem2mem encoder, WebP screenshots).
 pkgname=gpu-screen-recorder
 pkgver=6.1.7
-pkgrel=10
+pkgrel=13
 pkgdesc="GPU screen capture backend for uflinux-screencapture"
 url="https://git.dec05eba.com/gpu-screen-recorder/about/"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -33,6 +33,9 @@ source="$pkgname-$pkgver.tar.gz::https://dec05eba.com/snapshot/gpu-screen-record
 	0012-cuda-describe-CUDA_ARRAY3D_DESCRIPTOR-for-FFmpeg-9.patch
 	0013-portal-monitor-capture.patch
 	0014-remember-portal-displays.patch
+	0015-Fix-V4L2-mem2mem-screen-recording.patch
+	0016-Prefer-HEVC-for-automatic-V4L2-recordings.patch
+	0017-uflinux-pipewire-stream.patch
 	gsr-kms-capability.initd
 	pgo-train.sh pgo-flush.c"
 # The upstream snapshot has no leading directory component.
@@ -152,6 +155,9 @@ f54cbce46a8eab9396c4aed2f9ab7af6a8247ebf31ecf0b7f10b980fb74681e2f28a7abc0f977b39
 49fe395ac7a3201fb73d0b266a1dc34ad0b989c9a8269fa0863c7acc1fc3979115beaebfc941981eacd1e67c7d8c9f2a4aa0d452520fbc171e8663f76cf410c5  0012-cuda-describe-CUDA_ARRAY3D_DESCRIPTOR-for-FFmpeg-9.patch
 0181307da011eb8d460ca8daaee3a915e724d34df17acd4bbaa9343ec2622f9d53369f62d8c04e1d7ae62cfec7abb51c7567232579641120e647ea1da7b2451c  0013-portal-monitor-capture.patch
 684e4d01e03b7ab0887fa0bd7e0d01f25f8d94399002fe002f033c0e9402a5a23c770f1706be7ea7b46ccca08ececbf01beb5d9508292819d8f73bde1e65ac31  0014-remember-portal-displays.patch
+06b0c3ad887b1411cf066a0a191e72a95b526fa87266aee466927974b9d7f1d89a1983791d16184553c955c51a15d22c32fe18fcaf928b3dcbf170e43d7c824c  0015-Fix-V4L2-mem2mem-screen-recording.patch
+c983a2790f73c7e9be323f95eecdd404a86c727934f5223b1f2ef3fe767bd7bbf680eed44f24c1ade02d89b2e56f95d707a2d530d778a0bc91acd6a0faf8c188  0016-Prefer-HEVC-for-automatic-V4L2-recordings.patch
+3e07e4afceff1ef121f7cda42d56f55ade93085d289eb13a38add1cd088da7f9e636fe29a59548692a529652ad0104d78dd1b0851502e1cc29972dd8006b6990  0017-uflinux-pipewire-stream.patch
 28c1aeb36adcf1ea408f0273f1143bcd18bedc39f63ddc86c86305f39752beed27f426b76ee9d8033b204e9d39a63880ee7142ebe9c668bb049db5d5d3310cc3  gsr-kms-capability.initd
 c7a5c77abc17a3722b9086dd0a31bc20b572c34aa75639ffe3124ac067a0cc10c4091695b9cba6163edbc19c2c9c258255771c9be4e047b15da2d39fd4e50696  pgo-train.sh
 2f6f3c8d035df073596647c87ff5ed85e92864382b9efa763ac2b28eebd999b0a4786133d850e5988bf7c4a70b3ea17e8b18e151d050d2d3c2cfd44d1ad66c7a  pgo-flush.c

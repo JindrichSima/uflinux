@@ -1,36 +1,16 @@
-//! Optional Pila transport. The compositor never receives a user-supplied path.
-//! Keep the GTK texture visible until an output has actually imported its frame.
+//! Hand off pre-scaled XRGB pixels through a sealed descriptor. The shell
+//! retains its GTK texture until the compositor confirms the upload.
 use super::*;
+use gio::prelude::UnixFDListExtManual;
+use glib::variant::ToVariant;
 use gtk::gdk::prelude::GdkCairoContextExt;
-use serde_json::{Value, json};
 use std::{
-    io::{BufRead, BufReader, Read, Write},
-    os::unix::{fs::OpenOptionsExt, net::UnixStream},
-    time::{Duration, Instant},
+    io::Write,
+    os::fd::{AsRawFd, FromRawFd},
 };
 
-fn request(msg: Value) -> Option<Value> {
-    let mut socket = UnixStream::connect(std::env::var_os("PILA_SOCKET")?).ok()?;
-    // This IPC runs off the GTK thread. A cold software renderer can take
-    // several frames to finish importing a full output texture.
-    let timeout = Some(Duration::from_secs(3));
-    socket.set_read_timeout(timeout).ok()?;
-    socket.set_write_timeout(timeout).ok()?;
-    writeln!(socket, "{msg}").ok()?;
-    let mut line = String::new();
-    BufReader::new(socket.take(4096))
-        .read_line(&mut line)
-        .ok()?;
-    let reply: Value = serde_json::from_str(&line).ok()?;
-    (reply["ok"] == true).then_some(reply)
-}
-
-struct Staging(std::path::PathBuf);
-impl Drop for Staging {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_file(&self.0);
-    }
-}
+const BUS: &str = "org.uflinux.Compositor1";
+const PATH: &str = "/org/uflinux/Compositor1";
 
 fn upload(output: &str, key: &Key, color: &str, pixels: Option<Pixels>) -> Option<String> {
     use gtk::cairo;
@@ -43,8 +23,7 @@ fn upload(output: &str, key: &Key, color: &str, pixels: Option<Pixels>) -> Optio
     let cache = wallpaper_cache::Cache::new(key, color);
     let Some((bytes, alpha, iw, ih, stride)) = pixels else {
         let cache = cache?;
-        let token = cache.lookup()?;
-        return submit(output, id, &token, w, h, Some(&cache.key));
+        return submit(output, id, w, h, |file| cache.copy_pixels(file));
     };
     let mut frame = cairo::ImageSurface::create(cairo::Format::ARgb32, w, h).ok()?;
     {
@@ -80,74 +59,80 @@ fn upload(output: &str, key: &Key, color: &str, pixels: Option<Pixels>) -> Optio
         cr.paint().ok()?;
     }
     let data = frame.data().ok()?;
-    let token = glib::compute_checksum_for_data(glib::ChecksumType::Sha256, &data)?;
     if let Some(cache) = cache
-        && cache.store(&token, &data).is_some()
+        && let Some(token) = glib::compute_checksum_for_data(glib::ChecksumType::Sha256, &data)
     {
-        drop(data);
-        drop(frame);
-        return submit(output, id, &token, w, h, Some(&cache.key));
+        let _ = cache.store(&token, &data);
     }
-    let path = glib::user_runtime_dir().join(format!("uf-bg-{id}"));
-    let mut f = std::fs::OpenOptions::new()
-        .create_new(true)
-        .write(true)
-        .mode(0o600)
-        .open(&path)
-        .ok()?;
-    let _stage = Staging(path);
-    f.write_all(&data).ok()?;
-    drop(f);
-    drop(data);
-    drop(frame);
-    submit(output, id, &token, w, h, None)
+    submit(output, id, w, h, |file| file.write_all(&data).ok())
+}
+
+fn stage(fill: impl FnOnce(&mut std::fs::File) -> Option<()>) -> Option<std::fs::File> {
+    // SAFETY: static name and flags. Take ownership of the new descriptor once.
+    let fd = unsafe {
+        libc::memfd_create(
+            c"uf-wallpaper".as_ptr(),
+            libc::MFD_CLOEXEC | libc::MFD_ALLOW_SEALING,
+        )
+    };
+    if fd < 0 {
+        return None;
+    }
+    let mut file = unsafe { std::fs::File::from_raw_fd(fd) };
+    fill(&mut file)?;
+    let seals = libc::F_SEAL_SHRINK | libc::F_SEAL_GROW | libc::F_SEAL_WRITE | libc::F_SEAL_SEAL;
+    // SAFETY: fcntl takes a valid descriptor and integer seal mask.
+    if unsafe { libc::fcntl(file.as_raw_fd(), libc::F_ADD_SEALS, seals) } < 0 {
+        return None;
+    }
+    Some(file)
 }
 
 fn submit(
     output: &str,
     id: String,
-    token: &str,
     w: i32,
     h: i32,
-    cache: Option<&str>,
+    fill: impl FnOnce(&mut std::fs::File) -> Option<()>,
 ) -> Option<String> {
-    let mut msg = json!({"request":"uf-wallpaper-v1","op":"load","output":output,"token":token,"size":[w,h],"id":id});
-    if let Some(key) = cache {
-        msg["op"] = json!("load-cache");
-        msg["key"] = json!(key);
-    }
-    let deadline = Instant::now() + Duration::from_secs(10);
-    while Instant::now() < deadline {
-        let Some(reply) = request(msg.clone()) else {
-            eprintln!(
-                "Pila wallpaper request failed on {output} during {}",
-                msg["op"]
-            );
-            break;
-        };
-        if reply["ready"] == true {
-            return Some(id);
-        }
-        if reply["pending"] != true {
-            eprintln!("Pila could not import the wallpaper texture on {output}");
-            break;
-        }
-        msg["op"] = json!("status");
-        std::thread::sleep(Duration::from_millis(40));
-    }
-    if Instant::now() >= deadline {
-        eprintln!("Pila wallpaper import timed out on {output}");
-    }
-    clear(output, &id);
-    None
+    let file = stage(fill)?;
+    let descriptors = gio::UnixFDList::new();
+    let handle = glib::variant::Handle(descriptors.append(&file).ok()?);
+    let bus = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE).ok()?;
+    bus.call_with_unix_fd_list_sync(
+        Some(BUS),
+        PATH,
+        BUS,
+        "Wallpaper",
+        Some(&(output, &id, w, h, handle).to_variant()),
+        None,
+        gio::DBusCallFlags::NO_AUTO_START,
+        3000,
+        Some(&descriptors),
+        gio::Cancellable::NONE,
+    )
+    .ok()?;
+    Some(id)
 }
 
 fn clear(output: &str, id: &str) {
-    request(json!({"request":"uf-wallpaper-v1","op":"clear","output":output,"id":id}));
+    if let Ok(bus) = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE) {
+        let _ = bus.call_sync(
+            Some(BUS),
+            PATH,
+            BUS,
+            "ClearWallpaper",
+            Some(&(output, id).to_variant()),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            3000,
+            gio::Cancellable::NONE,
+        );
+    }
 }
 
-fn use_pila(mode: Option<&str>) -> bool {
-    matches!(mode, None | Some("auto" | "pila"))
+fn use_mutter(mode: Option<&str>) -> bool {
+    matches!(mode, None | Some("auto" | "mutter"))
 }
 
 impl Surface {
@@ -160,13 +145,13 @@ impl Surface {
 
     pub(super) fn handoff(self: &Rc<Self>, key: Key, pixels: Option<Pixels>) -> bool {
         if cfg!(target_endian = "big")
-            || std::env::var_os("PILA_SOCKET").is_none()
+            || std::env::var("UFLINUX_COMPOSITOR").as_deref() != Ok("mutter")
             || self.output.borrow().is_empty()
         {
             return false;
         }
         let mode = std::env::var("UFLINUX_WALLPAPER_RENDERER").ok();
-        if !use_pila(mode.as_deref()) {
+        if !use_mutter(mode.as_deref()) {
             return false;
         }
         let retry = pixels.is_none().then(|| key.clone());
@@ -222,10 +207,29 @@ impl Surface {
 }
 
 #[test]
-fn pila_is_the_default_and_gtk_remains_available() {
-    assert!(use_pila(None));
-    assert!(use_pila(Some("auto")));
-    assert!(use_pila(Some("pila")));
-    assert!(!use_pila(Some("gtk")));
-    assert!(!use_pila(Some("unknown")));
+fn mutter_is_the_default_and_gtk_remains_available() {
+    assert!(use_mutter(None));
+    assert!(use_mutter(Some("auto")));
+    assert!(use_mutter(Some("mutter")));
+    assert!(!use_mutter(Some("gtk")));
+    assert!(!use_mutter(Some("unknown")));
+}
+
+#[test]
+fn only_complete_sealed_wallpapers_can_be_submitted() {
+    use std::os::unix::fs::FileExt;
+    let file = stage(|file| file.write_all(b"abcd").ok()).unwrap();
+    let mut bytes = [0; 4];
+    file.read_exact_at(&mut bytes, 0).unwrap();
+    assert_eq!(&bytes, b"abcd");
+    assert!(file.write_at(b"x", 0).is_err());
+    assert!(file.set_len(3).is_err());
+    assert!(file.set_len(5).is_err());
+    assert!(
+        stage(|file| {
+            file.write_all(b"partial").unwrap();
+            None
+        })
+        .is_none()
+    );
 }

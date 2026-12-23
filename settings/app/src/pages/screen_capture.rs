@@ -250,9 +250,6 @@ fn screenshots(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<d
 fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn Fn()>) {
     let target_group = group(parent, "Capture");
     let parent = &group(parent, "Screen recording");
-    target_group.set_description(Some(&crate::widgets::tr(
-        "Window is for screenshots only. Recording asks you to select an area instead.",
-    )));
     let targets = [
         CaptureTarget::Screen,
         CaptureTarget::Window,
@@ -558,7 +555,7 @@ fn backend(app: &Rc<App>, parent: &gtk::Box) {
     status.add_suffix(&refresh);
 }
 
-/// Read-only shortcut rows, mirroring the Pila keybinds installed by uflinux-defaults.
+/// Read-only shortcut rows, mirroring the UFlinux Compositor keybinds installed by uflinux-defaults.
 fn shortcuts(parent: &gtk::Box) {
     let shortcuts = group(parent, "Keyboard shortcuts");
     for (keys, action) in [

@@ -1,5 +1,6 @@
 use serde::Deserialize;
 use serde_json::json;
+use std::collections::{BTreeSet, HashMap};
 use std::fs::{self, File};
 use std::io;
 use std::os::fd::AsRawFd;
@@ -13,6 +14,7 @@ use uflinux_locale::Language;
 
 use uflinux_installer_core::backend::*;
 const LIVE: &str = "/run/uflinux-live";
+const DRIVE_IN_USE: &str = mark("Drive is in use");
 const FIELDS: &str = "PATH,TYPE,SIZE,RO,ROTA,MODEL,SERIAL,WWN,TRAN,MAJ:MIN,FSTYPE,UUID,PARTTYPE,PARTUUID,MOUNTPOINTS,PKNAME";
 
 #[derive(Deserialize)]
@@ -73,17 +75,32 @@ fn path_matches(device: &Device) -> bool {
         })
 }
 
-fn unavailable(disk: &Device, swaps: &[PathBuf]) -> Result<Option<&'static str>> {
+enum DriveUse {
+    Idle,
+    Lvm(BTreeSet<String>),
+    Unavailable(&'static str),
+}
+
+fn active_swaps() -> Result<Vec<PathBuf>> {
+    Ok(fs::read_to_string("/proc/swaps")?
+        .lines()
+        .skip(1)
+        .filter_map(|line| fs::canonicalize(line.split_whitespace().next()?).ok())
+        .collect())
+}
+
+fn drive_use(disk: &Device, swaps: &[PathBuf]) -> Result<DriveUse> {
     if ["/dev/dasd", "/dev/zram", "/dev/ram"]
         .iter()
         .any(|prefix| disk.path.starts_with(prefix))
         || disk.diskseq.filter(|&n| n != 0).is_none()
     {
-        return Ok(Some(mark("Unsupported drive")));
+        return Ok(DriveUse::Unavailable(mark("Unsupported drive")));
     }
     for device in disk.tree() {
-        if device.ro {
-            return Ok(Some(mark("Drive is read-only")));
+        // Thin pools can expose a read-only mapping on a writable drive.
+        if device.ro && matches!(device.kind.as_str(), "disk" | "part") {
+            return Ok(DriveUse::Unavailable(mark("Drive is read-only")));
         }
         if device
             .mountpoints
@@ -92,21 +109,61 @@ fn unavailable(disk: &Device, swaps: &[PathBuf]) -> Result<Option<&'static str>>
             .flatten()
             .any(|m| !m.is_empty())
         {
-            return Ok(Some(mark(
+            return Ok(DriveUse::Unavailable(mark(
                 "Drive contains mounted filesystems or live media",
             )));
         }
-        if !matches!(device.kind.as_str(), "disk" | "part")
-            || !path_matches(device)
-            || fs::read_dir(sys_device(device).join("holders"))?
-                .next()
-                .is_some()
+        if !path_matches(device)
             || fs::canonicalize(&device.path).is_ok_and(|path| swaps.contains(&path))
         {
-            return Ok(Some(mark("Drive is in use")));
+            return Ok(DriveUse::Unavailable(DRIVE_IN_USE));
         }
     }
-    Ok(None)
+    lvm_holders(disk)
+}
+
+fn lvm_holders(disk: &Device) -> Result<DriveUse> {
+    let devices: HashMap<_, _> = disk.tree().map(|d| (d.major_minor.as_str(), d)).collect();
+    let disk_sys = sys_device(disk).canonicalize()?;
+    let mut groups = BTreeSet::new();
+    for device in devices.values() {
+        let sys = sys_device(device);
+        for holder in fs::read_dir(sys.join("holders"))? {
+            let id = fs::read_to_string(holder?.path().join("dev"))?;
+            if !devices.get(id.trim()).is_some_and(|d| d.kind == "lvm") {
+                return Ok(DriveUse::Unavailable(DRIVE_IN_USE));
+            }
+        }
+        match device.kind.as_str() {
+            "disk" if device.major_minor == disk.major_minor => {}
+            "part" if sys.canonicalize()?.parent() == Some(disk_sys.as_path()) => {}
+            "lvm" => {
+                let uuid = fs::read_to_string(sys.join("dm/uuid"))?;
+                let Some(id) = uuid
+                    .trim()
+                    .strip_prefix("LVM-")
+                    .and_then(|id| id.get(..64))
+                    .filter(|id| id.bytes().all(|b| b.is_ascii_alphanumeric()))
+                else {
+                    return Ok(DriveUse::Unavailable(DRIVE_IN_USE));
+                };
+                // The device-mapper UUID begins with the VG and LV IDs, without hyphens.
+                groups.insert(id[..32].to_owned());
+                for slave in fs::read_dir(sys.join("slaves"))? {
+                    let id = fs::read_to_string(slave?.path().join("dev"))?;
+                    if !devices.contains_key(id.trim()) {
+                        return Ok(DriveUse::Unavailable(DRIVE_IN_USE));
+                    }
+                }
+            }
+            _ => return Ok(DriveUse::Unavailable(DRIVE_IN_USE)),
+        }
+    }
+    Ok(if groups.is_empty() {
+        DriveUse::Idle
+    } else {
+        DriveUse::Lvm(groups)
+    })
 }
 
 fn discover() -> Result<Discovery> {
@@ -118,19 +175,18 @@ fn discover() -> Result<Discovery> {
     } else {
         "native"
     };
-    let swaps = fs::read_to_string("/proc/swaps")?
-        .lines()
-        .skip(1)
-        .filter_map(|line| fs::canonicalize(line.split_whitespace().next()?).ok())
-        .collect::<Vec<_>>();
+    let swaps = active_swaps()?;
     let mut disks = Vec::new();
     for mut device in block_devices(None)?
         .into_iter()
         .filter(|d| d.kind == "disk" && d.size != 0)
     {
         device.diskseq = sequence(&device);
-        let reason = unavailable(&device, &swaps)
-            .unwrap_or(Some(mark("Could not verify drive availability")));
+        let reason = match drive_use(&device, &swaps) {
+            Ok(DriveUse::Idle | DriveUse::Lvm(_)) => None,
+            Ok(DriveUse::Unavailable(reason)) => Some(reason),
+            Err(_) => Some(mark("Could not verify drive availability")),
+        };
         disks.push(Disk {
             fingerprint: fingerprint(&device)?,
             device,
@@ -232,8 +288,81 @@ fn format_partition(disk: &Device, path: &str, fs: &str) -> Result<()> {
     run(tool, &args, None, "", None)
 }
 
+fn refresh_disk(reviewed: &Device) -> Result<Device> {
+    check_disk(reviewed)?;
+    block_devices(Some(&reviewed.path))?
+        .into_iter()
+        .find(|device| device.path == reviewed.path && device.kind == "disk")
+        .filter(|device| device.major_minor == reviewed.major_minor)
+        .ok_or_else(|| mark("Disk changed since review; review storage again").into())
+        .map(|mut device| {
+            device.diskseq = reviewed.diskseq;
+            device
+        })
+}
+
+fn deactivate_lvm(disk: &Device, groups: &BTreeSet<String>) -> Result<()> {
+    let devices = disk
+        .tree()
+        .filter(|d| matches!(d.kind.as_str(), "disk" | "part"))
+        .map(|d| d.path.as_str())
+        .collect::<Vec<_>>()
+        .join(",");
+    // Restrict LVM's scan to this drive. A VG with any missing PV may span
+    // other drives, even if its active LVs only depend on this drive.
+    let report = text(
+        "vgs",
+        &[
+            "--readonly",
+            "--devices",
+            &devices,
+            "--noheadings",
+            "-o",
+            "vg_uuid,vg_missing_pv_count",
+        ],
+    )?;
+    let local_groups: HashMap<_, _> = report
+        .lines()
+        .filter_map(|line| {
+            let mut fields = line.split_whitespace();
+            let uuid = fields.next()?;
+            (fields.next() == Some("0")).then(|| (uuid.replace('-', ""), uuid))
+        })
+        .collect();
+    if !groups.iter().all(|group| local_groups.contains_key(group)) {
+        return Err(DRIVE_IN_USE.into());
+    }
+    for group in groups {
+        check_disk(disk)?;
+        let select = format!("vg_uuid={} && vg_missing_pv_count=0", local_groups[group]);
+        text(
+            "vgchange",
+            &["--devices", &devices, "-an", "--select", &select],
+        )?;
+    }
+    Ok(())
+}
+
+fn prepare_erase(reviewed: &Device) -> Result<Device> {
+    let disk = refresh_disk(reviewed)?;
+    match drive_use(&disk, &active_swaps()?)? {
+        DriveUse::Idle => Ok(disk),
+        DriveUse::Unavailable(reason) => Err(reason.into()),
+        DriveUse::Lvm(groups) => {
+            deactivate_lvm(&disk, &groups)?;
+            let disk = refresh_disk(reviewed)?;
+            match drive_use(&disk, &active_swaps()?)? {
+                DriveUse::Idle => Ok(disk),
+                DriveUse::Unavailable(reason) => Err(reason.into()),
+                DriveUse::Lvm(_) => Err(DRIVE_IN_USE.into()),
+            }
+        }
+    }
+}
+
 fn erase(state: &Discovery, disk: &Device) -> Result<(String, String)> {
     let (layout, boot_no, root_no) = state.layout()?;
+    let disk = &prepare_erase(disk)?;
     let separator = if disk.path.ends_with(|ch: char| ch.is_ascii_digit()) {
         "p"
     } else {

@@ -239,7 +239,11 @@ impl Session {
         });
         app.view.borrow_mut().displays.renderer = std::env::var("UFLINUX_RENDERER")
             .unwrap_or_else(|_| "User-selected / compositor default".into());
-        app.view.borrow_mut().displays.hdr_status = "Pila supports SDR output only".into();
+        app.view.borrow_mut().displays.hdr_status = if crate::compositor::active() {
+            "Color modes are available per display".into()
+        } else {
+            "This display supports SDR output only".into()
+        };
         let info = gio::DBusNodeInfo::for_xml(bus::SESSION_XML)
             .map_err(|e| e.to_string())?
             .interfaces()[0]
@@ -496,7 +500,8 @@ impl Session {
                     && let Some(app) = weak.upgrade()
                 {
                     app.end_haptics();
-                    app.lock_generation.set(app.lock_generation.get().wrapping_add(1));
+                    app.lock_generation
+                        .set(app.lock_generation.get().wrapping_add(1));
                     if let Some(bt) = app.bluetooth.borrow().as_ref() {
                         bt.lock();
                     }
@@ -594,14 +599,7 @@ impl Session {
                 initial.view.borrow_mut().error = Some(error);
                 initial.publish();
             }
-            let enabled = appearance.window_previews;
-            match write_window_previews(enabled) {
-                Ok(()) => {}
-                Err(error) => {
-                    initial.view.borrow_mut().error = Some(error);
-                    initial.publish();
-                }
-            }
+            initial.compositor_preferences();
             // Desktop preferences must load even if a removable wallpaper is missing.
             if let Err(error) = write_desktop(&appearance.desktop) {
                 initial.view.borrow_mut().error = Some(error);
@@ -1086,7 +1084,8 @@ impl App {
                 if app.view.borrow().power != state {
                     let invalidate = {
                         let view = app.view.borrow();
-                        view.power.on_battery != state.on_battery || view.power.profile != state.profile
+                        view.power.on_battery != state.on_battery
+                            || view.power.profile != state.profile
                     };
                     app.view.borrow_mut().power = state;
                     if invalidate {
@@ -1103,6 +1102,113 @@ impl App {
             }
         });
     }
+    fn compositor_preferences(&self) {
+        if !crate::compositor::active() {
+            return;
+        }
+        let view = self.view.borrow();
+        let desktop = &view.appearance.desktop;
+        let tiling = &view.window_tiling.tiling;
+        let mut layouts = Vec::new();
+        let options = std::collections::BTreeMap::from([
+            ("priority", desktop.prioritize as u32),
+            ("motion", desktop.motion() as u32),
+            ("speed", desktop.animation_speed),
+            ("map", desktop.open as u32),
+            ("destroy", desktop.close as u32),
+            ("minimize", desktop.minimize as u32),
+            ("workspace", desktop.slide as u32),
+            ("overview", desktop.spread as u32),
+            ("popups", desktop.popups as u32),
+            ("indicator", (tiling.enabled && tiling.indicator) as u32),
+            ("preview", tiling.preview as u32),
+            ("shortcut", (tiling.enabled && tiling.shortcut) as u32),
+            ("sensitivity", u32::from(tiling.sensitivity)),
+        ]);
+        self.bus.call(
+            Some("org.uflinux.Compositor1"),
+            "/org/uflinux/Compositor1",
+            "org.uflinux.Compositor1",
+            "Configure",
+            Some(&(options,).to_variant()),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            2000,
+            gio::Cancellable::NONE,
+            |_| {},
+        );
+        let rules: Vec<_> = desktop
+            .window_rules
+            .iter()
+            .map(|r| (&r.app, &r.title, &r.output, r.workspace, r.placement))
+            .collect();
+        self.bus.call(
+            Some("org.uflinux.Compositor1"),
+            "/org/uflinux/Compositor1",
+            "org.uflinux.Compositor1",
+            "WindowRules",
+            Some(&(rules,).to_variant()),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            2000,
+            gio::Cancellable::NONE,
+            |_| {},
+        );
+        self.bus.call(
+            Some("org.uflinux.Compositor1"),
+            "/org/uflinux/Compositor1",
+            "org.uflinux.Compositor1",
+            "Bindings",
+            Some(&(&desktop.shortcuts,).to_variant()),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            2000,
+            gio::Cancellable::NONE,
+            |_| {},
+        );
+        if tiling.enabled {
+            for layout in tiling.layouts.iter().filter(|l| l.visible) {
+                if let Ok(nodes) = layout.nodes() {
+                    let cells: Vec<_> = nodes
+                        .iter()
+                        .enumerate()
+                        .filter(|(index, node)| node.end == index + 1)
+                        .map(|(_, node)| {
+                            let t = node.tile;
+                            (t.left, t.top, t.right, t.bottom)
+                        })
+                        .collect();
+                    layouts.push(cells);
+                }
+            }
+        }
+        let args = (
+            view.appearance.window_previews,
+            desktop.hot_corner,
+            desktop.corner,
+            desktop.delay,
+            view.window_tiling.gaps,
+            layouts,
+        )
+            .to_variant();
+        self.bus.call(
+            Some("org.uflinux.Compositor1"),
+            "/org/uflinux/Compositor1",
+            "org.uflinux.Compositor1",
+            "Preferences",
+            Some(&args),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            2000,
+            gio::Cancellable::NONE,
+            |reply| {
+                if let Err(e) = reply {
+                    eprintln!("Desktop preferences: {e}");
+                }
+            },
+        );
+    }
+
     fn publish(self: &Rc<Self>) {
         if self.publishing.replace(true) {
             return;
@@ -1511,18 +1617,22 @@ impl App {
                 let mut profiles = self.view.borrow().pointing.profiles.clone();
                 if profiles.remove(kind).is_some() {
                     let mut view = self.view.borrow_mut();
-                pointing::save(&profiles, &view.pointing.mice)?;
-                view.pointing.profiles = profiles;
-                drop(view);
+                    pointing::save(&profiles, &view.pointing.mice)?;
+                    view.pointing.profiles = profiles;
+                    drop(view);
                     self.publish();
                 }
             }
             Action::SetMouse { mouse, setting } => {
                 let mut view = self.view.borrow_mut();
-                let device = view.pointing.mouse(mouse)
+                let device = view
+                    .pointing
+                    .mouse(mouse)
                     .ok_or(crate::mark("The selected mouse is no longer available"))?;
                 if !device.controls.contains(&setting.control()) {
-                    return Err(crate::mark("This setting is unavailable for this device type").into());
+                    return Err(
+                        crate::mark("This setting is unavailable for this device type").into(),
+                    );
                 }
                 let mut mice = view.pointing.mice.clone();
                 let profile = mice.entry(mouse.profile_id.clone()).or_default();
@@ -1555,6 +1665,7 @@ impl App {
                 };
                 tiling::save(&settings)?;
                 self.view.borrow_mut().window_tiling = settings;
+                self.compositor_preferences();
                 self.publish();
             }
             Action::SetScreenCapture { screen_capture } => {
@@ -1899,7 +2010,7 @@ impl App {
             .map(Output::config)
             .collect();
         if hdr {
-            return Err(crate::mark("Pila supports SDR output only").into());
+            return Err(crate::mark("This display supports SDR output only").into());
         }
         let id = files::unique();
         let pending = Pending {
@@ -1907,7 +2018,7 @@ impl App {
             previous,
             caller: caller.into(),
         };
-        // The supervisor can restart the shell while Pila keeps the candidate
+        // The supervisor can restart the shell while the compositor keeps the candidate
         // layout. Preserve the prior layout before the first compositor write.
         files::save_json(&self.display_journal, &pending, 0o600)?;
         if let Err(error) = client.apply(outputs).await {
@@ -2031,7 +2142,7 @@ impl App {
         let previous_desktop = self.view.borrow().appearance.desktop.clone();
         let desktop_changed = previous_desktop != appearance.desktop;
         if desktop_changed {
-            appearance.desktop.layer()?;
+            appearance.desktop.validate()?;
         }
         // The desktop draws the wallpaper, so this only has to decide whether
         // the request is safe to hand over. Nothing is spawned: a renderer that
@@ -2102,24 +2213,35 @@ impl App {
         appearance.font_rendering = self.view.borrow().appearance.font_rendering;
         appearance.text_scale = self.view.borrow().appearance.text_scale;
         if desktop_changed {
-            write_desktop(&appearance.desktop)?;
+            if crate::compositor::active()
+                && previous_desktop.shortcuts != appearance.desktop.shortcuts
+            {
+                self.bus
+                    .call_future(
+                        Some("org.uflinux.Compositor1"),
+                        "/org/uflinux/Compositor1",
+                        "org.uflinux.Compositor1",
+                        "Bindings",
+                        Some(&(&appearance.desktop.shortcuts,).to_variant()),
+                        None,
+                        gio::DBusCallFlags::NO_AUTO_START,
+                        2000,
+                    )
+                    .await
+                    .map_err(|_| {
+                        crate::mark("This shortcut is already in use or unavailable.").to_string()
+                    })?;
+            }
+            if let Err(error) = write_desktop(&appearance.desktop) {
+                self.compositor_preferences();
+                return Err(error);
+            }
         }
         {
-            let previous = self.view.borrow().appearance.window_previews;
-            if previous != appearance.window_previews {
-                if let Err(error) = write_window_previews(appearance.window_previews) {
-                    if desktop_changed {
-                        let _ = write_desktop(&previous_desktop);
-                    }
-                    return Err(error);
-                }
-            }
             if let Err(error) = settings_core::theme::save_appearance(&appearance) {
                 if desktop_changed {
                     let _ = write_desktop(&previous_desktop);
-                }
-                if previous != appearance.window_previews {
-                    let _ = write_window_previews(previous);
+                    self.compositor_preferences();
                 }
                 return Err(error);
             }
@@ -2130,15 +2252,20 @@ impl App {
             .clone_from(&view.appearance.color_scheme);
         view.appearance = appearance;
         drop(view);
+        self.compositor_preferences();
         self.publish();
         Ok(())
     }
 }
 fn write_desktop(desktop: &settings_core::desktop::Desktop) -> Result<()> {
-    let path = files::config_dir().with_file_name("pila/uflinux-desktop.toml");
-    let text = desktop.layer()?;
-    if fs::read_to_string(&path).ok().as_ref() != Some(&text) {
-        files::atomic(&path, text.as_bytes(), 0o600)?;
+    desktop.validate()?;
+    if crate::compositor::active() {
+        let settings = gio::Settings::new("org.gnome.mutter");
+        if settings.boolean("dynamic-workspaces") != desktop.dynamic {
+            settings
+                .set_boolean("dynamic-workspaces", desktop.dynamic)
+                .map_err(|e| e.to_string())?;
+        }
     }
     if let Some(settings) = settings_core::theme::settings()
         && settings
@@ -2147,14 +2274,6 @@ fn write_desktop(desktop: &settings_core::desktop::Desktop) -> Result<()> {
         && settings.boolean("enable-animations") != desktop.motion()
     {
         let _ = settings.set_boolean("enable-animations", desktop.motion());
-    }
-    Ok(())
-}
-fn write_window_previews(enabled: bool) -> Result<()> {
-    let path = files::config_dir().with_file_name("pila/uflinux-preferences.toml");
-    let value = files::pila_preferences(&format!("switcher-previews = {enabled}"));
-    if fs::read_to_string(&path).ok().as_deref() != Some(&value) {
-        files::atomic(&path, value.as_bytes(), 0o600)?;
     }
     Ok(())
 }
@@ -2232,7 +2351,8 @@ fn information() -> BTreeMap<String, String> {
             ),
         );
     }
-    data.insert("Session".into(), "Pila / Wayland".into());
+    let session = "UFlinux / Mutter / Wayland";
+    data.insert("Session".into(), session.into());
     data.insert("Settings".into(), env!("CARGO_PKG_VERSION").into());
     data
 }

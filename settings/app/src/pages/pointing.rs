@@ -171,7 +171,7 @@ fn device_page(app: &Rc<App>, kind: Kind) -> gtk::Box {
     });
     if kind == Kind::GraphicsTablet {
         body.append(&description(mark(
-            "This version of Pila detects graphics tablets. Native stylus input is unavailable.",
+            "Stylus input is managed by the compositor.",
         )));
     } else {
         let editor = Editor::new(app, EditorTarget { kind, device: None });
@@ -363,6 +363,7 @@ impl EditorTarget {
 
     fn editable(&self, state: &State) -> bool {
         self.kind != Kind::Mouse
+            || self.device.is_none()
             || self
                 .mouse()
                 .is_some_and(|mouse| state.mouse(&mouse).is_some())
@@ -456,7 +457,8 @@ impl Editor {
             reset: Cell::new(0),
         });
         let kind = writes.target.kind;
-        if kind == Kind::Mouse && writes.target.mouse().is_none() {
+        if kind == Kind::Mouse && writes.target.device.is_some() && writes.target.mouse().is_none()
+        {
             body.append(&description(mark("This mouse shares the default settings because it cannot be identified separately.")));
         }
         let pointer = group(&body, "Pointer");
@@ -644,7 +646,7 @@ fn boolean(
     get: impl Fn(&ProfileSettings) -> Option<bool> + 'static,
     set: impl Fn(Option<bool>) -> Setting + 'static,
 ) -> Sync {
-    let default = if writes.target.kind == Kind::Mouse {
+    let default = if writes.target.mouse().is_some() {
         mark("Use shared setting")
     } else {
         mark("Device default")

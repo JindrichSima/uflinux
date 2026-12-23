@@ -16,25 +16,58 @@ pub const FAILED: &str = mark("Could not install optional software");
 pub struct Suite {
     pub id: &'static str,
     pub name: &'static str,
-    pub description: &'static str,
+    description: &'static str,
     pub icons: &'static [&'static str],
 }
+
+impl Suite {
+    pub fn description(&self, arch: &str) -> &'static str {
+        if matches!(arch, "x86_64" | "aarch64" | "ppc64le") {
+            match self.id {
+                "video-animation-audio" => {
+                    mark("FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio")
+                }
+                "3d-cad-fabrication" => mark(
+                    "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender",
+                ),
+                _ => self.description,
+            }
+        } else {
+            self.description
+        }
+    }
+}
+
 pub const SUITES: &[Suite] = &[
     Suite {
-        id: "office",
-        name: mark("Office"),
-        description: mark("LibreOffice Writer, Calc, Impress, Draw, Base and Math"),
-        icons: &[
-            "libreoffice-writer",
-            "libreoffice-calc",
-            "libreoffice-impress",
-        ],
+        id: "photography-design",
+        name: mark("Photography & Design"),
+        description: mark("PhotoCraft, LightCraft and VectorCraft"),
+        icons: &["camera-photo-symbolic"],
     },
     Suite {
-        id: "graphics",
-        name: mark("Graphics"),
-        description: mark("Edit photos and illustrations with GIMP and Inkscape"),
-        icons: &["gimp", "inkscape"],
+        id: "layout-publishing",
+        name: mark("Layout and Publishing"),
+        description: mark("DesignCraft, FigCraft and PDFCraft"),
+        icons: &["document-print-symbolic"],
+    },
+    Suite {
+        id: "video-animation-audio",
+        name: mark("Video, Animation and Audio"),
+        description: mark("FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"),
+        icons: &["video-x-generic-symbolic"],
+    },
+    Suite {
+        id: "3d-cad-fabrication",
+        name: mark("3D CAD and Fabrication"),
+        description: mark("CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"),
+        icons: &["applications-engineering-symbolic"],
+    },
+    Suite {
+        id: "office-productivity",
+        name: mark("Office and Productivity"),
+        description: mark("WordCraft, GridCraft, DeckCraft and NoteCraft"),
+        icons: &["x-office-document-symbolic"],
     },
     Suite {
         id: "development",
@@ -121,6 +154,15 @@ pub fn suite_sizes() -> Sizes {
 }
 
 impl Wizard {
+    pub fn suite_download_bytes(&self, id: &str) -> Option<u64> {
+        if id == "gaming" && self.discovery.arch == "x86_64" {
+            // Fresh Steam and Discord install, including typical shared runtimes.
+            Some(1536 * (1 << 20))
+        } else {
+            self.sizes.get(id).map(|size| size[0])
+        }
+    }
+
     pub fn update_software(&mut self, status: Software) {
         if self.software.nvidia != status.nvidia
             || (self.software.connected != status.connected
@@ -137,8 +179,7 @@ impl Wizard {
         let bytes = self
             .suites
             .iter()
-            .filter_map(|s| self.sizes.get(s))
-            .map(|s| s[0])
+            .filter_map(|s| self.suite_download_bytes(s))
             .sum::<u64>();
         if bytes > 0 {
             summary.push_str(&format!(
@@ -147,7 +188,11 @@ impl Wizard {
                 bytes.div_ceil(1 << 20)
             ));
         }
-        if self.suites.iter().any(|s| !self.sizes.contains_key(s)) {
+        if self
+            .suites
+            .iter()
+            .any(|s| self.suite_download_bytes(s).is_none())
+        {
             summary.push_str(&format!("   ·   {}", tr(mark("Some sizes unavailable"))));
         }
         summary

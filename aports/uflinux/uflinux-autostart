@@ -6,9 +6,9 @@ case "${UFLINUX_RENDERER:-}" in
     *llvmpipe*|*softpipe*|*swrast*|*lavapipe*|*SwiftShader*|*swiftshader*) export GSK_RENDERER="${GSK_RENDERER:-cairo}" ;;
 esac
 # D-Bus activated applications need the compositor's environment.
-dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP PILA_SOCKET UFLINUX_COMPOSITOR_PID UFLINUX_RENDERER UFLINUX_SOFTWARE_RENDERING XCURSOR_THEME QT_QPA_PLATFORM
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP UFLINUX_COMPOSITOR_PID UFLINUX_RENDERER UFLINUX_SOFTWARE_RENDERING XCURSOR_THEME QT_QPA_PLATFORM
 if [ -n "${DISPLAY:-}" ]; then dbus-update-activation-environment DISPLAY XAUTHORITY; fi
-for variable in GSK_RENDERER VK_DRIVER_FILES PVR_I_WANT_A_BROKEN_VULKAN_DRIVER; do
+for variable in UFLINUX_COMPOSITOR GSK_RENDERER VK_DRIVER_FILES PVR_I_WANT_A_BROKEN_VULKAN_DRIVER; do
     if printenv "$variable" >/dev/null; then dbus-update-activation-environment "$variable"; fi
 done
 # Start media services alongside the panel. Only media clients wait for them.
@@ -19,6 +19,9 @@ done
 	/usr/libexec/uflinux-wait-pipewire || exit 1
 	if [ "${UFLINUX_RDS_SESSION:-0}" = 1 ]; then
 		XDG_STATE_HOME="$XDG_RUNTIME_DIR" /usr/bin/wireplumber -p policy &
+		if [ "${UFLINUX_RDS_TRANSPORT:-}" = pipewire ]; then
+			/usr/bin/uflinux-settingsctl rds-stream &
+		fi
 	else
 		/usr/bin/wireplumber &
 	fi
@@ -29,9 +32,4 @@ done
 # The desktop supervises its own restarts, so the session needs no extra
 # interpreter to keep a window owner resident.
 uflinux-desktop --supervise 2>>"$XDG_RUNTIME_DIR/uflinux-desktop.log" &
-if [ -f "$XDG_RUNTIME_DIR/uflinux-pila-notify" ]; then
-    report=$(cat "$XDG_RUNTIME_DIR/uflinux-pila-notify")
-    (notify-send "Desktop settings migration" "Some settings need attention. See $report" &&
-        rm -f "$XDG_RUNTIME_DIR/uflinux-pila-notify") &
-fi
 wait

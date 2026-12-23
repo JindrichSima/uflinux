@@ -1,23 +1,25 @@
+> Historical measurements for the retired desktop. See [current scheduling and validation](compositor.md).
+
 # Desktop frame pacing and resource usage plan
 
 **Implementation status** — The roadmap below uses `5dfa71e` and Pila
 0.15.0-r4 as its control. The r5 patch set and Settings r47 implement the
-[comparison tools](pila.md#matched-pila-runs), bounded previews, fewer GTK
-updates and duplicate move/resize suppression. The [timing experiments](pila.md#optional-fixed-refresh-experiments)
+comparison tools, bounded previews, fewer GTK
+updates and duplicate move/resize suppression. The timing experiments
 and the 16 MiB preview source limit are opt-in. No new service or idle timer
 is required.
 
-The [first diagnostic runs](pila.md#r5-headless-diagnostics) exercised the
+The first diagnostic runs exercised the
 shell and both renderers. Physical display, battery and constrained-device
-comparisons remain open. The r6 [renderer policy](pila.md#local-gpu-selection)
+comparisons remain open. The r6 renderer policy
 prefers native hardware GLES, then hardware Zink, then software. The
-[CPU changes](pila.md#measuring-desktop-cpu-use) target compositor and
+CPU changes target compositor and
 taskbar work. Background job policy and power settings stay unchanged.
 Triple buffering is excluded from this release. GPU thumbnail scaling,
 automatic profiles and effects remain conditional on the evidence described
 below.
 
-The [virtual KMS results](pila.md#adaptive-scheduling-on-virtual-kms) show
+The virtual KMS results show
 redraw-to-presentation time falling from 23.93 to 17.74 ms with direct
 scanout. Both builds missed zero refreshes. The open question is which work
 causes visible stalls during composition, especially on low-memory systems.
@@ -47,7 +49,7 @@ the baseline after selecting it.
 ## Acceptance criteria
 
 Use the shipping Pila build as control for new comparisons. Preserve the
-existing [three-way comparison](pila.md#measuring-frame-delivery) for historical
+existing three-way comparison for historical
 reports. The first three rows adapt its limits to a Pila-to-Pila comparison.
 The other limits below are proposed criteria for this work.
 
@@ -285,7 +287,7 @@ Measure CPU, power and frame delivery during animations and at rest.
   then check all four package architectures. Keep performance tools out of
   shipped images.
 - Attach the comparison reports, hardware setup, resource deltas, failures
-  and decision to each proposed default. Update [Pila notes](pila.md) and
+  and decision to each proposed default. Update Pila notes and
   the relevant Settings or Start menu documentation with accepted results.
 - Keep each experiment independently revertible. Restore the previous package
   and defaults on regression, leaving personal files intact. For diagnosis,

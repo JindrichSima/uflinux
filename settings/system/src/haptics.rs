@@ -1,8 +1,11 @@
 //! One authorised, connected socket per endpoint. The privileged descriptor stays in this
 //! process. The session owns device selection, grouping and the lifetime of the connection.
-use crate::mark;
+use crate::{mark, operations};
+use gio::prelude::*;
+use glib::variant::ToVariant;
 use serde::Deserialize;
 use serde_json::{Value, json};
+use settings_core::{Result as SettingsResult, bus};
 use std::{
     fs::{File, OpenOptions},
     io::{self, Read, Write},
@@ -138,7 +141,41 @@ fn open_device() -> Result<File, String> {
     Ok(file)
 }
 
-pub fn serve(socket: OwnedFd, uid: u32) -> Result<(), String> {
+pub(crate) async fn open(
+    conn: &gio::DBusConnection,
+    sender: &str,
+    params: glib::Variant,
+    invocation: &gio::DBusMethodInvocation,
+) -> SettingsResult<String> {
+    let invalid = mark("Invalid controller connection");
+    if sender.is_empty() || params.get::<(glib::variant::Handle,)>().map(|h| h.0.0) != Some(0) {
+        return Err(invalid.into());
+    }
+    let fd = invocation
+        .message()
+        .unix_fd_list()
+        .filter(|l| l.length() == 1)
+        .ok_or(invalid)?
+        .get(0)
+        .map_err(|_| invalid)?;
+    operations::check_permission(conn, sender, "org.uflinux.settings.haptics").await?;
+    let uid = bus::call(
+        conn,
+        "org.freedesktop.DBus",
+        "/org/freedesktop/DBus",
+        "org.freedesktop.DBus",
+        "GetConnectionUnixUser",
+        Some(&(sender,).to_variant()),
+    )
+    .await?
+    .get::<(u32,)>()
+    .ok_or(invalid)?
+    .0;
+    serve(fd, uid)?;
+    Ok("ok".into())
+}
+
+fn serve(socket: OwnedFd, uid: u32) -> Result<(), String> {
     check_socket(&socket, uid)?;
     let previous = ACTIVE.fetch_add(1, Ordering::AcqRel);
     let slot = Slot;

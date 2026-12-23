@@ -11,6 +11,19 @@ import tomllib
 
 WRAPPER=Path(__file__).resolve().parents[1]/'aports/uflinux/uflinux-compositor'
 class SessionTests(unittest.TestCase):
+    def test_default_and_pipewire_launch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            script = WRAPPER.read_text().replace('/usr/libexec/uflinux-rv2-graphics',
+                shlex.quote(str(WRAPPER.with_name('uflinux-rv2-graphics'))))
+            script = script.replace('/usr/bin/uflinux-compositor', '/bin/echo')
+            for extra, args in [
+                    ({}, '--wayland --role=desktop'),
+                    (dict(UFLINUX_RDS_SESSION='1', UFLINUX_RDS_TRANSPORT='pipewire',
+                          UFLINUX_RDS_MODE='1280x720@60'), '--headless --virtual-monitor 1280x720@60 --role=rds')]:
+                env = dict(PATH='/usr/bin:/bin', HOME=directory, XDG_RUNTIME_DIR=directory, **extra)
+                actual = subprocess.check_output(['sh', '-ec', script], env=env, text=True)
+                self.assertEqual(actual.strip(), args + ' -- /usr/libexec/uflinux-autostart')
+
     def test_upgrade_preserves_keyboard_without_executing_environment(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -31,79 +44,48 @@ class SessionTests(unittest.TestCase):
 
     def test_vulkan_selection_and_fallback(self):
         cases = [
-            ({}, ['gles'], 0),
-            ({'NATIVE_FAIL': '75'}, ['gles', 'probe', 'zink'], 0),
-            ({'NATIVE_FAIL': '75', 'PROBE_FAIL': '1'}, ['gles', 'probe', 'software'], 0),
-            ({'NATIVE_FAIL': '75', 'ZINK_FAIL': '75'}, ['gles', 'probe', 'zink', 'software'], 0),
-            ({'NATIVE_FAIL': '75', 'ZINK_FAIL': '1'}, ['gles', 'probe', 'zink'], 1),
-            ({'NATIVE_FAIL': '1'}, ['gles'], 1),
-            ({'NATIVE_FAIL': '75', 'PROBE_FAIL': '1', 'SOFTWARE_FAIL': '75'},
-             ['gles', 'probe', 'software'], 75),
-            ({'NATIVE_FAIL': '75', 'UFLINUX_PILA_RENDERER': 'gles', 'GSK_RENDERER': 'gl',
-              'EXPECTED_GSK': 'gl'}, ['gles', 'software'], 0),
-            ({'SESSION_FAIL': '75'}, ['gles'], 75),
-            ({'SESSION_FAIL': '7'}, ['gles'], 7),
-            ({'UFLINUX_PILA_RENDERER': 'gles', 'NATIVE_FAIL': '75'}, ['gles', 'software'], 0),
-            ({'UFLINUX_PILA_RENDERER': 'zink'}, ['probe', 'zink'], 0),
-            ({'UFLINUX_PILA_RENDERER': 'zink', 'ZINK_FAIL': '75'}, ['probe', 'zink', 'gles'], 0),
-            ({'UFLINUX_PILA_RENDERER': 'zink', 'PROBE_FAIL': '1'}, ['probe', 'gles'], 0),
-            ({'LIBGL_ALWAYS_SOFTWARE': '1'}, ['override'], 0),
+            ({}, ['native'], 0),
+            ({'NATIVE_FAIL': '75'}, ['native', 'zink'], 0),
+            ({'NATIVE_FAIL': '75', 'NO_VULKAN': '1'}, ['native', 'software'], 0),
+            ({'NATIVE_FAIL': '75', 'ZINK_FAIL': '75'}, ['native', 'zink', 'software'], 0),
+            ({'NATIVE_FAIL': '75', 'ZINK_FAIL': '1'}, ['native', 'zink'], 1),
+            ({'NATIVE_FAIL': '7'}, ['native'], 7),
+            ({'NATIVE_FAIL': '75', 'NO_VULKAN': '1', 'SOFTWARE_FAIL': '75'},
+             ['native', 'software'], 75),
+            ({'LIBGL_ALWAYS_SOFTWARE': '1'}, ['software'], 0),
             ({'GALLIUM_DRIVER': 'iris'}, ['override'], 0),
             ({'MESA_LOADER_DRIVER_OVERRIDE': 'iris'}, ['override'], 0),
             ({'SIMPLE_DRM': '1'}, ['software'], 0),
-            ({'SIMPLE_DRM': '1', 'MIXED_DRM': '1'}, ['gles'], 0),
+            ({'SIMPLE_DRM': '1', 'MIXED_DRM': '1'}, ['native'], 0),
             ({'SIMPLE_DRM': '1', 'GALLIUM_DRIVER': 'softpipe'}, ['override'], 0),
             ({'POWERVR': '1'}, ['powervr'], 0),
             ({'RV2_FRAMEBUFFER': '1'}, ['software'], 0),
             ({'POWERVR': '1', 'POWERVR_FAIL': '75'}, ['powervr', 'software'], 0),
-            ({'POWERVR': '1', 'SESSION_FAIL': '75'}, ['powervr'], 75),
-            ({'POWERVR': '1', 'UFLINUX_PILA_RENDERER': 'gles'}, ['software'], 0),
-            ({'UFLINUX_RDS_SESSION': '1'}, ['override'], 0),
-            ({'UFLINUX_RDS_SESSION': '1', 'WAYLAND_SOCKET': '3'}, ['override'], 0),
         ]
         for extra, calls, status in cases:
             with self.subTest(extra=extra), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                for name, body in {
-                    'uflinux-settingsctl': 'exit 0',
-                    'probe': 'echo probe; test -z "$PROBE_FAIL"',
-                    'pila': """
-if [ "$1" = --check-config ]; then exit 0; fi
-test "$$" = "$UFLINUX_COMPOSITOR_PID" || exit 99
-if [ -n "$PVR_I_WANT_A_BROKEN_VULKAN_DRIVER" ]; then
+                script = root / 'compositor'
+                script.write_text("""#!/bin/sh
+test "$1" = --wayland && test "$2" = --role=desktop || exit 99
+if [ "$LIBGL_ALWAYS_SOFTWARE" = 1 ]; then
+    echo software
+    exit "${SOFTWARE_FAIL:-0}"
+elif [ "$PVR_I_WANT_A_BROKEN_VULKAN_DRIVER" = 1 ]; then
+    test "$VK_DRIVER_FILES" = "$HOME/powervr.json" && test "$GSK_RENDERER" = gl || exit 98
     echo powervr
+    exit "${POWERVR_FAIL:-0}"
+elif [ "$MESA_LOADER_DRIVER_OVERRIDE" = zink ]; then
+    echo zink
+    exit "${ZINK_FAIL:-0}"
+elif [ -n "$GALLIUM_DRIVER$MESA_LOADER_DRIVER_OVERRIDE" ]; then
+    echo override
 else
-    echo "${UFLINUX_PILA_ATTEMPT:-override}"
+    echo native
+    exit "${NATIVE_FAIL:-0}"
 fi
-if [ -n "$SESSION_FAIL" ]; then
-    touch "$XDG_RUNTIME_DIR/uflinux-compositor-ready"
-    exit "$SESSION_FAIL"
-fi
-case "$UFLINUX_PILA_ATTEMPT" in
-    gles) test -z "$MESA_LOADER_DRIVER_OVERRIDE$LIBGL_ALWAYS_SOFTWARE" || exit 98
-          exit "${NATIVE_FAIL:-0}" ;;
-    zink) if [ -n "$PVR_I_WANT_A_BROKEN_VULKAN_DRIVER" ]; then
-              test "$VK_DRIVER_FILES" = "$HOME/powervr.json" && test "$GSK_RENDERER" = gl || exit 98
-              test -z "$MESA_LOADER_DRIVER_OVERRIDE$GALLIUM_DRIVER" || exit 98
-              exit "${POWERVR_FAIL:-0}"
-          fi
-          test "$MESA_LOADER_DRIVER_OVERRIDE" = zink && test "$UFLINUX_PILA_ZINK" = 1 || exit 98
-          exit "${ZINK_FAIL:-0}" ;;
-    software) if [ -n "$SIMPLE_DRM$POWERVR$RV2_FRAMEBUFFER" ]; then
-                  test "$GALLIUM_DRIVER" = llvmpipe && test -z "$MESA_LOADER_DRIVER_OVERRIDE" || exit 98
-              else
-                  test "$MESA_LOADER_DRIVER_OVERRIDE" = kms_swrast || exit 98
-              fi
-              test -z "$UFLINUX_PILA_ZINK" || exit 98
-              test "$GSK_RENDERER" = "${EXPECTED_GSK:-cairo}" || exit 98
-              exit "${SOFTWARE_FAIL:-0}" ;;
-esac
-""",
-                }.items():
-                    script = root / name
-                    script.write_text('#!/bin/sh\n' + body + '\n')
-                    script.chmod(0o755)
-                (root / 'uflinux-compositor-ready').touch()
+""")
+                script.chmod(0o755)
                 drm = root / 'drm'
                 if 'POWERVR' in extra:
                     (root / 'powervr-render').touch()
@@ -130,7 +112,8 @@ esac
                 if "POWERVR" in extra or "RV2_FRAMEBUFFER" in extra:
                     (root / "framebuffer-card").touch()
                 launcher = WRAPPER.read_text().replace('/usr/lib/dri/zink_dri.so', '/dev/null')
-                launcher = launcher.replace('/usr/libexec/pila-vulkan-probe', str(root / 'probe'))
+                launcher = launcher.replace('/usr/bin/uflinux-compositor', str(script))
+                launcher = launcher.replace('/usr/share/vulkan/icd.d', directory + ('/missing' if 'NO_VULKAN' in extra else ''))
                 launcher = launcher.replace('/sys/class/drm', str(drm))
                 launcher = launcher.replace('/usr/libexec/uflinux-rv2-graphics', str(helper))
                 env = dict(PATH=directory + ':/usr/bin:/bin', HOME=directory, XDG_RUNTIME_DIR=directory, **extra)
@@ -138,25 +121,7 @@ esac
                 self.assertEqual(result.returncode, status, result.stderr)
                 self.assertEqual(result.stdout.splitlines(), calls)
 
-    def test_backend_and_supervisor(self):
-        for extra, backend in [({}, 'udev'), ({'UFLINUX_RDS_SESSION':'1'}, 'headless'),
-                               ({'UFLINUX_RDS_SESSION':'1', 'WAYLAND_SOCKET':'3'}, 'winit')]:
-            with tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
-                for name, body in [('uflinux-settingsctl','exit 0'),('pila',
-                        'test "$1" = --check-config && exit 0\ntest "$$" = "$UFLINUX_COMPOSITOR_PID" || exit 1\necho "$@"')]:
-                    script = root / name
-                    script.write_text('#!/bin/sh\n' + body + '\n')
-                    script.chmod(0o755)
-                env = dict(PATH=directory + ':/usr/bin:/bin', HOME=directory, XDG_RUNTIME_DIR=directory, **extra)
-                script = WRAPPER.read_text().replace('/usr/libexec/uflinux-rv2-graphics',
-                                                     shlex.quote(str(WRAPPER.with_name('uflinux-rv2-graphics'))))
-                args = subprocess.check_output(['sh', '-ec', script], env=env, text=True)
-                self.assertIn('--backend ' + backend, args)
-                self.assertIn('--command /usr/libexec/uflinux-autostart', args)
-
-class GreeterInputTests(unittest.TestCase):
-    def test_live_and_installed_greeters_allow_late_input_devices(self):
+    def test_live_and_installed_greeters_use_wayland_only(self):
         for name in ('greetd-installed.toml', 'greetd-live.toml'):
             with self.subTest(config=name), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
@@ -171,6 +136,6 @@ print(json.dumps([os.environ.get('WLR_LIBINPUT_NO_DEVICES'), sys.argv[1:]]))
                 result = subprocess.check_output(command, text=True,
                     env=dict(os.environ, PATH=str(root) + os.pathsep + os.environ['PATH']))
                 policy, args = json.loads(result)
-                self.assertEqual(policy, '1')
-                self.assertEqual(args[0], 'cage')
+                self.assertIsNone(policy)
+                self.assertEqual(args[:-2], ['/usr/bin/uflinux-compositor', '--wayland', '--no-x11', '--role=greeter', '--'])
                 self.assertEqual(args[-2:], ['/usr/bin/uflinux-lockscreen', '--greeter'])

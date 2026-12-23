@@ -1,9 +1,9 @@
-//! Pila watches this managed include, including its creation and atomic replacement.
+//! Persistent layout preferences for the session compositor.
 use settings_core::{Result, WindowTiling, files};
 use std::path::PathBuf;
 
 fn path() -> PathBuf {
-    files::config_dir().with_file_name("pila/uflinux-tiling.toml")
+    files::config_dir().join("tiling.toml")
 }
 
 fn parse(text: &str) -> Result<WindowTiling> {

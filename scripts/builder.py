@@ -444,20 +444,18 @@ APPS_TRUSTED_KEY = "etc/apk/keys/" + APPS_KEY
 APPS_BUNDLED_KEY = PROJECT / ("aports/uflinux/" + APPS_KEY)
 APPS_TRUSTED_KEYS = ((APPS_TRUSTED_KEY, APPS_BUNDLED_KEY),)
 PROFILE_ARCHES = {"x86_64", "aarch64"}
-# Pila's rustc profiles share the LLVM toolchain and replay archive with the C ports.
-CLANG_APORTS = {"connman", "gpu-screen-recorder", "pila"}
+CLANG_APORTS = {"connman", "gpu-screen-recorder"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
 PACKAGE_NAMES = {
     ananicy_sources.PACKAGE: {ananicy_sources.PACKAGE},
     "uflinux-rv2-powervr": {"uflinux-rv2-powervr"},
     "uflinux-grub": {"uflinux-grub"},
     "apk-tools": {"apk-tools", "libapk", "apk-tools-static"},
-    "pila": {"pila", "pila-dbg", "pila-doc"},
     "musl": {"musl", "musl-dev", "musl-dbg", "musl-utils", "musl-libintl"},
     "connman": {"connman", "connman-dbg", "connman-dev", "connman-doc", "connman-openrc",
                 "connman-vpn", "connman-vpn-openrc"},
     "uflinux-lockscreen": {"uflinux-lockscreen"},
-    "uflinux-setup-cage": {"uflinux-setup-cage"},
+    "uflinux-compositor": {"uflinux-compositor"},
     "gpu-screen-recorder": {"gpu-screen-recorder", "gpu-screen-recorder-dbg",
                             "gpu-screen-recorder-dev", "gpu-screen-recorder-doc"},
     "uflinux-settings": {"uflinux-settings", "uflinux-settings-daemon", "uflinux-settings-dbg",
@@ -1185,9 +1183,12 @@ class Builder:
             ananicy_sources.stage_recipe(source / ananicy_sources.PACKAGE, self.ananicy_inputs, self.ananicy,
                                         self.cache / "downloads")
         # Only fetch the selected origin's sources in a package shard.
-        for origin in ("connman", "uflinux-setup-cage", "gpu-screen-recorder"):
-            if origin in selected:
+        for origin in ("connman", "uflinux-compositor", "gpu-screen-recorder"):
+            if origin in selected or (origin == "uflinux-compositor" and getattr(self.args, "settings_pgo", False)):
                 archive = download(LOCK["sources"][origin], self.cache / "downloads")
+                if origin == "uflinux-compositor":
+                    shutil.copy2(archive, self.root / "var/cache/distfiles" / f"mutter-{LOCK[origin]['version']}.tar.xz")
+                    continue
                 suffix = "tar.xz" if origin == "connman" else "tar.gz"
                 shutil.copy2(archive, self.root / "var/cache/distfiles" / f"{origin}-{LOCK[origin]['version']}.{suffix}")
         if "uflinux-rv2-powervr" in selected:
@@ -1219,10 +1220,6 @@ class Builder:
                     shutil.copy2(font, self.root / "var/cache/distfiles" / spec["filename"])
             artwork = download(LOCK["sources"]["gnome-backgrounds"], self.cache / "downloads")
             shutil.copy2(artwork, self.root / "var/cache/distfiles/gnome-backgrounds-3.38.0.tar.xz")
-        if "pila" in selected or getattr(self.args, "settings_pgo", False):
-            for key, suffix in (("pila", ".tar.gz"), ("pila-vendor", "-vendor.tar.xz")):
-                archive = download(LOCK["sources"][key], self.cache / "downloads")
-                shutil.copy2(archive, self.root / "var/cache/distfiles" / ("pila-" + LOCK["pila"]["version"] + suffix))
         if "simp1e-cursors" in selected:
             # The recipe has two archives, so the generic naming rule above does
             # not apply and both distfiles names are written out literally.
@@ -1264,8 +1261,8 @@ class Builder:
                    "CARGO_BUILD_JOBS", str(ARCHES[self.args.arch]["jobs"]))}
         if getattr(self.args, "settings_pgo", False):
             # Shards build independently, before the distribution repository exists.
-            self.build_origin("pila", dict(env, UFLINUX_PILA_BOOTSTRAP="1"))
-            self.chroot("sh", "-ec", "apk add /home/builder/packages/aports/*/pila-[0-9]*.apk")
+            self.build_origin("uflinux-compositor", env)
+            self.chroot("sh", "-ec", "apk add /home/builder/packages/aports/*/uflinux-compositor-[0-9]*.apk")
             env["UFLINUX_SETTINGS_PGO"] = "1"
             profiles = "/cache/target/settings-training"
             profile_dir = self.cache / self.args.arch / "target/settings-training"
@@ -1508,7 +1505,7 @@ class Builder:
                 promote_apk(path, self.cache / self.args.arch / "image-apk")
         # A development key may change while APK control hashes stay the same.
         # Always fetch custom packages from the freshly signed local repository.
-        local_prefixes = ("pila-", "uflinux-", "connman-", "gpu-screen-recorder-",
+        local_prefixes = ("uflinux-", "connman-", "gpu-screen-recorder-",
                           "simp1e-cursors-", "font-ubuntu-sans-")
         for path in (self.cache / self.args.arch / "image-apk").glob("*.apk"):
             if path.name.startswith(local_prefixes) or (
@@ -1907,7 +1904,7 @@ class Builder:
 
     def verify_installed(self):
         (self.out / "checks" / self.args.arch / "verified.json").unlink(missing_ok=True)
-        self.tools("pax-utils", "file", "dbus", "shadow", "wayland-utils", "wlr-randr", "grim", "procps", "pulseaudio-utils", "libnotify", "py3-gobject3", "py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils")
+        self.tools("pax-utils", "file", "dbus", "shadow", "wayland-utils", "gstreamer-tools", "gst-plugins-good", "procps", "pulseaudio-utils", "libnotify", "py3-gobject3", "py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils")
         self.put(TRUSTED_KEY, (self.out / "repository" / (SIGNING_KEY + ".pub")).read_text())
         repo = self.root / "repo" / self.args.arch
         if repo.exists():
@@ -1924,7 +1921,7 @@ class Builder:
         self.verify_musl_installed()
         # Check the setup dependency closure before adding live media packages.
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-oobe")
-        self.chroot("test", "-x", "/usr/libexec/uflinux-setup/cage")
+        self.chroot("test", "-x", "/usr/bin/uflinux-compositor")
         for helper in ("apply", "console", "prepare", "session"):
             self.chroot("test", "-x", f"/usr/libexec/uflinux-oobe-{helper}")
         for path in ("/usr/libexec/uflinux-live-session", "/var/lib/uflinux/oobe/pending", "/etc/doas.d/uflinux-oobe.conf",
@@ -1940,7 +1937,7 @@ class Builder:
         self.verify_ananicy()
         self.chroot("/usr/libexec/uflinux-launchers.py", "--verify")
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-live")
-        self.chroot("test", "-x", "/usr/libexec/uflinux-setup/cage")
+        self.chroot("test", "-x", "/usr/bin/uflinux-compositor")
         self.chroot("apk", "info", "-e", "uflinux-install")
         self.chroot("sh", "-ec", """
             for file in /usr/sbin/uflinux-install /usr/bin/uflinux-installer /usr/bin/uflinux-installer-tui \
@@ -1974,7 +1971,7 @@ class Builder:
             ("message/rfc822", "co.hyprlab.Hylki.desktop"),
         ):
             result = self.chroot("gio", "mime", mime, stdout=subprocess.PIPE, text=True,
-                                 extra_env={"LC_ALL": "C", "XDG_CURRENT_DESKTOP": "pila",
+                                 extra_env={"LC_ALL": "C", "XDG_CURRENT_DESKTOP": "UFlinux",
                                             "XDG_DATA_DIRS": "/usr/share/uflinux/desktop-session:/usr/share"}).stdout
             default = result.partition("\n")[0].partition(": ")[2]
             if default != desktop:
@@ -2000,8 +1997,7 @@ class Builder:
             raise RuntimeError(f"/{sysctl} differs from the packaged UFLinux defaults")
         defaults = {
             sysctl: "\n# UFLinux upgrade preservation check\n",
-            "etc/xdg/pila/uflinux.toml": "\n# UFLinux upgrade preservation check\n",
-            "etc/xdg/xdg-desktop-portal/pila-portals.conf": "\n# UFLinux upgrade preservation check\n",
+            "etc/xdg/xdg-desktop-portal/uflinux-portals.conf": "\n# UFLinux upgrade preservation check\n",
         }
         original_defaults = {name: (self.root / name).read_text() for name in defaults}
         try:
@@ -2143,9 +2139,9 @@ class Builder:
                 raise RuntimeError(f"Unexpected Ananicy rule for {expected['name']}")
         if "pipewire" not in rules:
             raise RuntimeError("Ananicy did not load the CachyOS audio rules")
-        override = self.put("etc/ananicy.d/90-local/verify.rules", '{"name":"pila","nice":-1}\n')
+        override = self.put("etc/ananicy.d/90-local/verify.rules", '{"name":"uflinux-compositor","nice":-1}\n')
         try:
-            if loaded_rules()["pila"].get("nice") != -1:
+            if loaded_rules()["uflinux-compositor"].get("nice") != -1:
                 raise RuntimeError("Ananicy did not honor the administrator's override")
         finally:
             override.unlink()
@@ -2223,7 +2219,7 @@ def main(argv=None):
                         help="SHA-256 of the public APK signing key from that kernel build")
     parser.add_argument("--settings-pgo", action="store_true", help="Build the native Settings shard with PGO and BOLT")
     parser.add_argument("--settings-pgo-profiles", type=Path, help="Replay archived Settings training profiles")
-    parser.add_argument("--clang-aport-profiles", type=Path, help="Replay archived Pila, ConnMan and GPU Screen Recorder profiles")
+    parser.add_argument("--clang-aport-profiles", type=Path, help="Replay archived ConnMan and GPU Screen Recorder profiles")
     musl_profiles = parser.add_mutually_exclusive_group()
     musl_profiles.add_argument("--musl-bolt-profiles", type=Path, help="Replay an archived musl BOLT profile")
     musl_profiles.add_argument("--refresh-musl-bolt-profile", action="store_true", help="Record a fresh musl BOLT profile")
@@ -2236,7 +2232,7 @@ def main(argv=None):
     if args.clang_aport_profiles and (
             args.stage not in {"packages", "all"} or args.package not in CLANG_APORTS | {None}
             or args.arch not in PROFILE_ARCHES):
-        parser.error("--clang-aport-profiles requires a Pila, ConnMan or GPU Screen Recorder package build on x86_64 or aarch64")
+        parser.error("--clang-aport-profiles requires a ConnMan or GPU Screen Recorder package build on x86_64 or aarch64")
     if (args.musl_bolt_profiles or args.refresh_musl_bolt_profile) and (
             args.stage not in {"packages", "all"} or args.package not in {None, "musl"}
             or args.arch not in PROFILE_ARCHES):

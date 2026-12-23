@@ -52,7 +52,7 @@ baseline = pss(desktop)
 start_offset = log_path.stat().st_size
 def tail():
     return log_path.read_bytes()[start_offset:].decode('utf-8', 'replace')
-command('--start-menu', '--output', 'HEADLESS-1')
+command('--start-menu', '--output', 'Meta-0')
 wait(lambda: status()['popup'] == 'start', 'Start did not open')
 # An empty log means this is not the process the suite started: a desktop that
 # D-Bus-activated itself writes to the session bus instead of the run's log.

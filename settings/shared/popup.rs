@@ -7,15 +7,17 @@ pub const CSS: &str = "
 .uflinux-panel,
 .uflinux-popup-card,
 popover.uflinux-popup-surface > contents {
-    background: @theme_bg_color;
-    color: @theme_fg_color;
+    background: var(--window-bg-color, @theme_bg_color);
+    color: var(--window-fg-color, @theme_fg_color);
 }
 .uflinux-popup-card,
 popover.uflinux-popup-surface > contents {
     border: none;
     border-radius: 14px;
     padding: 12px;
-    box-shadow: 0 4px 16px alpha(black, 0.25);
+    box-shadow: 0 4px 16px alpha(black, 0.20);
+    outline: 1px solid var(--border-color);
+    outline-offset: -1px;
 }
 ";
 
@@ -53,6 +55,21 @@ const SURFACE_RELEASE_DELAY: std::time::Duration = std::time::Duration::from_mil
 /// fire just after a quick reopen and close, before the new tooltip timeout.
 pub fn manage_popup_surface(window: &gtk::ApplicationWindow) {
     let pending = std::rc::Rc::new(std::cell::Cell::new(None::<glib::SourceId>));
+    // GTK 4.24 can run a motion-only frame after a Wayland popup unmaps.
+    // Without an after-paint phase its timings remain PREPARING when the
+    // next configure thaws the clock. Finish that frame without a redraw.
+    if gtk::minor_version() == 24 && gtk4_layer_shell::is_supported() {
+        window.connect_realize(|window| {
+            if let Some(clock) = window.frame_clock() {
+                let target = window.downgrade();
+                clock.connect_flush_events(move |clock| {
+                    if target.upgrade().is_some_and(|w| !w.is_mapped()) {
+                        clock.request_phase(gtk::gdk::FrameClockPhase::AFTER_PAINT);
+                    }
+                });
+            }
+        });
+    }
     window.connect_unrealize(detach_surface_accessibility);
     window.connect_visible_notify(move |window| {
         if let Some(id) = pending.take() {
@@ -108,6 +125,9 @@ fn detach_surface_accessibility(window: &gtk::ApplicationWindow) {
 }
 
 pub const PANEL_HEIGHT: i32 = 40;
+pub const PANEL_GAP: i32 = 8;
+/// Full-output overlays include the panel in their allocation.
+pub const PANEL_INSET: i32 = PANEL_HEIGHT + PANEL_GAP;
 
 pub fn select_monitor(window: &gtk::ApplicationWindow, output: &str) -> Option<gtk::gdk::Monitor> {
     let display = gtk::gdk::Display::default()?;
@@ -153,22 +173,30 @@ pub fn set_input_region(
     surface.set_input_region(Some(&region));
 }
 
-/// Fade only the card. The transparent full-output input surface must never
-/// need an offscreen snapshot. An unmapped card always starts afresh.
-pub fn animate_card(card: &gtk::Box, enabled: bool) {
-    if !enabled || !card.settings().is_gtk_enable_animations() {
-        card.set_opacity(1.);
-        return;
-    }
-    let start = std::time::Instant::now();
-    card.set_opacity(0.65);
-    card.add_tick_callback(move |card, _| {
-        let t = (start.elapsed().as_secs_f64() * 10.).min(1.);
-        if t >= 1. || !card.is_mapped() || !card.settings().is_gtk_enable_animations() {
+/// One reusable fade per popup. Never snapshot the full-output input surface.
+#[derive(Default)]
+pub struct CardFade(std::cell::OnceCell<adw::TimedAnimation>);
+
+impl CardFade {
+    /// Play after mapping. Adwaita stops the tick callback on unmap even if
+    /// the user closes and reopens the popup between two animation frames.
+    pub fn play(&self, card: &gtk::Box, enabled: bool) {
+        use adw::prelude::AnimationExt;
+        if !enabled || !card.settings().is_gtk_enable_animations() {
             card.set_opacity(1.);
-            return glib::ControlFlow::Break;
+            return;
         }
-        card.set_opacity(1. - 0.35 * (1. - t).powi(3));
-        glib::ControlFlow::Continue
-    });
+        let fade = self.0.get_or_init(|| {
+            adw::TimedAnimation::builder()
+                .widget(card)
+                .target(&adw::PropertyAnimationTarget::new(card, "opacity"))
+                .value_from(0.65)
+                .value_to(1.)
+                .duration(100)
+                .easing(adw::Easing::EaseOutCubic)
+                .build()
+        });
+        card.set_opacity(0.65);
+        fade.play();
+    }
 }

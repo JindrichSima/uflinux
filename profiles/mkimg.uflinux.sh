@@ -11,7 +11,7 @@ profile_uflinux() {
 	done
 	apks="$selected"
 	title="UFLinux"
-	desc="Minimal Alpine live desktop with Pila and the UFLinux desktop shell"
+	desc="Minimal Alpine live desktop with UFlinux Compositor and the UFLinux desktop shell"
 	image_name="uflinux"
 	profile_abbrev="uflinux"
 	hostname="uflinux"

@@ -79,7 +79,7 @@ fn fragments(dir: &Path, appearance: &Appearance) -> Result<()> {
         .unwrap_or_else(|| "Ubuntu Sans weight=450 10".into());
     let font = serde_json::to_string(&font).map_err(|e| e.to_string())?;
     managed(
-        &dir.join("pila/uflinux-fonts.toml"),
+        &dir.join("uflinux/fonts.toml"),
         header,
         &format!(
             "font-rendering = \"{preset}\"\ntext-scale = {:?}\ninterface-font = {font}\n",
@@ -145,7 +145,7 @@ mod tests {
             a.font_rendering = preset;
             fragments(&dir, &a).unwrap();
             let (name, _, hint) = policy(preset);
-            let config = fs::read_to_string(dir.join("pila/uflinux-fonts.toml")).unwrap();
+            let config = fs::read_to_string(dir.join("uflinux/fonts.toml")).unwrap();
             assert!(config.contains(name) && config.contains("1.375"));
             assert!(
                 fs::read_to_string(dir.join("fontconfig/conf.d/49-uflinux-rendering.conf"))
