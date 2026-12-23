@@ -935,6 +935,13 @@ fn settings_window() {
 fn settings_haptics() {
     use adw::prelude::SidebarItemExt;
     use settings_core::haptics::{Command, Device, Feature, Gamepad, Group};
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    if let Some(dir) = std::env::var_os("TEST_LOCALEDIR") {
+        for domain in ["uflinux-settings", "uflinux-haptics"] {
+            gettextrs::bindtextdomain(domain, std::path::Path::new(&dir)).unwrap();
+            gettextrs::bind_textdomain_codeset(domain, "UTF-8").unwrap();
+        }
+    }
     adw::init().unwrap();
     let application = gtk::Application::builder()
         .application_id("org.uflinux.TestHaptics")
@@ -958,6 +965,7 @@ fn settings_haptics() {
     assert!(!visible());
     let feature = |kind: &str| Feature {
         kind: kind.into(),
+        label: "Untranslated vendor prose".into(),
         max: 100,
         ..Default::default()
     };
@@ -985,6 +993,16 @@ fn settings_haptics() {
     assert_eq!(stack.visible_child_name().as_deref(), Some("haptics"));
     let root = stack.visible_child().unwrap();
     let get = |name: &str| find(&root, &|w| w.widget_name() == name).unwrap();
+    assert!(
+        find(&root, &|w| w.downcast_ref::<gtk::Label>().is_some_and(
+            |l| l.text().contains("Untranslated vendor prose")
+        ))
+        .is_none()
+    );
+    if let Ok(expected) = std::env::var("TEST_STOP_ALL") {
+        let stop = get("haptics-stop").downcast::<gtk::Button>().unwrap();
+        assert_eq!(stop.label().as_deref(), Some(expected.as_str()));
+    }
     let server = get("haptics-server").downcast::<gtk::Switch>().unwrap();
     assert!(!server.is_active());
     assert!(

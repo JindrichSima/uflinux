@@ -273,13 +273,13 @@ fn feature_name(f: &Feature) -> String {
         "Temperature" => htr("Temperature"),
         "Spray" => htr("Spray"),
         "Contact" => htr("Contact"),
+        "TouchMode" => htr("Touch controls"),
+        "Led" => "LED".into(),
         _ => f.kind.as_str().into(),
     };
-    if f.label.is_empty() || f.label.eq_ignore_ascii_case(&name) {
-        format!("{name} · {}", f.index + 1)
-    } else {
-        format!("{name} · {}", f.label)
-    }
+    // Upstream descriptions are English prose, even in translated sessions.
+    // Use a localized control name and stable channel number in both panels.
+    format!("{name} · {}", f.index + 1)
 }
 fn output(app: &Rc<App>, parent: &gtk::Box, d: &Device, f: &Feature, quick: bool) {
     let heading = line();
@@ -653,10 +653,10 @@ const AXES: &[(u16, &str)] = &[
     (17, hmark("D-pad Y")),
 ];
 const BUTTONS: &[(u16, &str)] = &[
-    (304, hmark("A / South")),
-    (305, hmark("B / East")),
-    (307, hmark("X / North")),
-    (308, hmark("Y / West")),
+    (304, "A / ↓"),
+    (305, "B / →"),
+    (307, "X / ↑"),
+    (308, "Y / ←"),
     (310, "LB"),
     (311, "RB"),
     (312, "LT"),

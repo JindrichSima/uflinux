@@ -9,8 +9,12 @@ $(DOMAIN).pot:
 update: pot
 	@set -e; for po in $(POS); do msgmerge -U --backup=none "$$po" $(DOMAIN).pot; done
 check:
-	@set -e; for po in $(POS); do msgfmt --check -o /dev/null "$$po"; done
-	@msgcmp cs.po $(DOMAIN).pot
+	@set -e; while read -r locale; do \
+	  case "$$locale" in \#*|"") continue;; esac; test -f "$$locale.po"; \
+	done < ../settings/GNOME-LINGUAS
+	@set -e; for po in $(POS); do \
+	  msgfmt --check -o /dev/null "$$po"; msgcmp "$$po" $(DOMAIN).pot; \
+	done
 install: check
 	@set -e; for po in $(POS); do \
 	  dir="$(DESTDIR)$(LOCALEDIR)/$${po%.po}/LC_MESSAGES"; \
