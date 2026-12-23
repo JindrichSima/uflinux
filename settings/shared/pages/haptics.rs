@@ -1048,10 +1048,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 /// behind the browser. Own a single prompt tied to this exact connection.
 pub(crate) fn sync_approval(app: &Rc<App>, state: &State) {
     use gtk4_layer_shell::{KeyboardMode, Layer, LayerShell};
-    let pending = state
-        .client
-        .as_ref()
-        .filter(|_| state.visible() && state.server && !state.approved && state.token != 0);
+    let pending = state.pending_client();
     if pending.is_some()
         && app
             .haptics_prompt

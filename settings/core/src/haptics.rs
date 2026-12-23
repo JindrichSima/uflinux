@@ -165,6 +165,11 @@ impl State {
     pub fn visible(&self) -> bool {
         !self.devices.is_empty()
     }
+    pub fn pending_client(&self) -> Option<&str> {
+        self.client
+            .as_deref()
+            .filter(|_| self.visible() && self.server && !self.approved && self.token != 0)
+    }
     pub fn online(&self, id: &str) -> bool {
         self.devices.iter().any(|d| d.endpoint() == id)
     }
