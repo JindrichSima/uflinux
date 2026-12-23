@@ -503,10 +503,8 @@ impl Session {
                         }
                         Some(Request::SuppressPreset(_)) => {
                             if let Some(mission) = mission {
-                                // Reset Buttplug's output cache and flush any pending
-                                // batch before the explicit, zero-only BLE write.
-                                bounded(IO_TIME,device.stop_features(false,true)).await?;
-                                modes.clear();
+                                // The worker requests suppression only while idle.
+                                // A normal stop here would double the first write.
                                 bounded(IO_TIME,mission.silence()).await?;
                             } else {
                                 error(&self.events, Some(&self.id.id), "Not a verified Mission 2");

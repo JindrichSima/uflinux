@@ -311,8 +311,8 @@ impl Mission {
         Ok((b"Vibrate:0;", mode))
     }
 
-    // Buttplug deduplicates identical outputs, including stops. This one
-    // fixed command may bypass that cache after the normal stop has flushed.
+    // Buttplug deduplicates identical outputs, including stops. Issue one
+    // fixed write for each idle suppression request independently of its cache.
     pub(super) async fn silence(&self) -> Result<(), String> {
         let (packet, mode) = Self::silence_packet(self.tx.properties)?;
         self.device
