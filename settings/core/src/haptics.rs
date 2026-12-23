@@ -25,7 +25,7 @@ impl Feature {
     pub fn sensor(&self) -> bool {
         matches!(
             self.kind.as_str(),
-            "Pressure" | "Position" | "Button" | "Contact"
+            "Pressure" | "Position" | "Button" | "Contact" | "TouchMode"
         )
     }
     pub fn button(&self) -> bool {

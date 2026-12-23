@@ -488,6 +488,16 @@ fn endpoints(state: &State) -> Vec<Endpoint> {
         });
         for (input, features) in [(false, &device.outputs), (true, &device.inputs)] {
             for feature in features {
+                // TouchMode is a vendor mode number. Inventing a wire sensor
+                // type (or reporting it as pressure) breaks standard clients.
+                if input
+                    && !matches!(
+                        feature.kind.as_str(),
+                        "Battery" | "Rssi" | "Pressure" | "Button"
+                    )
+                {
+                    continue;
+                }
                 let mut feature = feature.clone();
                 if feature.label.is_empty() {
                     feature.label = feature.kind.clone();

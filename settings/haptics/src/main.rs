@@ -136,6 +136,7 @@ impl Engine {
                 .insert(d.id.clone(), (d.name.clone(), d.profile.clone()));
         }
         files::save_json(&preferences(), &self.saved, 0o600)
+            .map_err(|_| hmark("Invalid device configuration").into())
     }
     fn send(&self, r: Req) {
         let _ = self.commands.send(r);
@@ -310,10 +311,25 @@ impl Engine {
                     if kind == "Battery" && (0..=100).contains(&v) {
                         d.battery = Some(v as u8)
                     }
-                    self.samples
+                    let previous = self
+                        .samples
                         .entry(d.id.clone())
                         .or_default()
                         .insert(f.key(), v);
+                    // A change of a vendor mode is observable even when the
+                    // physical button itself is not. Never infer a press from
+                    // battery, connection state or a timer. Leave a live PC
+                    // command in charge, including a running gamepad effect.
+                    let press = kind == "Button" && v > 0 && previous.is_none_or(|old| old == 0);
+                    if (kind == "TouchMode" || press)
+                        && !self.motion.active(&device, Instant::now())
+                    {
+                        if d.inputs.iter().any(|f| f.kind == "TouchMode") {
+                            let _ = self.commands.send(Req::SuppressPreset(device));
+                        } else if press && d.outputs.iter().any(|o| o.kind == "Vibrate") {
+                            let _ = self.commands.send(Req::Stop(device));
+                        }
+                    }
                 }
             }
             Event::ShutdownComplete => {}
@@ -542,13 +558,12 @@ impl Engine {
                 }
                 self.state.error = Some(hmark("Controller unavailable").into());
             }
-            controller::Event::Rumble(value, deadline) => {
-                self.rumble(&id, if Instant::now() < deadline { value } else { 0 })
-            }
+            controller::Event::Rumble(value, deadline) => self.rumble(&id, value, deadline),
         }
     }
-    fn rumble(&mut self, id: &str, value: u16) {
+    fn rumble(&mut self, id: &str, value: u16, deadline: Instant) {
         let now = Instant::now();
+        let value = if now < deadline { value } else { 0 };
         for d in &self.state.devices {
             let targeted = if id == PHYSICAL {
                 self.state
@@ -579,6 +594,8 @@ impl Engine {
             ) {
                 let _ = self.commands.send(r);
             }
+            // Bound the command even if the kernel's final zero is delayed.
+            self.motion.limit(&device_id(d), deadline);
         }
     }
     fn remote(&mut self, event: server::Event) -> Result<()> {
@@ -694,7 +711,21 @@ async fn main() {
             _=tokio::time::sleep(wait)=>Ok(()),
         };
         if let Err(message) = result {
-            engine.state.error = Some(message)
+            // Expose localized, stable descriptions rather than raw paths,
+            // platform errors or stale transport details to a UI client.
+            let error = match message.as_str() {
+                "Invalid Bluetooth path" | "Device not connected" | "Request expired" => {
+                    hmark("Device is no longer available")
+                }
+                "Invalid intensity"
+                | "Choose a serial protocol"
+                | "Invalid output range"
+                | "Unknown transport"
+                | "Unavailable output" => hmark("Invalid device configuration"),
+                "Unknown group" => hmark("Invalid group"),
+                _ => &message,
+            };
+            engine.state.error = Some(error.into())
         }
         let now = Instant::now();
         if last_retry.elapsed() >= wait {
@@ -781,7 +812,7 @@ mod tests {
     fn rumble_fans_out_or_targets_one_group_without_replaying() {
         let (mut e, mut rx) = fixture();
         assert!(!e.state.groups["one"].controller);
-        e.rumble(PHYSICAL, 1234);
+        e.rumble(PHYSICAL, 1234, Instant::now() + Duration::from_secs(5));
         assert!(rx.try_recv().is_err());
         let d = &mut e.state.devices[1];
         d.outputs.push(Feature {
@@ -795,7 +826,7 @@ mod tests {
             mirror: true,
             ..Default::default()
         });
-        e.rumble(PHYSICAL, 32768);
+        e.rumble(PHYSICAL, 32768, Instant::now() + Duration::from_secs(5));
         for (name, kind) in [
             ("one", "Vibrate"),
             ("two", "Vibrate"),
@@ -806,7 +837,7 @@ mod tests {
             );
         }
         e.state.link.as_mut().unwrap().group = Some("one".into());
-        e.rumble(PHYSICAL, 0);
+        e.rumble(PHYSICAL, 0, Instant::now() + Duration::from_secs(5));
         assert!(matches!(rx.try_recv(),Ok(Req::Stop(id)) if id.id=="one"));
         assert!(rx.try_recv().is_err());
         e.state.link = None;
@@ -891,5 +922,66 @@ mod tests {
         assert!(matches!(rx.try_recv(),Ok(Req::Output(t)) if t.device.generation==3));
         e.detach("one");
         assert!(e.retry.is_empty());
+    }
+    #[test]
+    fn only_a_real_input_on_an_idle_generation_suppresses_a_preset() {
+        let (mut e, mut rx) = fixture();
+        e.state.devices[0].inputs = vec![
+            Feature {
+                index: 2,
+                kind: "TouchMode".into(),
+                max: 5,
+                ..Default::default()
+            },
+            Feature {
+                index: 1,
+                kind: "Battery".into(),
+                max: 100,
+                ..Default::default()
+            },
+        ];
+        let event = |kind: &str, generation, value| Event::Input {
+            device: hw::DeviceId {
+                id: "one".into(),
+                generation,
+            },
+            feature_index: if kind == "Battery" { 1 } else { 2 },
+            kind: kind.into(),
+            values: vec![value],
+        };
+        e.on_event(event("Battery", 1, 77));
+        e.on_event(event("TouchMode", 2, 3));
+        e.on_event(event("TouchMode", 1, 6));
+        assert!(rx.try_recv().is_err());
+        e.on_event(event("TouchMode", 1, 1));
+        assert!(matches!(rx.try_recv(),Ok(Req::SuppressPreset(id)) if id.id=="one"));
+        e.tick(Instant::now() + Duration::from_secs(2));
+        assert!(rx.try_recv().is_err());
+        e.request(Command::Signal {
+            group: "one".into(),
+            value: 40,
+        })
+        .unwrap();
+        assert!(matches!(rx.try_recv(), Ok(Req::Output(_))));
+        e.on_event(event("TouchMode", 1, 2));
+        assert!(rx.try_recv().is_err());
+        e.request(Command::Stop {
+            target: Some("one".into()),
+        })
+        .unwrap();
+        assert!(matches!(rx.try_recv(), Ok(Req::Stop(_))));
+        e.on_event(event("TouchMode", 1, 2));
+        assert!(matches!(rx.try_recv(), Ok(Req::SuppressPreset(_))));
+        assert!(rx.try_recv().is_err());
+    }
+    #[test]
+    fn rumble_expires_even_without_a_second_packet() {
+        let (mut e, mut rx) = fixture();
+        let end = Instant::now() + Duration::from_millis(300);
+        e.rumble("group:one", 32768, end);
+        assert!(matches!(rx.try_recv(), Ok(Req::Output(_))));
+        e.tick(end);
+        assert!(matches!(rx.try_recv(),Ok(Req::Stop(id)) if id.id=="one"));
+        assert!(rx.try_recv().is_err());
     }
 }

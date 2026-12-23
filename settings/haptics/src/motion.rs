@@ -86,9 +86,15 @@ impl Motion {
         if let Some(sweeps) = self.sweeps.get_mut(&id) {
             sweeps.retain(|s| s.feature.index != f.index);
         }
-        self.expires
-            .insert(id.clone(), now + Duration::from_secs(30));
-        Ok(target(&id, f, level(f, &d.output_map(f), value), ms))
+        let value = level(f, &d.output_map(f), value);
+        // A zero vibration level is idle on a single-motor peripheral.
+        if d.outputs.len() == 1 && f.kind == "Vibrate" && value == 0. {
+            self.forget(&id);
+        } else {
+            self.expires
+                .insert(id.clone(), now + Duration::from_secs(30));
+        }
+        Ok(target(&id, f, value, ms))
     }
     pub fn signal(
         &mut self,
@@ -194,6 +200,16 @@ impl Motion {
         }
         out
     }
+    pub fn active(&self, id: &DeviceId, now: Instant) -> bool {
+        self.expires.get(id).is_some_and(|end| *end > now)
+    }
+
+    pub fn limit(&mut self, id: &DeviceId, deadline: Instant) {
+        if let Some(end) = self.expires.get_mut(id) {
+            *end = (*end).min(deadline);
+        }
+    }
+
     pub fn running(&self) -> bool {
         !self.expires.is_empty()
     }
