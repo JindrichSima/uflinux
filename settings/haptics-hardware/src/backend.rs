@@ -218,6 +218,7 @@ pub(crate) async fn run(mut requests: UnboundedReceiver<Request>, events: Events
             }
             Request::Output(crate::Target { device: ref id, .. })
             | Request::Stop(ref id)
+            | Request::SuppressPreset(ref id)
             | Request::ReadBattery(ref id) => {
                 if let Some(worker) = workers.get(&id.id).filter(|w| w.authorized(id)) {
                     let _ = worker.commands.send(request);
@@ -378,7 +379,8 @@ impl Session {
                             .device_info(device.index())
                             .ok_or("Device already disconnected")?;
                         let identity = record.identifier();
-                        model.verify(identity.protocol(), identity.identifier().as_deref())?;
+                        let mission =
+                            model.verify(identity.protocol(), identity.identifier().as_deref())?;
                         if *identity.address() != address
                             || expected
                                 .protocol
@@ -389,7 +391,7 @@ impl Session {
                         {
                             return Err("Unexpected device identifier or protocol".to_string());
                         }
-                        return Ok(device);
+                        return Ok((device, mission));
                     }
                     ButtplugClientEvent::Error(e) => return Err(e.to_string()),
                     ButtplugClientEvent::ServerDisconnect | ButtplugClientEvent::PingTimeout => {
@@ -404,8 +406,8 @@ impl Session {
             biased;
             _ = cancelled => Ok(()),
             result = async {
-                let device = bounded(Duration::from_secs(15),identify).await?;
-                self.control(device).await
+                let (device, mission) = bounded(Duration::from_secs(15),identify).await?;
+                self.control(device, mission).await
             } => result,
         };
         self.ready.store(false, Ordering::Release);
@@ -419,9 +421,25 @@ impl Session {
         result.and(closed)
     }
 
-    async fn control(&mut self, device: ButtplugClientDevice) -> Result<(), String> {
+    async fn control(
+        &mut self,
+        device: ButtplugClientDevice,
+        mission: Option<&ble::Mission>,
+    ) -> Result<(), String> {
         let mut messages = device.event_stream();
-        let info = features::describe(&device, self.candidate.clone(), self.id.clone());
+        let mut info = features::describe(&device, self.candidate.clone(), self.id.clone());
+        let (sender, mut touch) = mpsc::channel(16);
+        if let Some(mission) = mission {
+            let index = device
+                .device_features()
+                .keys()
+                .max()
+                .copied()
+                .map_or(Some(0), |i| i.checked_add(1))
+                .ok_or("No free feature index")?;
+            info.inputs
+                .push(mission.listen(self.id.clone(), index, sender)?);
+        }
         if info.outputs.is_empty() && info.inputs.is_empty() {
             return Err("No supported features".into());
         }
@@ -465,6 +483,9 @@ impl Session {
                 Some(done) = sensors.join_next(), if !sensors.is_empty() => {
                     if let Ok(Err(reason)) = done { error(&self.events,Some(&self.id.id),reason); }
                 }
+                Some(event) = touch.recv(), if mission.is_some() => {
+                    let _ = self.events.send(event);
+                }
                 _ = std::future::ready(()), if !queue.is_empty() => {
                     match queue.pop_front() {
                         Some(Request::Output(target)) => {
@@ -479,6 +500,17 @@ impl Session {
                         Some(Request::Stop(_) | Request::StopAll) => {
                             bounded(IO_TIME,device.stop_features(false,true)).await?;
                             modes.clear();
+                        }
+                        Some(Request::SuppressPreset(_)) => {
+                            if let Some(mission) = mission {
+                                // Reset Buttplug's output cache and flush any pending
+                                // batch before the explicit, zero-only BLE write.
+                                bounded(IO_TIME,device.stop_features(false,true)).await?;
+                                modes.clear();
+                                bounded(IO_TIME,mission.silence()).await?;
+                            } else {
+                                error(&self.events, Some(&self.id.id), "Not a verified Mission 2");
+                            }
                         }
                         Some(Request::ReadBattery(_)) if sensors.is_empty() => read(&mut sensors,true),
                         _ => (),
@@ -520,9 +552,13 @@ fn enqueue(queue: &mut VecDeque<Request>, request: Request) {
     match &request {
         Request::Output(target) => {
             queue.retain(|entry| {
-                !matches!(entry,Request::Output(old)
+                !matches!(entry, Request::SuppressPreset(_))
+                    && !matches!(entry,Request::Output(old)
                 if old.feature_index == target.feature_index && old.kind == target.kind)
             });
+        }
+        Request::SuppressPreset(_) => {
+            queue.retain(|entry| !matches!(entry, Request::SuppressPreset(_)))
         }
         Request::Stop(_) | Request::StopAll => queue.clear(),
         _ => (),
@@ -580,8 +616,33 @@ mod tests {
         assert!(
             matches!(events.recv().await,Some(Event::Error {id:Some(name),..}) if name=="stale")
         );
+        commands.send(Request::SuppressPreset(id)).unwrap();
+        assert!(
+            matches!(events.recv().await,Some(Event::Error {id:Some(name),..}) if name=="stale")
+        );
         commands.send(Request::Shutdown).unwrap();
         assert_eq!(events.recv().await, Some(Event::ShutdownComplete));
+    }
+
+    #[test]
+    fn suppression_is_coalesced_and_never_overrides_newer_controls() {
+        let id = DeviceId {
+            id: "test".into(),
+            generation: 2,
+        };
+        let suppress = Request::SuppressPreset(id.clone());
+        for newer in [
+            output(&id, 0, 0.2),
+            Request::Stop(id.clone()),
+            Request::StopAll,
+        ] {
+            let mut queue = VecDeque::new();
+            enqueue(&mut queue, suppress.clone());
+            enqueue(&mut queue, suppress.clone());
+            assert_eq!(queue, vec![suppress.clone()]);
+            enqueue(&mut queue, newer.clone());
+            assert_eq!(queue, vec![newer]);
+        }
     }
 
     struct TestPort {

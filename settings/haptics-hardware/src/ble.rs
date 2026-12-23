@@ -10,8 +10,8 @@ use std::{
 use async_trait::async_trait;
 use btleplug::{
     api::{
-        Central, CentralEvent, CentralState, Manager as _, Peripheral as _, PeripheralProperties,
-        ScanFilter,
+        Central, CentralEvent, CentralState, CharPropFlags, Characteristic, Manager as _,
+        Peripheral as _, PeripheralProperties, ScanFilter, ValueNotification, WriteType,
     },
     platform::{Adapter, Manager, Peripheral},
 };
@@ -26,11 +26,14 @@ use buttplug_server_device_config::{
 use buttplug_server_hwmgr_btleplug::btleplug_hardware::BtlePlugHardware;
 use futures_util::{StreamExt, stream::SelectAll};
 use tokio::{
-    sync::{mpsc::UnboundedSender, oneshot},
+    sync::{
+        mpsc::{Sender, UnboundedSender},
+        oneshot,
+    },
     time::timeout,
 };
 
-use crate::{Candidate, Event};
+use crate::{Candidate, DeviceId, Event, InputInfo};
 
 fn known(spec: &BluetoothLESpecifier) -> bool {
     static PROFILES: OnceLock<Vec<BluetoothLESpecifier>> = OnceLock::new();
@@ -156,7 +159,10 @@ pub(super) async fn scan(
 // identify as BA and CA, with different outputs from B and C. Use the
 // discovered service, independent of the name and advertisement cache.
 #[derive(Clone, Debug, Default)]
-pub(super) struct ModelCheck(Arc<OnceLock<&'static str>>);
+pub(super) struct ModelCheck {
+    expected: Arc<OnceLock<&'static str>>,
+    mission: Arc<OnceLock<Mission>>,
+}
 
 impl ModelCheck {
     fn hardware_name<'a>(
@@ -177,7 +183,7 @@ impl ModelCheck {
                 | 0x5a30_0001_0024_4bd4_bbd5_a692_0e4c_5653 => "Z",
                 _ => continue,
             };
-            if *self.0.get_or_init(|| code) != code {
+            if *self.expected.get_or_init(|| code) != code {
                 return Err(ButtplugDeviceError::DeviceConnectionError(
                     "Conflicting Lovense GATT services".into(),
                 ));
@@ -185,20 +191,134 @@ impl ModelCheck {
         }
         // The protocol resolver must get a real reply. This neutral label
         // disables its LVS-* timeout fallback without changing discovery.
-        Ok(if self.0.get().is_some() {
+        Ok(if self.expected.get().is_some() {
             "Lovense"
         } else {
             name
         })
     }
 
-    pub(super) fn verify(&self, protocol: &str, model: Option<&str>) -> Result<(), String> {
-        if let Some(&expected) = self.0.get()
+    pub(super) fn verify(
+        &self,
+        protocol: &str,
+        model: Option<&str>,
+    ) -> Result<Option<&Mission>, String> {
+        if let Some(&expected) = self.expected.get()
             && (protocol != "lovense" || model != Some(expected))
         {
             return Err("Lovense DeviceType missing or inconsistent with GATT service".into());
         }
-        Ok(())
+        Ok(self.mission.get())
+    }
+}
+
+const CA_SERVICE: uuid::Uuid = uuid::Uuid::from_u128(0x4341_0001_0023_4bd4_bbd5_a692_0e4c_5653);
+const CA_TX: uuid::Uuid = uuid::Uuid::from_u128(0x4341_0002_0023_4bd4_bbd5_a692_0e4c_5653);
+const CA_RX: uuid::Uuid = uuid::Uuid::from_u128(0x4341_0003_0023_4bd4_bbd5_a692_0e4c_5653);
+
+/// A vendor mode report is optional. Its numeric code gives no contact,
+/// position or press/release information. Never invent an initial reading.
+#[derive(Debug)]
+struct Touch {
+    device: DeviceId,
+    feature_index: u32,
+    sender: Sender<Event>,
+}
+
+impl Touch {
+    fn descriptor(&self) -> InputInfo {
+        InputInfo {
+            feature_index: self.feature_index,
+            kind: "TouchMode".into(),
+            description: "Touch controls".into(),
+            min: 0,
+            max: 5,
+        }
+    }
+
+    fn report(&self, data: &[u8]) {
+        let data = data.strip_prefix(b":").unwrap_or(data);
+        let data = data.strip_suffix(b";").unwrap_or(data);
+        if let [digit @ (b'0'..=b'3' | b'5')] = data {
+            // A stalled worker must never block the shared protocol stream.
+            let _ = self.sender.try_send(Event::Input {
+                device: self.device.clone(),
+                feature_index: self.feature_index,
+                kind: "TouchMode".into(),
+                values: vec![i32::from(digit - b'0')],
+            });
+        }
+    }
+}
+
+/// Only intercept the vendor namespace on the Mission 2 RX endpoint.
+/// During identification Buttplug treats the first reply as DeviceType,
+/// so discard unsolicited mode frames until the verified session listens.
+fn filter_mode(listener: &OnceLock<Touch>, packet: ValueNotification) -> Option<ValueNotification> {
+    if packet.service_uuid == CA_SERVICE && packet.uuid == CA_RX {
+        let mut bytes = &packet.value[..];
+        let padding = |b: &u8| *b == 0 || b.is_ascii_whitespace();
+        while bytes.first().is_some_and(padding) {
+            bytes = &bytes[1..];
+        }
+        while bytes.last().is_some_and(padding) {
+            bytes = &bytes[..bytes.len() - 1];
+        }
+        if let Some(data) = bytes.strip_prefix(b"TouchMode") {
+            if let Some(touch) = listener.get() {
+                touch.report(data);
+            }
+            return None;
+        }
+    }
+    Some(packet)
+}
+
+#[derive(Debug)]
+pub(super) struct Mission {
+    device: Peripheral,
+    tx: Characteristic,
+    listener: Arc<OnceLock<Touch>>,
+}
+
+impl Mission {
+    pub(super) fn listen(
+        &self,
+        device: DeviceId,
+        feature_index: u32,
+        sender: Sender<Event>,
+    ) -> Result<InputInfo, String> {
+        let touch = Touch {
+            device,
+            feature_index,
+            sender,
+        };
+        let descriptor = touch.descriptor();
+        self.listener
+            .set(touch)
+            .map_err(|_| "Touch listener already active")?;
+        Ok(descriptor)
+    }
+
+    fn silence_packet(properties: CharPropFlags) -> Result<(&'static [u8], WriteType), String> {
+        let mode = if properties.contains(CharPropFlags::WRITE_WITHOUT_RESPONSE) {
+            WriteType::WithoutResponse
+        } else if properties.contains(CharPropFlags::WRITE) {
+            WriteType::WithResponse
+        } else {
+            return Err("Mission 2 command endpoint is not writable".into());
+        };
+        Ok((b"Vibrate:0;", mode))
+    }
+
+    // Buttplug deduplicates identical outputs, including stops. This one
+    // fixed command may bypass that cache after the normal stop has flushed.
+    pub(super) async fn silence(&self) -> Result<(), String> {
+        let (packet, mode) = Self::silence_packet(self.tx.properties)?;
+        self.device
+            .write(&self.tx, packet, mode)
+            .await
+            .map_err(|e| e.to_string())
     }
 }
 
@@ -306,11 +426,38 @@ impl HardwareSpecializer for Selected {
             ));
         }
         let keys: Vec<_> = endpoints.keys().copied().collect();
+        let mut notifications = self.device.notifications().await.map_err(error)?;
+        if self.model.expected.get() == Some(&"CA")
+            && let (Some(rx), Some(tx)) =
+                (endpoints.get(&Endpoint::Rx), endpoints.get(&Endpoint::Tx))
+            && rx.service_uuid == CA_SERVICE
+            && rx.uuid == CA_RX
+            && tx.service_uuid == CA_SERVICE
+            && tx.uuid == CA_TX
+        {
+            let listener = Arc::new(OnceLock::new());
+            self.model
+                .mission
+                .set(Mission {
+                    device: self.device.clone(),
+                    tx: tx.clone(),
+                    listener: listener.clone(),
+                })
+                .map_err(|_| {
+                    ButtplugDeviceError::DeviceConnectionError(
+                        "Duplicate Mission 2 endpoint".into(),
+                    )
+                })?;
+            notifications = Box::pin(
+                notifications
+                    .filter_map(move |packet| std::future::ready(filter_mode(&listener, packet))),
+            );
+        }
         let hardware = BtlePlugHardware::new(
             self.device.clone(),
             &self.name,
             self.adapter.events().await.map_err(error)?,
-            self.device.notifications().await.map_err(error)?,
+            notifications,
             endpoints,
             uuid_map,
         );
@@ -328,6 +475,120 @@ impl HardwareSpecializer for Selected {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn notification(bytes: &[u8]) -> ValueNotification {
+        ValueNotification {
+            service_uuid: CA_SERVICE,
+            uuid: CA_RX,
+            value: bytes.to_vec(),
+        }
+    }
+
+    #[test]
+    fn mission_suppression_is_zero_only_even_when_repeated() {
+        for (properties, mode) in [
+            (CharPropFlags::WRITE, WriteType::WithResponse),
+            (
+                CharPropFlags::WRITE_WITHOUT_RESPONSE,
+                WriteType::WithoutResponse,
+            ),
+            (
+                CharPropFlags::WRITE | CharPropFlags::WRITE_WITHOUT_RESPONSE,
+                WriteType::WithoutResponse,
+            ),
+        ] {
+            for _ in 0..2 {
+                assert_eq!(
+                    Mission::silence_packet(properties).unwrap(),
+                    (b"Vibrate:0;".as_slice(), mode)
+                );
+            }
+        }
+        assert!(Mission::silence_packet(CharPropFlags::NOTIFY).is_err());
+    }
+
+    #[test]
+    fn mission_modes_require_strict_framing_and_a_verified_listener() {
+        let listener = OnceLock::new();
+        assert!(filter_mode(&listener, notification(b"TouchMode:2;")).is_none());
+        let (sender, mut rx) = tokio::sync::mpsc::channel(2);
+        let device = DeviceId {
+            id: "test".into(),
+            generation: 7,
+        };
+        let touch = Touch {
+            device: device.clone(),
+            feature_index: 3,
+            sender,
+        };
+        assert_eq!(
+            touch.descriptor(),
+            InputInfo {
+                feature_index: 3,
+                kind: "TouchMode".into(),
+                description: "Touch controls".into(),
+                min: 0,
+                max: 5,
+            }
+        );
+        listener.set(touch).unwrap();
+        assert!(rx.try_recv().is_err());
+        for mode in [0, 1, 2, 3, 5, 5] {
+            for frame in [
+                format!("TouchMode{mode}"),
+                format!("TouchMode:{mode}"),
+                format!("TouchMode{mode};"),
+                format!(" \0TouchMode:{mode};\r\n\0"),
+            ] {
+                assert!(filter_mode(&listener, notification(frame.as_bytes())).is_none());
+                assert_eq!(
+                    rx.try_recv().unwrap(),
+                    Event::Input {
+                        device: device.clone(),
+                        feature_index: 3,
+                        kind: "TouchMode".into(),
+                        values: vec![mode],
+                    }
+                );
+            }
+        }
+        for invalid in [
+            "", ":", ":4;", "6;", "00;", " 1", "1 ;", "1;;", "::3;", "1;OK;", "1\x002",
+        ] {
+            let frame = format!("TouchMode{invalid}");
+            assert!(filter_mode(&listener, notification(frame.as_bytes())).is_none());
+            assert!(rx.try_recv().is_err());
+        }
+    }
+
+    #[test]
+    fn mission_filter_preserves_other_replies_and_endpoints() {
+        let listener = OnceLock::new();
+        for data in [
+            "OK;",
+            "CA:15:test;",
+            "72;",
+            "s35;",
+            "touchmode1;",
+            "xTouchMode:1;",
+        ] {
+            let packet = notification(data.as_bytes());
+            assert_eq!(filter_mode(&listener, packet.clone()), Some(packet));
+        }
+        let mode = notification(b"TouchMode:1;");
+        for packet in [
+            ValueNotification {
+                uuid: CA_TX,
+                ..mode.clone()
+            },
+            ValueNotification {
+                service_uuid: uuid::Uuid::nil(),
+                ..mode
+            },
+        ] {
+            assert_eq!(filter_mode(&listener, packet.clone()), Some(packet));
+        }
+    }
     #[test]
     fn require_real_model_read_for_known_lovense_services() {
         for (name, prefix, code) in [

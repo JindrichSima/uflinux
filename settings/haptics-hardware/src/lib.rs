@@ -121,6 +121,9 @@ pub enum Request {
     Disconnect(String),
     Output(Target),
     Stop(DeviceId),
+    /// Force a zero write on the selected Mission 2 even when the last
+    /// output was zero. This does not disable programs in device firmware.
+    SuppressPreset(DeviceId),
     StopAll,
     ReadBattery(DeviceId),
     Shutdown,
