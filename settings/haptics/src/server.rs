@@ -6,7 +6,8 @@ use serde_json::{Value, json};
 use settings_core::haptics::{Command, Feature, PORT, Samples, State};
 use std::{
     collections::BTreeMap,
-    net::Ipv4Addr,
+    io,
+    net::{IpAddr, Ipv4Addr, Ipv6Addr},
     sync::atomic::{AtomicU64, Ordering},
     time::Duration,
 };
@@ -17,12 +18,19 @@ use tokio::{
     time::timeout,
 };
 use tokio_tungstenite::{
-    WebSocketStream, accept_async_with_config,
-    tungstenite::{Message, protocol::WebSocketConfig},
+    WebSocketStream, accept_hdr_async_with_config,
+    tungstenite::{
+        Message,
+        handshake::server::{Request, Response},
+        http::{Uri, header::ORIGIN},
+        protocol::WebSocketConfig,
+    },
 };
 
 const LIMIT: usize = 64 * 1024;
 const MAX_BATCH: usize = 32;
+const APPROVAL_WAIT: Duration = Duration::from_secs(60);
+const LABEL_LIMIT: usize = 100;
 static NEXT_TOKEN: AtomicU64 = AtomicU64::new(1);
 
 type Socket = WebSocketStream<TcpStream>;
@@ -47,19 +55,51 @@ impl Drop for Server {
     }
 }
 
+fn loopback(address: IpAddr) -> io::Result<TcpListener> {
+    let listener = std::net::TcpListener::bind((address, PORT))?;
+    listener.set_nonblocking(true)?;
+    TcpListener::from_std(listener)
+}
+
+async fn accept(v4: &TcpListener, v6: Option<&TcpListener>) -> io::Result<TcpStream> {
+    let (stream, _) = if let Some(v6) = v6 {
+        tokio::select! {
+            result = v4.accept() => result?,
+            result = v6.accept() => result?,
+        }
+    } else {
+        v4.accept().await?
+    };
+    Ok(stream)
+}
+
 impl Server {
     pub fn bind(tx: mpsc::Sender<Event>) -> Result<Self, String> {
-        let listener =
-            std::net::TcpListener::bind((Ipv4Addr::LOCALHOST, PORT)).map_err(|e| e.to_string())?;
-        listener.set_nonblocking(true).map_err(|e| e.to_string())?;
-        let listener = TcpListener::from_std(listener).map_err(|e| e.to_string())?;
-        Ok(Self::listen(listener, tx))
+        let v4 = loopback(Ipv4Addr::LOCALHOST.into()).map_err(|e| e.to_string())?;
+        // Browsers may resolve localhost to ::1 first. Both listeners share
+        // a single session. Never split localhost across two applications.
+        let v6 = match loopback(Ipv6Addr::LOCALHOST.into()) {
+            Ok(listener) => Some(listener),
+            Err(e)
+                if matches!(
+                    e.kind(),
+                    io::ErrorKind::AddrNotAvailable | io::ErrorKind::Unsupported
+                ) || matches!(
+                    e.raw_os_error(),
+                    Some(libc::EAFNOSUPPORT | libc::EPROTONOSUPPORT)
+                ) =>
+            {
+                None
+            }
+            Err(e) => return Err(e.to_string()),
+        };
+        Ok(Self::listen(v4, v6, tx))
     }
 
-    fn listen(listener: TcpListener, tx: mpsc::Sender<Event>) -> Self {
+    fn listen(v4: TcpListener, v6: Option<TcpListener>, tx: mpsc::Sender<Event>) -> Self {
         let (states, rx) = watch::channel(View::default());
         let task = tokio::spawn(async move {
-            while let Ok((stream, _)) = listener.accept().await {
+            while let Ok(stream) = accept(&v4, v6.as_ref()).await {
                 let token = NEXT_TOKEN.fetch_add(1, Ordering::Relaxed);
                 let session = serve(stream, token, &tx, rx.clone());
                 tokio::pin!(session);
@@ -70,7 +110,7 @@ impl Server {
                         _ = &mut session => break,
                         // Refuse concurrent connections rather than queueing them
                         // for the previous client's authorization.
-                        result = listener.accept() => if result.is_err() {return},
+                        result = accept(&v4, v6.as_ref()) => if result.is_err() {return},
                     }
                 }
                 if tx.send(Event::Lost { token }).await.is_err() {
@@ -144,18 +184,79 @@ async fn send(socket: &mut Socket, messages: &[Value]) -> Result<()> {
     .map_err(|_| "Socket closed")
 }
 
-fn handshake(text: &str) -> Result<(u32, String, u32)> {
-    let messages = batch(text)?;
-    let [msg] = messages.as_slice() else {
-        return Err("Handshake must be sent alone");
+// Origin is useful context for a human, never proof of identity. A native
+// client can supply any HTTP header. Never present ClientName alone as a site.
+fn client_label(origin: Option<&str>, name: &str) -> Result<String> {
+    let source = match origin {
+        None | Some("null") => "App",
+        Some(raw) => {
+            let uri = raw.parse::<Uri>().map_err(|_| "Invalid client origin")?;
+            if !matches!(uri.scheme_str(), Some("http" | "https"))
+                || uri.host().is_none_or(str::is_empty)
+                || raw.contains(['@', '?', '#', '\\'])
+                || uri.path() != "/"
+                || raw.len() > LABEL_LIMIT
+            {
+                return Err("Invalid client origin");
+            }
+            raw
+        }
     };
-    let ("RequestServerInfo", body) = one(msg)? else {
+    // Exclude line separators and direction controls from the prompt.
+    if name.chars().any(|c| {
+        matches!(c, '\u{061c}' | '\u{200e}' | '\u{200f}'
+                | '\u{2028}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
+    }) {
+        return Err("Invalid client name");
+    }
+    if source.len() + 4 > LABEL_LIMIT {
+        return Ok(source.into());
+    }
+    Ok(format!("{source} · {name}")
+        .chars()
+        .take(LABEL_LIMIT)
+        .collect())
+}
+
+// Some clients pipeline their initial inventory request. Keep only the
+// operation and id, never a command body, a sensor read or an actuator value.
+#[derive(Debug)]
+struct Hello {
+    id: u32,
+    name: String,
+    version: u32,
+    pending: Vec<(String, u32)>,
+}
+impl Hello {
+    fn defer(&mut self, messages: &[Value]) -> Result<()> {
+        if self.pending.len() + messages.len() > MAX_BATCH {
+            return Err("Too many requests awaiting approval");
+        }
+        for message in messages {
+            let (op, body) = one(message)?;
+            if !matches!(
+                op,
+                "RequestDeviceList" | "Ping" | "StartScanning" | "StopScanning"
+            ) {
+                return Err("Wait for manual approval before sending commands");
+            }
+            self.pending.push((op.to_owned(), id(body)?));
+        }
+        Ok(())
+    }
+}
+
+fn handshake(text: &str, origin: Option<&str>) -> Result<Hello> {
+    let messages = batch(text)?;
+    let ("RequestServerInfo", body) = one(&messages[0])? else {
         return Err("Expected RequestServerInfo");
     };
     let name = body["ClientName"]
         .as_str()
         .map(str::trim)
-        .filter(|s| !s.is_empty() && s.chars().count() <= 80 && !s.chars().any(char::is_control))
+        .filter(|s| {
+            !s.is_empty() && s.chars().count() <= LABEL_LIMIT && !s.chars().any(char::is_control)
+        })
         .ok_or("Invalid client name")?;
     let version = match (
         body["MessageVersion"].as_u64(),
@@ -165,21 +266,28 @@ fn handshake(text: &str) -> Result<(u32, String, u32)> {
         (None, Some(4)) if number(&body["ProtocolVersionMinor"]).is_ok() => 4,
         _ => return Err("Expected Buttplug v3 or v4"),
     };
-    Ok((id(body)?, name.into(), version))
+    let mut hello = Hello {
+        id: id(body)?,
+        name: client_label(origin, name)?,
+        version,
+        pending: vec![],
+    };
+    hello.defer(&messages[1..])?;
+    Ok(hello)
 }
 
 async fn approve(
     socket: &mut Socket,
     rx: &mut watch::Receiver<View>,
     token: u64,
-    name: &str,
+    hello: &mut Hello,
 ) -> Result<()> {
     let mut pending = false;
     loop {
         {
             let view = rx.borrow_and_update();
             let state = &view.0;
-            if state.token == token && state.client.as_deref() == Some(name) {
+            if state.token == token && state.client.as_deref() == Some(&hello.name) {
                 pending = true;
                 if state.approved {
                     return Ok(());
@@ -192,7 +300,8 @@ async fn approve(
             result=rx.changed()=>result.map_err(|_|"Session ended")?,
             msg=socket.next()=>match msg {
                 Some(Ok(Message::Ping(_) | Message::Pong(_)))=>(),
-                _=>return Err("Connection closed or command received before authorization"),
+                Some(Ok(Message::Text(data)))=>hello.defer(&batch(&data)?)?,
+                _=>return Err("Client disconnected before approval"),
             }
         }
     }
@@ -207,9 +316,22 @@ async fn serve(
     let config = WebSocketConfig::default()
         .max_message_size(Some(LIMIT))
         .max_frame_size(Some(LIMIT));
+    let mut origin = None;
+    // The callback's error type is fixed by tungstenite.
+    #[allow(clippy::result_large_err)]
+    let headers = |req: &Request, response: Response| {
+        let mut origins = req.headers().get_all(ORIGIN).iter();
+        origin = origins
+            .next()
+            .map(|value| value.to_str().unwrap_or_default().to_owned());
+        if origins.next().is_some() {
+            origin = Some(String::new());
+        }
+        Ok(response)
+    };
     let mut socket = timeout(
         Duration::from_secs(5),
-        accept_async_with_config(stream, Some(config)),
+        accept_hdr_async_with_config(stream, headers, Some(config)),
     )
     .await
     .map_err(|_| "Upgrade timed out")?
@@ -220,29 +342,30 @@ async fn serve(
     else {
         return Err("Expected JSON handshake");
     };
-    let (id, name, version) = match handshake(&text) {
+    let mut hello = match handshake(&text, origin.as_deref()) {
         Ok(value) => value,
         Err(reason) => return send(&mut socket, &[failure(0, 1, reason)]).await,
     };
     tx.try_send(Event::Client {
-        name: name.clone(),
+        name: hello.name.clone(),
         token,
     })
     .map_err(|_| "Session busy")?;
-    if !matches!(
-        timeout(
-            Duration::from_secs(20),
-            approve(&mut socket, &mut rx, token, &name)
-        )
-        .await,
-        Ok(Ok(()))
-    ) {
-        return send(
-            &mut socket,
-            &[failure(id, 1, "Approval declined or timed out")],
-        )
-        .await;
+    let result = timeout(
+        APPROVAL_WAIT,
+        approve(&mut socket, &mut rx, token, &mut hello),
+    )
+    .await
+    .unwrap_or(Err("Manual approval timed out after 60 seconds"));
+    if let Err(reason) = result {
+        return send(&mut socket, &[failure(hello.id, 1, reason)]).await;
     }
+    let Hello {
+        id,
+        name,
+        version,
+        pending,
+    } = hello;
     let mut info = json!({"Id":id,"ServerName":"UFLinux Haptics","MaxPingTime":0});
     if version == 3 {
         info["MessageVersion"] = json!(3);
@@ -254,6 +377,10 @@ async fn serve(
     let mut protocol = Protocol::new(version);
     let mut view = rx.borrow_and_update().clone();
     protocol.refresh(&view);
+    for (op, request_id) in pending {
+        let replies = protocol.message(&op, &json!({"Id":request_id}), &view, tx, token)?;
+        send(&mut socket, &replies).await?;
+    }
     loop {
         if view.0.token != token || !view.0.approved || view.0.client.as_deref() != Some(&name) {
             return Err("Access revoked");
@@ -1040,8 +1167,11 @@ mod tests {
         assert!(batch("[]").is_err());
         assert!(batch(&json!(vec![0; MAX_BATCH + 1]).to_string()).is_err());
         assert!(
-            handshake(r#"[{"RequestServerInfo":{"Id":1,"ClientName":"Test","MessageVersion":2}}]"#)
-                .is_err()
+            handshake(
+                r#"[{"RequestServerInfo":{"Id":1,"ClientName":"Test","MessageVersion":2}}]"#,
+                None
+            )
+            .is_err()
         );
         let (tx, mut rx) = mpsc::channel(1);
         let view = fixture();
@@ -1067,13 +1197,131 @@ mod tests {
         assert!(rx.try_recv().is_err());
     }
 
+    #[test]
+    fn client_label_preserves_origin_and_bounds_untrusted_text() {
+        let origin = "https://player.example:1234";
+        assert_eq!(
+            client_label(Some(origin), "Demo").unwrap(),
+            "https://player.example:1234 · Demo"
+        );
+        assert_eq!(
+            client_label(None, origin).unwrap(),
+            format!("App · {origin}")
+        );
+        assert_eq!(client_label(Some("null"), "Demo").unwrap(), "App · Demo");
+        let label = client_label(Some(origin), &"Ž".repeat(90)).unwrap();
+        assert_eq!(label.chars().count(), LABEL_LIMIT);
+        assert!(label.starts_with(origin));
+        assert!(client_label(None, "name\u{202e}example.org").is_err());
+        for malformed in [
+            "https://first.example@second.example",
+            "https://test.example/path",
+            "data:test",
+            "",
+        ] {
+            assert!(client_label(Some(malformed), "Demo").is_err());
+        }
+    }
+
+    #[tokio::test]
+    async fn browser_origin_and_pipelined_requests_do_not_bypass_approval() {
+        timeout(Duration::from_secs(5), browser_session())
+            .await
+            .unwrap();
+    }
+
+    async fn browser_session() {
+        use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+        let v4 = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).await.unwrap();
+        let url = format!("ws://{}", v4.local_addr().unwrap());
+        let v6 = TcpListener::bind((Ipv6Addr::LOCALHOST, 0)).await.ok();
+        let other = v6
+            .as_ref()
+            .map(|l| format!("ws://{}", l.local_addr().unwrap()));
+        let (tx, mut rx) = mpsc::channel(8);
+        let server = Server::listen(v4, v6, tx);
+        let (mut state, samples) = fixture();
+        server.update(&state, &samples);
+        let mut request = url.clone().into_client_request().unwrap();
+        request
+            .headers_mut()
+            .insert(ORIGIN, "https://player.example".parse().unwrap());
+        let (mut socket, _) = connect_async(request).await.unwrap();
+        socket
+            .send(Message::Text(
+                json!([
+                {"RequestServerInfo":{"Id":1,"ClientName":"Web","MessageVersion":3}},
+                {"RequestDeviceList":{"Id":2}}])
+                .to_string()
+                .into(),
+            ))
+            .await
+            .unwrap();
+        socket
+            .send(Message::Text(r#"[{"StartScanning":{"Id":3}}]"#.into()))
+            .await
+            .unwrap();
+        let Some(Event::Client { name, token }) = rx.recv().await else {
+            panic!()
+        };
+        assert_eq!(name, "https://player.example · Web");
+        state.client = Some(name);
+        state.token = token;
+        state.approved = false;
+        server.update(&state, &samples);
+        if let Some(other) = &other {
+            assert!(connect_async(other).await.is_err());
+        }
+        assert!(
+            timeout(Duration::from_millis(40), socket.next())
+                .await
+                .is_err()
+        );
+        assert!(rx.try_recv().is_err());
+        state.approved = true;
+        server.update(&state, &samples);
+        for (key, n) in [("ServerInfo", 1), ("DeviceList", 2), ("Ok", 3)] {
+            let frame = socket.next().await.unwrap().unwrap();
+            let data: Value = serde_json::from_str(frame.to_text().unwrap()).unwrap();
+            assert_eq!(data[0][key]["Id"], n);
+        }
+        assert!(rx.try_recv().is_err());
+        socket.close(None).await.unwrap();
+        assert!(matches!(rx.recv().await, Some(Event::Lost {token:t}) if t==token));
+        let (mut early, _) = connect_async(other.unwrap_or(url)).await.unwrap();
+        let request = json!([{"RequestServerInfo":{
+            "Id":4,"ClientName":"Web","ProtocolVersionMajor":4,"ProtocolVersionMinor":0
+        }}]);
+        early
+            .send(Message::Text(request.to_string().into()))
+            .await
+            .unwrap();
+        assert!(matches!(rx.recv().await, Some(Event::Client {token:t,..}) if t!=token));
+        let command = json!([{"OutputCmd":{
+            "Id":5,"DeviceIndex":0,"FeatureIndex":0,"Command":{"Vibrate":{"Value":25}}
+        }}]);
+        early
+            .send(Message::Text(command.to_string().into()))
+            .await
+            .unwrap();
+        let frame = early.next().await.unwrap().unwrap();
+        assert!(
+            frame
+                .to_text()
+                .unwrap()
+                .contains("Wait for manual approval")
+        );
+        assert!(matches!(rx.recv().await, Some(Event::Lost { .. })));
+        assert!(rx.try_recv().is_err());
+    }
+
     #[tokio::test]
     async fn loopback_socket_requires_fresh_approval_and_closes_on_revoke() {
         timeout(Duration::from_secs(8), async {
             let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).await.unwrap();
             let url = format!("ws://{}", listener.local_addr().unwrap());
             let (tx, mut rx) = mpsc::channel(8);
-            let server = Server::listen(listener, tx);
+            let server = Server::listen(listener, None, tx);
             let (mut state, samples) = fixture();
             let mut last_token = 0;
             for version in [3, 4] {
