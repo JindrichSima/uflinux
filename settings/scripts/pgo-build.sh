@@ -163,5 +163,7 @@ cargo auditable build --release --frozen -p uflinux-supervisor --bin uflinux-sup
 install -m755 "$work/headless/$target/release/uflinux-supervisor" "$base/release/uflinux-supervisor"
 cargo auditable build --release --frozen --bin devices --bin uflinux-settingsd -p uflinux-settings-daemon --target "$target" --target-dir "$work/headless"
 install -m755 "$work/headless/$target/release/uflinux-settingsd" "$base/release/uflinux-settingsd"
+cargo auditable build --release --frozen -p uflinux-haptics --target "$target" --target-dir "$work/headless"
+install -m755 "$work/headless/$target/release/uflinux-haptics" "$base/release/uflinux-haptics"
 install -m755 "$work/headless/$target/release/devices" "$base/release/devices"
 rm -rf "$work"
