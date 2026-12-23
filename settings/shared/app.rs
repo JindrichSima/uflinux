@@ -27,6 +27,8 @@ pub struct App {
     #[cfg(uflinux_adwaita)]
     pub bluetooth_item: glib::WeakRef<adw::SidebarItem>,
     #[cfg(uflinux_adwaita)]
+    pub haptics_item: glib::WeakRef<adw::SidebarItem>,
+    #[cfg(uflinux_adwaita)]
     pub search_entry: glib::WeakRef<gtk::SearchEntry>,
     /// The search index, built the first time this surface searches: every label
     /// in it is translated, so a process that never searches pays nothing for it.
@@ -125,6 +127,7 @@ pub mod search_index;
 pub const PAGES: &[(&str, &str, bool)] = &[
     ("network", mark("Network"), true),
     ("bluetooth", mark("Bluetooth"), false),
+    ("haptics", mark("Buttplug"), false),
     ("pointing-devices", mark("Pointing Devices"), false),
     ("displays", mark("Displays"), true),
     ("audio", mark("Sound"), false),
@@ -218,6 +221,8 @@ pub fn run() {
             full: RefCell::new(None),
             #[cfg(uflinux_adwaita)]
             bluetooth_item: glib::WeakRef::new(),
+            #[cfg(uflinux_adwaita)]
+            haptics_item: glib::WeakRef::new(),
             #[cfg(uflinux_adwaita)]
             search_entry: glib::WeakRef::new(),
             #[cfg(not(uflinux_adwaita))]
@@ -386,6 +391,8 @@ impl App {
             full: RefCell::new(None),
             #[cfg(uflinux_adwaita)]
             bluetooth_item: glib::WeakRef::new(),
+            #[cfg(uflinux_adwaita)]
+            haptics_item: glib::WeakRef::new(),
             #[cfg(uflinux_adwaita)]
             search_entry: glib::WeakRef::new(),
             #[cfg(not(uflinux_adwaita))]
@@ -580,6 +587,28 @@ impl App {
             use adw::prelude::SidebarItemExt;
             if !self.loaded.get() || previous.bluetooth.available != state.bluetooth.available {
                 item.set_visible(state.bluetooth.available);
+            }
+        }
+        #[cfg(uflinux_adwaita)]
+        if !self.loaded.get() || previous.haptics.visible() != state.haptics.visible() {
+            use adw::prelude::SidebarItemExt;
+            if let Some(item) = self.haptics_item.upgrade() {
+                item.set_visible(state.haptics.visible());
+            }
+            if !state.haptics.visible()
+                && let Some(stack) = self.stack.borrow().as_ref()
+                && stack.visible_child_name().as_deref() == Some("haptics")
+            {
+                stack.set_visible_child_name(if state.bluetooth.available {
+                    "bluetooth"
+                } else {
+                    "network"
+                });
+            }
+            if let Some(entry) = self.search_entry.upgrade()
+                && !entry.text().is_empty()
+            {
+                entry.emit_by_name::<()>("changed", &[]);
             }
         }
         let first = !self.loaded.replace(true);
@@ -971,7 +1000,14 @@ impl App {
         }
     }
     pub fn open_page(self: &Rc<Self>, page: &str) {
-        let page = if page == "mouse" { "pointing-devices" } else { page };
+        let page = if page == "mouse" {
+            "pointing-devices"
+        } else {
+            page
+        };
+        if page == "haptics" && self.loaded.get() && !self.state.borrow().haptics.visible() {
+            return;
+        }
         if self.desktop_mode {
             self.launch_settings(["--page", page]);
             return;
@@ -1028,7 +1064,8 @@ impl App {
             let page = entries[index].destination.page;
             // A result on a page that cannot answer is not an answer, which is the
             // filter the result list applies row by row.
-            if (state.bluetooth.available || page != "bluetooth")
+            if (state.haptics.visible() || page != "haptics")
+                && (state.bluetooth.available || page != "bluetooth")
                 && (vrr || entries[index].destination.target != "Variable refresh rate")
             {
                 drop(state);

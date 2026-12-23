@@ -239,6 +239,10 @@ pub fn full_window(app: &Rc<App>) -> Shell {
             app.bluetooth_item.set(Some(&item));
             item.set_visible(app.state.borrow().bluetooth.available);
         }
+        if *id == "haptics" {
+            app.haptics_item.set(Some(&item));
+            item.set_visible(app.state.borrow().haptics.visible());
+        }
         section.append(item);
     }
     navigation.append(section);
@@ -419,6 +423,7 @@ pub fn page_icon(id: &str) -> &'static str {
     match id {
         "network" => "network-wired-symbolic",
         "bluetooth" => "bluetooth-active-symbolic",
+        "haptics" => "input-gaming-symbolic",
         "displays" => "video-display-symbolic",
         "audio" => "audio-speakers-symbolic",
         "power" => "battery-full-symbolic",

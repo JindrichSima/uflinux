@@ -67,6 +67,9 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         header.append(&power);
         status
     };
+    if !quick {
+        super::haptics::discovery(app, parent, false);
+    }
     let controls = column();
     parent.append(&controls);
     let add = gtk::Button::with_label(&crate::widgets::tr("Search for Devices…"));

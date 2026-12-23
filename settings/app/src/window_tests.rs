@@ -257,6 +257,9 @@ fn settings_window() {
         snapshot.appearance.color_scheme = scheme.into();
         app.receive_snapshot(&snapshot);
         for &(page, _, _) in PAGES {
+            if page == "haptics" {
+                continue;
+            } // Covered separately with a connected fixture.
             eprintln!("{scheme} {page}");
             app.open_page(page);
             settle();
@@ -925,4 +928,86 @@ fn settings_window() {
             }
         }
     }
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn settings_haptics() {
+    use adw::prelude::SidebarItemExt;
+    use settings_core::haptics::{Command, Device, Feature, Gamepad, Group};
+    adw::init().unwrap();
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestHaptics")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let mut app = App::for_desktop(&application);
+    Rc::get_mut(&mut app).unwrap().desktop_mode = false;
+    let requests = Rc::new(RefCell::new(Vec::new()));
+    let writes = requests.clone();
+    app.local_action.replace(Some(Rc::new(move |action| {
+        if let Action::Haptics { request } = action {
+            writes.borrow_mut().push(request);
+        }
+        Box::pin(async move { Ok(serde_json::Value::Null) })
+    })));
+    let mut state = test_snapshot::fixture();
+    app.receive_snapshot(&state);
+    app.open_page("network");
+    settle();
+    let visible = || app.haptics_item.upgrade().unwrap().is_visible();
+    assert!(!visible());
+    let feature = |kind: &str| Feature {
+        kind: kind.into(),
+        max: 100,
+        ..Default::default()
+    };
+    state.haptics.devices.push(Device {
+        id: "test".into(),
+        name: "Fixture".into(),
+        inputs: vec![feature("Pressure")],
+        outputs: vec![feature("Vibrate")],
+        ..Default::default()
+    });
+    state
+        .haptics
+        .groups
+        .insert("Group 1".into(), Group::default());
+    state.haptics.pads.push(Gamepad {
+        input: 4,
+        name: "Fixture pad".into(),
+        rumble: true,
+    });
+    app.receive_snapshot(&state);
+    app.open_page("haptics");
+    settle();
+    assert!(visible());
+    let stack = app.stack.borrow().clone().unwrap();
+    assert_eq!(stack.visible_child_name().as_deref(), Some("haptics"));
+    let root = stack.visible_child().unwrap();
+    let get = |name: &str| find(&root, &|w| w.widget_name() == name).unwrap();
+    let server = get("haptics-server").downcast::<gtk::Switch>().unwrap();
+    assert!(!server.is_active());
+    assert!(
+        requests
+            .borrow()
+            .iter()
+            .all(|op| matches!(op, Command::Inputs {}))
+    );
+    server.set_active(true);
+    get("haptics-stop")
+        .downcast::<gtk::Button>()
+        .unwrap()
+        .emit_clicked();
+    settle();
+    assert!(
+        requests
+            .borrow()
+            .contains(&Command::Server { enabled: true })
+    );
+    assert!(requests.borrow().contains(&Command::Stop { target: None }));
+    state.haptics = Default::default();
+    app.receive_snapshot(&state);
+    settle();
+    assert!(!visible());
+    assert_ne!(stack.visible_child_name().as_deref(), Some("haptics"));
 }

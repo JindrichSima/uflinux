@@ -64,6 +64,7 @@ pub(super) fn bind_detail(
     body.append(&summary);
     let status = description(NO_TEXT);
     body.append(&status);
+    super::super::haptics::detail(app, body, path, surface);
     let batteries = column();
     let controls = column();
     let activity = column();
