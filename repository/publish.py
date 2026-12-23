@@ -149,7 +149,7 @@ def check_https(root, keys, expected):
                     (root / n).write_bytes(r.read(8 << 20))
             actual = verify_manifest(root, keys)
             project = expected['project']
-            require(actual['versions'][project] == expected['versions'][project], 'wrong revision')
+            require(actual['versions'].get(project) == expected['versions'][project], 'wrong revision')
             for arch in ARCHES:
                 path = arch + '/Packages.adb'
                 with urllib.request.urlopen(URL + '/' + path + query, timeout=30) as r:

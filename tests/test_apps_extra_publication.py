@@ -47,6 +47,23 @@ class AppsExtraPublicationTests(unittest.TestCase):
         self.old = snapshot(old)
         self.new = snapshot(new, extra=True)
 
+    def test_https_retries_a_signed_manifest_before_first_extra_release(self):
+        expected = dict(self.new, project=feed.APPS_EXTRA, id="first")
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(publish.urllib.request, "urlopen") as fetch, \
+                patch.object(publish, "verify_manifest", side_effect=[self.old, self.new]), \
+                patch.object(publish.time, "sleep") as sleep:
+            root = Path(tmp)
+            fetch.return_value.__enter__.return_value.read.return_value = b"index"
+            for arch in feed.ARCHES:
+                (root / arch).mkdir()
+                path = root / arch / "Packages.adb"
+                path.write_bytes(b"index")
+                self.new["files"][f"{arch}/Packages.adb"] = ["index", feed.sha(path)]
+            publish.check_https(root, root, expected)
+            sleep.assert_called_once()
+            self.assertIn("?snapshot=first&attempt=1", fetch.call_args_list[2].args[0])
+
     def test_only_apps_extra_can_transfer_horizon_and_start_its_revision(self):
         horizon = self.old["catalog"]["x86_64"]["horizonmc-client-0.2.41-r0.apk"]
         self.assertEqual(feed.owner(horizon), "apps")
