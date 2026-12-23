@@ -143,11 +143,19 @@ currently be assigned to a gamepad through this connection.
    loopback on IPv4 and, when available, IPv6. No public port is required.
 3. Choose **Connect** in the client. A desktop prompt shows the reported
    browser origin when available and the name supplied by the client.
-   The same request appears on the Buttplug page. These labels are
-   supplied by the peer. Only approve a connection you just initiated.
+   The same request appears on the Buttplug page and in the notification
+   center under the clock. These labels are supplied by the peer.
+   Only approve a connection you just initiated.
 4. Choose **Allow** to grant access to controls and supported readings for
    all published endpoints. **Deny** closes a pending connection without
    interrupting local output. One client at a time can connect.
+
+The notification is private to the desktop session. It adds no second
+banner or sound and is excluded from Bluetooth forwarding. Opening the
+notification center or clearing the notification never grants control.
+You can still use the prompt or Settings if you dismiss the notification.
+Answering in any of these places, expiry or disconnection removes the
+request. A later connection needs a new decision.
 
 The server allows 60 seconds for approval. A client can close the connection
 earlier. If approval expires, reconnect from the client and accept the new
@@ -195,10 +203,11 @@ cargo test --locked -p haptics-hardware -p uflinux-haptics -p uflinux-settings-s
 make -C po check
 ```
 
-In a private graphical session with D-Bus, run the GTK integration test
+In a private graphical session with D-Bus, run the GTK integration tests
 without a connected peripheral.
 
 ```sh
 cargo test --locked -p uflinux-settings settings_haptics -- --ignored --test-threads=1
 cargo test --locked -p uflinux-settings settings_browser_consent -- --ignored --test-threads=1
+cargo test --locked -p uflinux-desktop --bin uflinux-desktop haptics_notification_lifetime -- --ignored --test-threads=1
 ```
