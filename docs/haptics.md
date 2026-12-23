@@ -7,6 +7,15 @@ Choose a device from the results and select **Connect**. For a known LVS
 peripheral you can also open its Bluetooth details and choose **Connect with
 Buttplug**. The Bluetooth quick panel has the same device controls.
 
+After identification, the Bluetooth list and device details use the model
+from the connected device profile. For example, an identified LVS-B12
+appears as **Lovense Solace Pro**. Its original Bluetooth name remains
+available in the detail card. Two identical models get a short device
+suffix or a number. The connection name alone never enables controls.
+Icons identify vibration, repeated motion, rotation and target position.
+The battery meter shows the latest reported charge. Use the refresh button
+beside it to request a new reading.
+
 For a Lovense HID dongle or a serial port, use **Settings → Pointing Devices
 → Connect a haptic device**. Choose the protocol that matches the serial
 device before connecting. A wrong protocol can send unintended commands.
@@ -127,12 +136,23 @@ currently be assigned to a gamepad through this connection.
 
 ## Local applications
 
-Turn on **Local server** in the Buttplug page, then connect a Buttplug v3 or
-v4 JSON client to `ws://127.0.0.1:12345` on the same machine. For a VM, run
-the client in the guest. The address is loopback only. The client supplies
-its own display name. Approve only a connection you just initiated. One
-client at a time has 20 seconds to obtain approval. Approving grants access
-to controls and supported readings for all published endpoints.
+1. Turn on **Local server** in the Buttplug page. For a VM, open the client
+   or browser inside the guest.
+2. Select the client's Intiface or Buttplug WebSocket connection and enter
+   `ws://localhost:12345`. The server accepts Buttplug v3 and v4 JSON over
+   loopback on IPv4 and, when available, IPv6. No public port is required.
+3. Choose **Connect** in the client. A desktop prompt shows the reported
+   browser origin when available and the name supplied by the client.
+   The same request appears on the Buttplug page. These labels are
+   supplied by the peer. Only approve a connection you just initiated.
+4. Choose **Allow** to grant access to controls and supported readings for
+   all published endpoints. **Deny** closes a pending connection without
+   interrupting local output. One client at a time can connect.
+
+The server allows 60 seconds for approval. A client can close the connection
+earlier. If approval expires, reconnect from the client and accept the new
+request. If the browser cannot resolve localhost, try `ws://127.0.0.1:12345`
+inside the guest. A browser on the host has its own loopback interface.
 
 A group appears as one device with a shared intensity channel followed by
 its members' controls and sensors. Clients should refresh indices after
@@ -180,4 +200,5 @@ without a connected peripheral.
 
 ```sh
 cargo test --locked -p uflinux-settings settings_haptics -- --ignored --test-threads=1
+cargo test --locked -p uflinux-settings settings_browser_consent -- --ignored --test-threads=1
 ```
