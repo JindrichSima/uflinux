@@ -17,7 +17,7 @@ APPS = {'hylki', 'mission-center', 'uflinux-files', 'uflinux-hardinfo2', 'uflinu
 HORIZON_ORIGIN = 'horizonmc'
 HORIZON_PACKAGES = {'horizonmc', 'horizonmc-client'}
 EXTRA_APP_ORIGINS = {
-    'anicraft', 'cadcraft', 'craft-anything', 'deckcraft', 'designcraft',
+    'anicraft', 'boxcraft', 'cadcraft', 'craft-anything', 'deckcraft', 'designcraft',
     'effectcraft', 'figcraft', 'filmcraft', 'gridcraft', 'lightcraft', 'loopcraft',
     'mailcraft', 'materialcraft', 'notecraft', 'pdfcraft', 'photocraft',
     'solidcraft', 'soundcraft', 'stencilcraft', 'texturecraft', 'vectorcraft',
