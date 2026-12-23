@@ -1,6 +1,11 @@
 //! An in-process Buttplug client/server for explicitly selected peripherals.
 //! Scanning does not pass candidates to the server. Only Connect does so.
 //! No pairing, auto-reconnect, activation on reconnect or disk persistence.
+//!
+//! A session is unsuitable for passive diagnostics. Depending on the protocol,
+//! Buttplug may send initialization or keepalive commands. Both our cleanup
+//! and the server's own shutdown attempt to stop every registered output,
+//! even if the caller only requested the battery level.
 mod backend;
 mod ble;
 mod features;

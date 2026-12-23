@@ -291,13 +291,14 @@ async fn connection(
         .and_then(|mut b| b.finish())
         .map_err(|e| e.to_string())?;
     let mut ble_device = None;
+    let model = ble::ModelCheck::default();
     let mut _usb_guard = None;
     let found = match candidate.transport {
         Transport::Ble => {
             let (found, peripheral) = tokio::select! {
                 biased;
                 _ = &mut cancelled => return Ok(()),
-                result = bounded(IO_TIME,ble::select(&candidate)) => result?,
+                result = bounded(IO_TIME,ble::select(&candidate, model.clone())) => result?,
             };
             ble_device = Some(peripheral);
             found
@@ -323,7 +324,7 @@ async fn connection(
         ready,
         inbox,
     };
-    let result = session.run(config, found, cancelled).await;
+    let result = session.run(config, found, model, cancelled).await;
     // A failed identification may leave a connected GATT link before
     // Buttplug registers a device, beyond the server's cleanup path.
     if let Some(device) = ble_device
@@ -347,6 +348,7 @@ impl Session {
         mut self,
         config: DeviceConfigurationManager,
         found: Found,
+        model: ble::ModelCheck,
         cancelled: oneshot::Receiver<()>,
     ) -> Result<(), String> {
         let Found::DeviceFound { ref address, .. } = found else {
@@ -376,6 +378,7 @@ impl Session {
                             .device_info(device.index())
                             .ok_or("Device already disconnected")?;
                         let identity = record.identifier();
+                        model.verify(identity.protocol(), identity.identifier().as_deref())?;
                         if *identity.address() != address
                             || expected
                                 .protocol
@@ -602,7 +605,7 @@ mod tests {
                 ready: Arc::new(AtomicBool::new(false)),
                 inbox,
             };
-            let task = tokio::spawn(session.run(config, found, cancelled));
+            let task = tokio::spawn(session.run(config, found, Default::default(), cancelled));
             let result = timeout(Duration::from_secs(5), receiver.recv())
                 .await
                 .unwrap();

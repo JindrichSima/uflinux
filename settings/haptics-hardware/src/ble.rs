@@ -3,7 +3,7 @@
 //! decision here so discovery itself never leads to a connection.
 use std::{
     collections::{HashMap, HashSet},
-    sync::OnceLock,
+    sync::{Arc, OnceLock},
     time::Duration,
 };
 
@@ -151,7 +151,61 @@ pub(super) async fn scan(
     Ok(())
 }
 
-pub(super) async fn select(candidate: &Candidate) -> Result<(Found, Peripheral), String> {
+// A DeviceType timeout in the pinned Lovense driver falls back to the
+// letters in the BLE name. In particular LVS-B12 and LVS-C15 can actually
+// identify as BA and CA, with different outputs from B and C. Use the
+// discovered service, independent of the name and advertisement cache.
+#[derive(Clone, Debug, Default)]
+pub(super) struct ModelCheck(Arc<OnceLock<&'static str>>);
+
+impl ModelCheck {
+    fn hardware_name<'a>(
+        &self,
+        name: &'a str,
+        services: impl IntoIterator<Item = uuid::Uuid>,
+    ) -> Result<&'a str, ButtplugDeviceError> {
+        for service in services {
+            let code = match service.as_u128() {
+                0x4230_0001_0023_4bd4_bbd5_a692_0e4c_5653 => "B",
+                0x4241_0001_0023_4bd4_bbd5_a692_0e4c_5653 => "BA",
+                0x4330_0001_0023_4bd4_bbd5_a692_0e4c_5653 => "C",
+                0x4341_0001_0023_4bd4_bbd5_a692_0e4c_5653 => "CA",
+                0x454c_0001_0023_4bd4_bbd5_a692_0e4c_5653 => "EL",
+                0x4e30_0001_0023_4bd4_bbd5_a692_0e4c_5653 => "N",
+                0x5230_0001_0023_4bd4_bbd5_a692_0e4c_5653 => "R",
+                0x5a30_0001_0023_4bd4_bbd5_a692_0e4c_5653
+                | 0x5a30_0001_0024_4bd4_bbd5_a692_0e4c_5653 => "Z",
+                _ => continue,
+            };
+            if *self.0.get_or_init(|| code) != code {
+                return Err(ButtplugDeviceError::DeviceConnectionError(
+                    "Conflicting Lovense GATT services".into(),
+                ));
+            }
+        }
+        // The protocol resolver must get a real reply. This neutral label
+        // disables its LVS-* timeout fallback without changing discovery.
+        Ok(if self.0.get().is_some() {
+            "Lovense"
+        } else {
+            name
+        })
+    }
+
+    pub(super) fn verify(&self, protocol: &str, model: Option<&str>) -> Result<(), String> {
+        if let Some(&expected) = self.0.get()
+            && (protocol != "lovense" || model != Some(expected))
+        {
+            return Err("Lovense DeviceType missing or inconsistent with GATT service".into());
+        }
+        Ok(())
+    }
+}
+
+pub(super) async fn select(
+    candidate: &Candidate,
+    model: ModelCheck,
+) -> Result<(Found, Peripheral), String> {
     if Candidate::ble(&candidate.address, &candidate.name).as_ref() != Some(candidate) {
         return Err("Invalid Bluetooth identity".into());
     }
@@ -168,6 +222,7 @@ pub(super) async fn select(candidate: &Candidate) -> Result<(Found, Peripheral),
         let (name, spec) = advertisement(props).ok_or("No matching Buttplug profile")?;
         let creator = Box::new(Selected {
             name: name.clone(),
+            model,
             adapter,
             device: device.clone(),
             spec,
@@ -187,6 +242,7 @@ pub(super) async fn select(candidate: &Candidate) -> Result<(Found, Peripheral),
 #[derive(Clone, Debug)]
 struct Selected {
     name: String,
+    model: ModelCheck,
     adapter: Adapter,
     device: Peripheral,
     spec: BluetoothLESpecifier,
@@ -219,6 +275,9 @@ impl HardwareSpecializer for Selected {
         let mut endpoints = HashMap::new();
         let mut uuid_map = HashMap::new();
         let services = self.device.services();
+        let hardware_name = self
+            .model
+            .hardware_name(&self.name, services.iter().map(|s| s.uuid))?;
         for spec in specs {
             let Spec::BluetoothLE(ble) = spec else {
                 continue;
@@ -256,7 +315,7 @@ impl HardwareSpecializer for Selected {
             uuid_map,
         );
         Ok(Hardware::new(
-            &self.name,
+            hardware_name,
             &format!("{:?}", self.device.id()),
             &keys,
             &Some(Duration::from_millis(75)),
@@ -269,6 +328,45 @@ impl HardwareSpecializer for Selected {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn require_real_model_read_for_known_lovense_services() {
+        for (name, prefix, code) in [
+            ("LVS-B12", "4241", "BA"),
+            ("LVS-C15", "4341", "CA"),
+            ("LVS-R01", "5230", "R"),
+            ("LVS-EL01", "454c", "EL"),
+            ("LVS-N01", "4e30", "N"),
+            ("LVS-Z5X301", "5a30", "Z"),
+        ] {
+            let check = ModelCheck::default();
+            let uuid = format!("{prefix}0001-0023-4bd4-bbd5-a6920e4c5653")
+                .parse()
+                .unwrap();
+            assert_eq!(
+                check.clone().hardware_name(name, [uuid]).unwrap(),
+                "Lovense"
+            );
+            assert!(check.verify("lovense", Some(code)).is_ok());
+            for invalid in [None, Some("lovense"), Some("B"), Some("C")] {
+                assert!(check.verify("lovense", invalid).is_err());
+            }
+            assert!(check.verify("other", Some(code)).is_err());
+        }
+    }
+
+    #[test]
+    fn unrelated_services_leave_identification_intact_but_conflicts_fail() {
+        let check = ModelCheck::default();
+        let battery = "0000180f-0000-1000-8000-00805f9b34fb".parse().unwrap();
+        assert_eq!(check.hardware_name("other", [battery]).unwrap(), "other");
+        assert!(check.verify("other", None).is_ok());
+        let services = [
+            "42410001-0023-4bd4-bbd5-a6920e4c5653".parse().unwrap(),
+            "43410001-0023-4bd4-bbd5-a6920e4c5653".parse().unwrap(),
+        ];
+        assert!(check.hardware_name("LVS-B12", services).is_err());
+    }
+
     #[test]
     fn exact_bluez_identity_includes_adapter() {
         let c = Candidate::ble("/org/bluez/hci3/dev_AA_02_03_04_B6_FF", "LVS-B12").unwrap();
