@@ -1,0 +1,303 @@
+//! BlueZ enumeration and a single-peripheral connector. The upstream BLE
+//! scanner sends every cached and new advertisement to the server. Keep that
+//! decision here so discovery itself never leads to a connection.
+use std::{
+    collections::{HashMap, HashSet},
+    sync::OnceLock,
+    time::Duration,
+};
+
+use async_trait::async_trait;
+use btleplug::{
+    api::{
+        Central, CentralEvent, CentralState, Manager as _, Peripheral as _, PeripheralProperties,
+        ScanFilter,
+    },
+    platform::{Adapter, Manager, Peripheral},
+};
+use buttplug_core::errors::ButtplugDeviceError;
+use buttplug_server::device::hardware::{
+    Hardware, HardwareConnector, HardwareSpecializer,
+    communication::HardwareCommunicationManagerEvent as Found,
+};
+use buttplug_server_device_config::{
+    BluetoothLESpecifier, Endpoint, ProtocolCommunicationSpecifier as Spec, load_protocol_configs,
+};
+use buttplug_server_hwmgr_btleplug::btleplug_hardware::BtlePlugHardware;
+use futures_util::{StreamExt, stream::SelectAll};
+use tokio::{
+    sync::{mpsc::UnboundedSender, oneshot},
+    time::timeout,
+};
+
+use crate::{Candidate, Event};
+
+fn known(spec: &BluetoothLESpecifier) -> bool {
+    static PROFILES: OnceLock<Vec<BluetoothLESpecifier>> = OnceLock::new();
+    PROFILES
+        .get_or_init(|| {
+            let Ok(cfg) = load_protocol_configs(&None, &None, false).and_then(|mut b| b.finish())
+            else {
+                return Vec::new();
+            };
+            cfg.base_communication_specifiers()
+                .values()
+                .flatten()
+                .filter_map(|s| match s {
+                    Spec::BluetoothLE(ble) => Some(ble.clone()),
+                    _ => None,
+                })
+                .collect()
+        })
+        .contains(spec)
+}
+
+/// A UI hint, not authorization. Re-check the actual advertisement on Connect.
+pub fn ble_candidate(name: &str, uuids: &[String]) -> bool {
+    let services: Vec<uuid::Uuid> = uuids.iter().filter_map(|s| s.parse().ok()).collect();
+    known(&BluetoothLESpecifier::new_from_device(
+        name,
+        &HashMap::new(),
+        &services,
+    ))
+}
+
+fn advertisement(props: PeripheralProperties) -> Option<(String, BluetoothLESpecifier)> {
+    // BlueZ aliases can be user-defined. Prefer the device's advertised name.
+    let name = props
+        .advertisement_name
+        .or(props.local_name)
+        .unwrap_or_default();
+    let spec =
+        BluetoothLESpecifier::new_from_device(&name, &props.manufacturer_data, &props.services);
+    known(&spec).then_some((name, spec))
+}
+
+async fn adapters() -> Result<Vec<Adapter>, String> {
+    let manager = Manager::new().await.map_err(|e| e.to_string())?;
+    let adapters = manager.adapters().await.map_err(|e| e.to_string())?;
+    let mut powered = vec![];
+    for adapter in adapters {
+        if matches!(adapter.adapter_state().await, Ok(CentralState::PoweredOn)) {
+            powered.push(adapter);
+        }
+    }
+    if powered.is_empty() {
+        return Err("No powered Bluetooth adapter".into());
+    }
+    Ok(powered)
+}
+
+fn path(device: &Peripheral) -> String {
+    format!("/org/bluez/{}", device.id())
+}
+
+pub(super) async fn scan(
+    events: &UnboundedSender<Event>,
+    stop: oneshot::Receiver<()>,
+) -> Result<(), String> {
+    let mut streams = SelectAll::new();
+    let mut started = vec![];
+    let mut seen = HashSet::new();
+    let mut last_error = "Bluetooth discovery unavailable".to_string();
+    for adapter in adapters().await? {
+        let stream = match adapter.events().await {
+            Ok(stream) => stream,
+            Err(e) => {
+                last_error = e.to_string();
+                continue;
+            }
+        };
+        if let Err(e) = adapter.start_scan(ScanFilter::default()).await {
+            last_error = e.to_string();
+            continue;
+        }
+        started.push(adapter.clone());
+        streams.push(stream.map(move |event| (adapter.clone(), event)));
+    }
+    if started.is_empty() {
+        return Err(last_error);
+    }
+    let discover = async {
+        while let Some((adapter, event)) = streams.next().await {
+            let (CentralEvent::DeviceDiscovered(id) | CentralEvent::DeviceUpdated(id)) = event
+            else {
+                continue;
+            };
+            let Ok(device) = adapter.peripheral(&id).await else {
+                continue;
+            };
+            let Ok(Some(props)) = device.properties().await else {
+                continue;
+            };
+            let Some((name, _)) = advertisement(props) else {
+                continue;
+            };
+            if let Some(candidate) = Candidate::ble(&path(&device), &name)
+                && seen.insert(candidate.id.clone())
+                && events.send(Event::Discovered(candidate)).is_err()
+            {
+                break;
+            }
+        }
+    };
+    tokio::select! {
+        _ = stop => (),
+        _ = timeout(Duration::from_secs(12), discover) => (),
+    }
+    for adapter in started {
+        let _ = timeout(Duration::from_secs(2), adapter.stop_scan()).await;
+    }
+    Ok(())
+}
+
+pub(super) async fn select(candidate: &Candidate) -> Result<(Found, Peripheral), String> {
+    if Candidate::ble(&candidate.address, &candidate.name).as_ref() != Some(candidate) {
+        return Err("Invalid Bluetooth identity".into());
+    }
+    for adapter in adapters().await? {
+        let devices = adapter.peripherals().await.map_err(|e| e.to_string())?;
+        let Some(device) = devices.into_iter().find(|p| path(p) == candidate.address) else {
+            continue;
+        };
+        let props = device
+            .properties()
+            .await
+            .map_err(|e| e.to_string())?
+            .ok_or("Bluetooth advertisement unavailable")?;
+        let (name, spec) = advertisement(props).ok_or("No matching Buttplug profile")?;
+        let creator = Box::new(Selected {
+            name: name.clone(),
+            adapter,
+            device: device.clone(),
+            spec,
+        });
+        return Ok((
+            Found::DeviceFound {
+                name,
+                address: format!("{:?}", device.id()),
+                creator,
+            },
+            device,
+        ));
+    }
+    Err("Selected Bluetooth device is not visible on its adapter".into())
+}
+
+#[derive(Clone, Debug)]
+struct Selected {
+    name: String,
+    adapter: Adapter,
+    device: Peripheral,
+    spec: BluetoothLESpecifier,
+}
+
+fn error(e: btleplug::Error) -> ButtplugDeviceError {
+    ButtplugDeviceError::DeviceConnectionError(e.to_string())
+}
+
+#[async_trait]
+impl HardwareConnector for Selected {
+    fn specifier(&self) -> Spec {
+        Spec::BluetoothLE(self.spec.clone())
+    }
+
+    async fn connect(&mut self) -> Result<Box<dyn HardwareSpecializer>, ButtplugDeviceError> {
+        if !self.device.is_connected().await.map_err(error)? {
+            self.device.connect().await.map_err(error)?;
+        }
+        // Already-connected BlueZ devices need their local characteristic
+        // cache populated too, even though no connect call was necessary.
+        self.device.discover_services().await.map_err(error)?;
+        Ok(Box::new(self.clone()))
+    }
+}
+
+#[async_trait]
+impl HardwareSpecializer for Selected {
+    async fn specialize(&mut self, specs: &[Spec]) -> Result<Hardware, ButtplugDeviceError> {
+        let mut endpoints = HashMap::new();
+        let mut uuid_map = HashMap::new();
+        let services = self.device.services();
+        for spec in specs {
+            let Spec::BluetoothLE(ble) = spec else {
+                continue;
+            };
+            if *ble != self.spec {
+                continue;
+            }
+            for service in &services {
+                let Some(mapping) = ble.services().get(&service.uuid) else {
+                    continue;
+                };
+                for (&endpoint, uuid) in mapping {
+                    if let Some(chr) = service.characteristics.iter().find(|c| c.uuid == *uuid) {
+                        endpoints.insert(endpoint, chr.clone());
+                        uuid_map.insert(*uuid, endpoint);
+                    }
+                }
+            }
+        }
+        if !endpoints
+            .keys()
+            .any(|ep| !matches!(ep, Endpoint::RxBLEBattery | Endpoint::RxBLEModel))
+        {
+            return Err(ButtplugDeviceError::DeviceConnectionError(
+                "Selected device lacks the profile's GATT characteristics".into(),
+            ));
+        }
+        let keys: Vec<_> = endpoints.keys().copied().collect();
+        let hardware = BtlePlugHardware::new(
+            self.device.clone(),
+            &self.name,
+            self.adapter.events().await.map_err(error)?,
+            self.device.notifications().await.map_err(error)?,
+            endpoints,
+            uuid_map,
+        );
+        Ok(Hardware::new(
+            &self.name,
+            &format!("{:?}", self.device.id()),
+            &keys,
+            &Some(Duration::from_millis(75)),
+            false,
+            Box::new(hardware),
+        ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn exact_bluez_identity_includes_adapter() {
+        let c = Candidate::ble("/org/bluez/hci3/dev_AA_02_03_04_B6_FF", "LVS-B12").unwrap();
+        assert_eq!(c.id, "ble:hci3:AA:02:03:04:B6:FF");
+        assert_ne!(
+            c.id,
+            Candidate::ble("/org/bluez/hci0/dev_AA_02_03_04_B6_FF", "LVS-B12")
+                .unwrap()
+                .id
+        );
+        for bad in [
+            "AA:02:03:04:B6:FF",
+            "/org/bluez/hci0/dev_00_00_00_00_00_AG",
+            "/org/bluez/hci/dev_00_00_00_00_00_00",
+            "/org/bluez/hci0/dev_00_00_00_00_00_00/service0001",
+        ] {
+            assert!(Candidate::ble(bad, "LVS-N01").is_none());
+        }
+    }
+    #[test]
+    fn candidates_require_a_profile() {
+        assert!(ble_candidate("LVS-N01", &[]));
+        assert!(ble_candidate(
+            "",
+            &["43410001-0023-4bd4-bbd5-a6920e4c5653".into()]
+        ));
+        assert!(!ble_candidate(
+            "Keyboard",
+            &["00001812-0000-1000-8000-00805f9b34fb".into()]
+        ));
+    }
+}
