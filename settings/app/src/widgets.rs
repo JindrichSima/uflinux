@@ -119,6 +119,9 @@ impl Dialog {
     pub fn set_height(&self, height: i32) {
         self.0.set_content_height(height);
     }
+    pub fn set_title(&self, name: &str) {
+        self.0.set_title(name);
+    }
     /// The control Enter answers through. A sheet whose entire job is one
     /// decision has to have one, or the fastest answer to it is missing.
     pub fn set_default(&self, widget: &impl IsA<gtk::Widget>) {
